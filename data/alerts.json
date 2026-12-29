@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T11:24+00:00",
+ "checked": "2026-12-29T17:32+00:00",
  "errors": [],
  "products": {
   "ROS 2 / Fast DDS": "Robots running ROS 2 with Fast DDS middleware",
@@ -808,7 +808,7 @@
    "backlog": false
   },
   {
-   "id": "GHSA-j4xc-fjx8-wfg4",
+   "id": "CVE-2026-161962",
    "title": "Buffer overflow via unchecked key_len in AESGCMGMAC CryptoToken deserialization",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-j4xc-fjx8-wfg4",
    "published": "2026-11-30",
@@ -1065,7 +1065,7 @@
    "backlog": false
   },
   {
-   "id": "GHSA-57rp-jm6r-xjw5",
+   "id": "CVE-2026-161322",
    "title": "Fast DDS StatefulReader CPU exhaustion via crafted RTPS DATA and HEARTBEAT sequence numbers",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-57rp-jm6r-xjw5",
    "published": "2026-11-30",
@@ -1471,12 +1471,12 @@
    "backlog": false
   },
   {
-   "id": "GHSA-6m2p-wjv5-386v",
+   "id": "CVE-2026-161321",
    "title": "[Bug] SIGABRT: assertion failure in `SequenceNumber_t::operator+` when processing HEARTBEAT with `lastSN.high = INT32_MAX` \u2014 all readers crash simultaneously",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-6m2p-wjv5-386v",
    "published": "2026-11-30",
-   "vector": null,
-   "score": null,
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 9.2,
    "severity": "high",
    "exploited": false,
    "evidence": [
