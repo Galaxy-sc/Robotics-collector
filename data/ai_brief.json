@@ -1,19 +1,8 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "model": "gpt-oss:20b",
   "alert": false,
-  "items": [
-    {
-      "id": "gh-repo:2649a377365e4f",
-      "title": "Roccstar17/qihoo-360-s7-hacking",
-      "url": "https://github.com/Roccstar17/qihoo-360-s7-hacking",
-      "item_type": "exploit",
-      "published": "2026-12-13",
-      "evidence_score": 29,
-      "known_exploited": false,
-      "line": "Qihoo 360 S7 robot vacuum can obtain root access through a MaskROM exploit and reverse engineering, allowing full system control."
-    }
-  ],
+  "items": [],
   "history": {
     "gh-repo:2649a377365e4f": "2026-12-28",
     "ghsa:GHSA-58x7-8g6g-mpp8": "2026-12-27",
