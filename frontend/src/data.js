@@ -22,12 +22,19 @@ const text = (v) => (typeof v === 'string' ? v : '');
 const list = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
 const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
-function severityFor(cvss) {
+export function parseCvss(value) {
+  if (value == null || value === '' || typeof value === 'boolean' || (typeof value === 'string' && !value.trim())) return null;
+  const score = Number(value);
+  return Number.isFinite(score) && score >= 0 && score <= 10 ? score : null;
+}
+
+export function severityFor(cvss) {
+  if (cvss == null) return 'Unscored';
   if (cvss >= 9) return 'Critical';
   if (cvss >= 7) return 'High';
   if (cvss >= 4) return 'Medium';
   if (cvss > 0) return 'Low';
-  return 'Unscored';
+  return 'None';
 }
 
 export function normalize(r, i) {
@@ -40,7 +47,10 @@ export function normalize(r, i) {
   const source = text(r.source) || 'unknown';
   const risks = [...new Set(list(r.categories))];
   const platforms = [...new Set(list(r.segments))];
-  const cvss = num(r.cvss_score);
+  const rawCvss = parseCvss(r.cvss_score);
+  // The index uses zero as a missing-value sentinel; only show a zero when the source explicitly rates it.
+  const explicitZero = /^CVSS:/i.test(text(r.cvss_vector || r.vector)) || /^none$/i.test(text(r.cvss_severity));
+  const cvss = rawCvss === 0 && !explicitZero ? null : rawCvss;
   return {
     id,
     key: `${id}:${i}`,
@@ -75,3 +85,4 @@ export async function loadItems(signal) {
   }
   return { items, skipped };
 }
+
