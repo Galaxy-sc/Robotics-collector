@@ -467,11 +467,14 @@ export default function App() {
       <main className="wrap">
         <section className="hero" aria-labelledby="page-title">
           <div>
-            <h1 id="page-title">Robotics threat intelligence</h1>
-            <p>Security advisories and research on robotics and physical AI.</p>
+            <h1 id="page-title">Know what can hack your robot.</h1>
+            <p>Vulnerabilities, exploits and research for ROS, drones and physical AI, collected daily.</p>
           </div>
           <Robot booting={loading} mood={brief?.alert || urgent(alerts).length ? 'worried' : undefined} />
         </section>
+
+        <Alerts data={alerts} onRetry={retryAlerts} />
+        <Brief brief={brief} onRetry={retryBrief} />
 
         <div className="index-controls" ref={controls}>
         <nav className="type-tabs" aria-label="Record type">
@@ -547,9 +550,6 @@ export default function App() {
         </section>
         </>}
         </div>
-
-        <Alerts data={alerts} onRetry={retryAlerts} />
-        <Brief brief={brief} onRetry={retryBrief} />
 
         {showBacklog ? <Backlog data={alerts} /> : (
         <section className="results" aria-labelledby="records-heading">
