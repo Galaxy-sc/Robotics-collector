@@ -60,9 +60,14 @@ class Relevance(unittest.TestCase):
 
     def test_rvd_code_scanning_noise_is_filtered_but_cves_stay(self):
         model = relevance.fit('data', save_model=False)
-        noise = {**rec('n', 'RVD#1044: (warning) fscanf() without field width limits can crash with huge input', 'vuln'), 'source': 'rvd'}
+        noise = {**rec('n', 'RVD#1044: (warning) fscanf() without field width limits can crash with huge input', 'vuln'), 'source': 'rvd',
+                 'summary': '{ "type": "bug" }'}
         self.assertFalse(relevance.keep(model, noise))
-        robot = {**rec('r', "RVD#14: Insecure transport in SoftBank's Pepper and NAO robot's Qi Protocol", 'vuln'), 'source': 'rvd'}
+        weakness = {**rec('w', 'RVD#525: Missing parameter in ROS service call', 'vuln'), 'source': 'rvd',
+                    'summary': '{ "type": "weakness" }'}
+        self.assertFalse(relevance.keep(model, weakness))
+        robot = {**rec('r', "RVD#14: Insecure transport in SoftBank's Pepper and NAO robot's Qi Protocol", 'vuln'),
+                 'source': 'rvd', 'summary': '{ "type": "vulnerability" }'}
         self.assertTrue(relevance.keep(model, robot))
         cve = {**rec('c', 'RVD#1465: getchar.c in Vim allows remote attackers to execute commands', 'vuln'),
                'source': 'rvd', 'cve_id': 'CVE-2019-12735'}
@@ -79,6 +84,28 @@ class Relevance(unittest.TestCase):
             self.assertFalse(relevance.keep(model, rec('t', title, summary=summary)), title)
         for title in ('Backdoor in a humanoid robot controller', 'Drone GPS spoofing attack'):
             self.assertTrue(relevance.keep(model, rec('t', title)), title)
+
+    def test_robotics_dimensions_are_kept_and_lookalikes_are_rejected(self):
+        model = relevance.fit('data', save_model=False)
+        for title, summary in [
+            ('Security flaws in surgical robots allow remote manipulation of robot arms',
+             'A command injection in the da Vinci surgical robot controller.'),
+            ('Hacking agricultural autonomous tractors via GNSS spoofing',
+             'Researchers spoof GPS signals to hijack an autonomous farm tractor.'),
+            ('Underwater ROV BlueROV2 command injection in MAVLink bridge',
+             'The BlueROV2 bridge passes MAVLink messages to a shell.'),
+            ('Exoskeleton firmware backdoor lets attacker disable joint limits',
+             'A hardcoded credential in the Ekso exoskeleton firmware.'),
+            ('Humanoid robot policy jailbreak via prompt injection in scene text',
+             'A written instruction injects a prompt into a vision-language-action policy.'),
+        ]:
+            self.assertTrue(relevance.keep(model, rec('t', title, summary=summary)), title)
+        for title, summary in [
+            ('Deep learning for medical image diagnosis of tumors', 'A network classifies MRI scans.'),
+            ('Drone photography composition tips', 'A guide to aerial photography.'),
+            ('Website authentication bypass in a content management system', 'A CMS plugin flaw.'),
+        ]:
+            self.assertFalse(relevance.keep(model, rec('t', title, summary=summary)), title)
 
 if __name__ == '__main__':
     unittest.main()

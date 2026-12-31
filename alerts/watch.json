@@ -1,11 +1,139 @@
 [
- {"name":"ROS 2 / Fast DDS","repo":"eProsima/Fast-DDS","keyword":"Fast DDS","exposed":"Robots running ROS 2 with Fast DDS middleware"},
- {"name":"Cyclone DDS","repo":"eclipse-cyclonedds/cyclonedds","keyword":"Cyclone DDS","exposed":"Systems using Cyclone DDS, including ROS 2 setups"},
- {"name":"rosbridge","repo":"RobotWebTools/rosbridge_suite","keyword":"rosbridge","exposed":"Robots running rosbridge_server"},
- {"name":"PX4","repo":"PX4/PX4-Autopilot","keyword":"PX4","exposed":"Drones and vehicles running PX4"},
- {"name":"ArduPilot","repo":"ArduPilot/ardupilot","keyword":"ArduPilot","exposed":"Drones, rovers and boats running ArduPilot"},
- {"name":"Unitree","keyword":"Unitree","exposed":"Unitree robots; check the advisory for models"},
- {"name":"NVIDIA Isaac","keyword":"NVIDIA Isaac","exposed":"Systems using NVIDIA Isaac Sim, Isaac Lab or GR00T"},
- {"name":"Universal Robots","keyword":"Universal Robots","exposed":"Universal Robots arms; check the advisory for models"},
- {"name":"Robot vacuums","keyword":"robot vacuum","exposed":"Robot vacuums; check the advisory for models"}
+ {
+  "name": "ROS 2 / Fast DDS",
+  "repo": "eProsima/Fast-DDS",
+  "keyword": "Fast DDS",
+  "exposed": "Robots running ROS 2 with Fast DDS middleware"
+ },
+ {
+  "name": "Cyclone DDS",
+  "repo": "eclipse-cyclonedds/cyclonedds",
+  "keyword": "Cyclone DDS",
+  "exposed": "Systems using Cyclone DDS, including ROS 2 setups"
+ },
+ {
+  "name": "rosbridge",
+  "repo": "RobotWebTools/rosbridge_suite",
+  "keyword": "rosbridge",
+  "exposed": "Robots running rosbridge_server"
+ },
+ {
+  "name": "PX4",
+  "repo": "PX4/PX4-Autopilot",
+  "keyword": "PX4",
+  "exposed": "Drones and vehicles running PX4"
+ },
+ {
+  "name": "ArduPilot",
+  "repo": "ArduPilot/ardupilot",
+  "keyword": "ArduPilot",
+  "exposed": "Drones, rovers and boats running ArduPilot"
+ },
+ {
+  "name": "Unitree",
+  "keyword": "Unitree",
+  "exposed": "Unitree robots; check the advisory for models"
+ },
+ {
+  "name": "NVIDIA Isaac",
+  "keyword": "NVIDIA Isaac",
+  "exposed": "Systems using NVIDIA Isaac Sim, Isaac Lab or GR00T"
+ },
+ {
+  "name": "Universal Robots",
+  "keyword": "Universal Robots",
+  "exposed": "Universal Robots arms; check the advisory for models"
+ },
+ {
+  "name": "Robot vacuums",
+  "keyword": "robot vacuum",
+  "exposed": "Robot vacuums; check the advisory for models"
+ },
+ {
+  "name": "MAVLink",
+  "keyword": "MAVLink",
+  "exposed": "Drones and vehicles using MAVLink",
+  "repo": "mavlink/mavlink"
+ },
+ {
+  "name": "DJI",
+  "keyword": "DJI",
+  "exposed": "DJI drones and controllers"
+ },
+ {
+  "name": "iRobot Roomba",
+  "keyword": "Roomba",
+  "exposed": "Systems using iRobot Roomba; check the advisory for models"
+ },
+ {
+  "name": "ECOVACS",
+  "keyword": "ECOVACS",
+  "exposed": "Systems using ECOVACS; check the advisory for models"
+ },
+ {
+  "name": "Roborock",
+  "keyword": "Roborock",
+  "exposed": "Systems using Roborock; check the advisory for models"
+ },
+ {
+  "name": "KUKA",
+  "keyword": "KUKA",
+  "exposed": "Systems using KUKA; check the advisory for models"
+ },
+ {
+  "name": "FANUC",
+  "keyword": "FANUC",
+  "exposed": "Systems using FANUC; check the advisory for models"
+ },
+ {
+  "name": "ABB robots",
+  "keyword": "ABB robot",
+  "exposed": "Systems using ABB robots; check the advisory for models"
+ },
+ {
+  "name": "Yaskawa",
+  "keyword": "Yaskawa",
+  "exposed": "Systems using Yaskawa; check the advisory for models"
+ },
+ {
+  "name": "Franka",
+  "keyword": "Franka",
+  "exposed": "Systems using Franka; check the advisory for models"
+ },
+ {
+  "name": "Kinova",
+  "keyword": "Kinova",
+  "exposed": "Systems using Kinova; check the advisory for models"
+ },
+ {
+  "name": "Boston Dynamics",
+  "keyword": "Boston Dynamics",
+  "exposed": "Systems using Boston Dynamics; check the advisory for models"
+ },
+ {
+  "name": "LeRobot",
+  "keyword": "LeRobot",
+  "exposed": "Systems using LeRobot; check the advisory for models",
+  "repo": "huggingface/lerobot"
+ },
+ {
+  "name": "Surgical robots",
+  "keyword": "surgical robot",
+  "exposed": "Systems using Surgical robots; check the advisory for models"
+ },
+ {
+  "name": "Cobots",
+  "keyword": "cobot",
+  "exposed": "Systems using Cobots; check the advisory for models"
+ },
+ {
+  "name": "Exoskeletons",
+  "keyword": "exoskeleton",
+  "exposed": "Systems using Exoskeletons; check the advisory for models"
+ },
+ {
+  "name": "Autonomous vehicles",
+  "keyword": "autonomous vehicle",
+  "exposed": "Systems using Autonomous vehicles; check the advisory for models"
+ }
 ]

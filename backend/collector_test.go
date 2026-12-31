@@ -24,6 +24,10 @@ func TestClassifier(t *testing.T) {
 		{"paper", "A humanoid robot framework with security vulnerabilities", ""},
 		{"paper", "Robots", strings.Repeat("filler ", 300) + "remote code execution"},
 		{"cve", "CVE-2026-25874", "LeRobot unsafe pickle deserialization"},
+		{"paper", "Hacking agricultural autonomous tractors via GNSS spoofing", ""},
+		{"paper", "Security flaws in surgical robots allow remote manipulation", ""},
+		{"paper", "Exoskeleton firmware backdoor disable joint limits", ""},
+		{"paper", "Underwater ROV MAVLink command injection", ""},
 	}
 	for _, c := range keep {
 		it := EvidenceItem{Source: "arxiv", ItemType: c.kind, Title: c.title, Summary: c.summary}
@@ -37,6 +41,8 @@ func TestClassifier(t *testing.T) {
 		"Humanoid locomotion is vulnerable to noise",
 		"A new VLA benchmark for robot manipulation",
 		"Prompt injection in a chatbot",
+		"Deep learning for medical image diagnosis of tumors",
+		"Drone photography composition tips",
 	}
 	for _, title := range drop {
 		it := EvidenceItem{Source: "arxiv", ItemType: "paper", Title: title}
@@ -128,7 +134,7 @@ func TestAllCollectors(t *testing.T) {
 		case has("/search/repositories"):
 			return 200, `{"items":[{"full_name":"a/unitree-exploit","created_at":"` + ts + `"},{"full_name":"a/vla-attack","description":"` + text + `","created_at":"` + ts + `"}]}`
 		case has("aliasrobotics/RVD"):
-			return 200, `[{"number":1,"title":"bug","created_at":"` + ts + `"}]`
+			return 200, `[{"number":1,"title":"VGo Robot vulnerability: OS Command Injection","body":"{\"type\": \"vulnerability\"}","created_at":"` + ts + `"}]`
 		case has("api.github.com"):
 			return 200, ghsa
 		case has("osv.dev"):
@@ -181,6 +187,28 @@ func TestAllCollectors(t *testing.T) {
 	}
 	if it := store.items["nvd:CVE-2026-20002"]; it.EPSS != 0.42 || !slices.Contains(it.Exploits, "https://github.com/a/poc") || len(it.Exploits) < 3 {
 		t.Errorf("enrichment: %+v", it)
+	}
+}
+
+func TestRVDOnlyKeepsReportedVulnerabilities(t *testing.T) {
+	for _, c := range []struct {
+		title, body string
+		keep        bool
+	}{
+		{"VGo Robot vulnerability: OS Command Injection", `{"type": "vulnerability"}`, true},
+		{"Old issue without type", "CVE-2020-10278", true},
+		{"ROS 2 Trajectory topic vulnerable to DoS", "```yaml { \"type\": \"vulnerability\" }", true},
+		{"Hardcoded default credentials on IRC 5 OPC Server", `{"type": "exposure"}`, true},
+		{"DDS Security Access Control bypass", `{"type": "weakness"}`, true},
+		{"RVD#1044: (warning) fscanf()", `{"type": "bug"}`, false},
+		{"memory leak in rcl", `{"type": "weakness"}`, false},
+		{"Demo", "", false},
+		{"test", "", false},
+		{"readme update", "", false},
+	} {
+		if got := rvdVulnerability(c.title, c.body); got != c.keep {
+			t.Errorf("%q: got %v, want %v", c.title, got, c.keep)
+		}
 	}
 }
 

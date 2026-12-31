@@ -1,225 +1,1586 @@
 [
- {"id":"unitree-g1","name":"Unitree G1","vendor":"Unitree Robotics","kind":"Humanoid and legged",
-  "aliases":["unitree g1","g1 edu","unitree sdk"],
-  "vendor_terms":["unitree"],
-  "short_aliases":["g1"],
-  "uses":["ROS 2 / Fast DDS","Cyclone DDS"],
-  "components":["Unitree SDK2","ROS 2 (unitree_ros2)","Jetson Orin (EDU)"],
-  "source":"https://www.unitree.com/g1"},
- {"id":"unitree-go2","name":"Unitree Go2","vendor":"Unitree Robotics","kind":"Humanoid and legged",
-  "aliases":["unitree go2","go2 edu","go2 air","go2 pro","unitree sdk"],
-  "vendor_terms":["unitree"],
-  "short_aliases":["go2"],
-  "uses":[],
-  "components":["Unitree SDK2","DDS firmware services"],
-  "source":"https://www.unitree.com/go2"},
- {"id":"unitree-h1","name":"Unitree H1","vendor":"Unitree Robotics","kind":"Humanoid and legged",
-  "aliases":["unitree h1","unitree sdk"],
-  "vendor_terms":["unitree"],
-  "short_aliases":["h1"],
-  "uses":["ROS 2 / Fast DDS","Cyclone DDS"],
-  "components":["Unitree SDK2","ROS 2"],
-  "source":"https://www.unitree.com/h1"},
- {"id":"unitree-b2","name":"Unitree B2","vendor":"Unitree Robotics","kind":"Humanoid and legged",
-  "aliases":["unitree b2","unitree b2-w","unitree sdk"],
-  "vendor_terms":["unitree"],
-  "short_aliases":["b2"],
-  "uses":[],
-  "components":["Unitree SDK2"],
-  "source":"https://www.unitree.com/b2"},
- {"id":"boston-dynamics-spot","name":"Boston Dynamics Spot","vendor":"Boston Dynamics","kind":"Humanoid and legged",
-  "aliases":["boston dynamics","spot robot","spot quadruped","spot arm","spot cam"],
-  "uses":[],
-  "components":["Spot SDK","Spot CAM","Orbit"],
-  "source":"https://bostondynamics.com/products/spot/"},
- {"id":"agility-digit","name":"Agility Digit","vendor":"Agility Robotics","kind":"Humanoid and legged",
-  "aliases":["agility digit","agility robotics"],
-  "uses":[],
-  "components":["Agility Arc"],
-  "source":"https://agilityrobotics.com/"},
- {"id":"figure-02","name":"Figure 02","vendor":"Figure AI","kind":"Humanoid and legged",
-  "aliases":["figure 02","figure ai"],
-  "uses":[],
-  "components":["Helix"],
-  "source":"https://www.figure.ai/"},
- {"id":"fourier-gr1","name":"Fourier GR-1","vendor":"Fourier","kind":"Humanoid and legged",
-  "aliases":["fourier gr-?1","fourier intelligence"],
-  "uses":[],
-  "components":["Fourier SDK"],
-  "source":"https://www.fftai.com/"},
- {"id":"apptronik-apollo","name":"Apptronik Apollo","vendor":"Apptronik","kind":"Humanoid and legged",
-  "aliases":["apptronik"],
-  "uses":[],
-  "components":[],
-  "source":"https://apptronik.com/"},
- {"id":"turtlebot4","name":"TurtleBot 4","vendor":"Clearpath Robotics","kind":"Mobile robots",
-  "aliases":["turtlebot ?4","turtlebot4"],
-  "uses":["ROS 2 / Fast DDS","rosbridge"],
-  "components":["ROS 2 Humble/Jazzy","Fast DDS (default)","iRobot Create 3","Raspberry Pi 4"],
-  "source":"https://turtlebot.github.io/turtlebot4-user-manual/"},
- {"id":"clearpath-jackal","name":"Clearpath Jackal","vendor":"Clearpath Robotics","kind":"Mobile robots",
-  "aliases":["clearpath jackal","jackal ugv"],
-  "uses":["ROS 2 / Fast DDS"],
-  "components":["ROS 2"],
-  "source":"https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/"},
- {"id":"clearpath-husky","name":"Clearpath Husky","vendor":"Clearpath Robotics","kind":"Mobile robots",
-  "aliases":["clearpath husky","husky ugv"],
-  "uses":["ROS 2 / Fast DDS"],
-  "components":["ROS 2"],
-  "source":"https://clearpathrobotics.com/husky-unmanned-ground-vehicle-robot/"},
- {"id":"pal-tiago","name":"PAL Robotics TIAgo","vendor":"PAL Robotics","kind":"Mobile robots",
-  "aliases":["pal robotics","tiago\\+\\+","tiago robot"],
-  "uses":["ROS 2 / Fast DDS"],
-  "components":["ROS 2"],
-  "source":"https://pal-robotics.com/robots/tiago/"},
- {"id":"mir-mobile-robots","name":"MiR100 / MiR200 / MiR250","vendor":"Mobile Industrial Robots","kind":"Mobile robots",
-  "aliases":["mobile industrial robots","\\bmir ?(?:100|200|250|600|1200|1350)\\b"],
-  "uses":[],
-  "components":["MiR REST API","MiR Fleet"],
-  "source":"https://www.mobile-industrial-robots.com/"},
- {"id":"fetch-robot","name":"Fetch","vendor":"Fetch Robotics","kind":"Mobile robots",
-  "aliases":["fetch robotics","fetch mobile manipulator"],
-  "uses":[],
-  "components":["ROS 1"],
-  "source":"https://fetchrobotics.com/"},
- {"id":"rethink-baxter-sawyer","name":"Baxter / Sawyer","vendor":"Rethink Robotics","kind":"Robot arms",
-  "aliases":["rethink robotics","baxter","sawyer"],
-  "uses":[],
-  "components":["Intera SDK"],
-  "source":"https://www.rethinkrobotics.com/"},
- {"id":"universal-robots-ur","name":"Universal Robots UR3e / UR5e / UR10e","vendor":"Universal Robots","kind":"Robot arms",
-  "aliases":["universal robots","\\bur(?:3|5|10|16|20)e\\b","urscript","polyscope","urcaps"],
-  "uses":["Universal Robots"],
-  "components":["PolyScope","URScript","URCaps","RTDE"],
-  "source":"https://www.universal-robots.com/"},
- {"id":"franka-research","name":"Franka Research 3 / Panda","vendor":"Franka Robotics","kind":"Robot arms",
-  "aliases":["franka emika","franka research","franka robotics","franka panda","franka control interface"],
-  "uses":["ROS 2 / Fast DDS"],
-  "components":["Franka Control Interface","franka_ros2"],
-  "source":"https://franka.de/"},
- {"id":"kinova-gen3","name":"Kinova Gen3","vendor":"Kinova","kind":"Robot arms",
-  "aliases":["kinova","kortex"],
-  "uses":["ROS 2 / Fast DDS"],
-  "components":["Kortex API","ROS 2"],
-  "source":"https://www.kinovarobotics.com/"},
- {"id":"ufactory-xarm","name":"UFACTORY xArm","vendor":"UFACTORY","kind":"Robot arms",
-  "aliases":["ufactory","xarm"],
-  "uses":["ROS 2 / Fast DDS"],
-  "components":["UFACTORY Studio","xArm SDK","ROS 2"],
-  "source":"https://www.ufactory.cc/"},
- {"id":"lerobot-arms","name":"LeRobot arms (SO-100 / SO-101)","vendor":"Hugging Face","kind":"Robot arms",
-  "aliases":["lerobot","so-?100","so-?101"],
-  "uses":[],
-  "components":["LeRobot","SO-100/SO-101 arms"],
-  "source":"https://github.com/huggingface/lerobot"},
- {"id":"abb-robots","name":"ABB industrial robots","vendor":"ABB","kind":"Robot arms",
-  "aliases":["abb robot","abb irb","abb omnicore","robotware"],
-  "uses":[],
-  "components":["RobotWare","OmniCore"],
-  "source":"https://new.abb.com/products/robotics"},
- {"id":"fanuc-robots","name":"FANUC robots","vendor":"FANUC","kind":"Robot arms",
-  "aliases":["fanuc"],
-  "uses":[],
-  "components":["R-30iB controller","ROBOGUIDE"],
-  "source":"https://www.fanucamerica.com/"},
- {"id":"kuka-robots","name":"KUKA robots","vendor":"KUKA","kind":"Robot arms",
-  "aliases":["kuka"],
-  "uses":[],
-  "components":["KUKA SystemSoftware (KSS)","Sunrise.OS"],
-  "source":"https://www.kuka.com/"},
- {"id":"yaskawa-motoman","name":"Yaskawa Motoman","vendor":"Yaskawa","kind":"Robot arms",
-  "aliases":["yaskawa","motoman"],
-  "uses":[],
-  "components":["MotoPlus","INFORM"],
-  "source":"https://www.motoman.com/"},
- {"id":"softbank-nao","name":"SoftBank NAO","vendor":"SoftBank Robotics","kind":"Service and education",
-  "aliases":["nao robot","naoqi","softbank nao","\\bnao\\b"],
-  "uses":[],
-  "components":["NAOqi"],
-  "source":"https://www.aldebaran.com/en/nao"},
- {"id":"softbank-pepper","name":"SoftBank Pepper","vendor":"SoftBank Robotics","kind":"Service and education",
-  "aliases":["pepper robot","softbank pepper","pepper and nao"],
-  "uses":[],
-  "components":["NAOqi"],
-  "source":"https://www.aldebaran.com/en/pepper"},
- {"id":"ecovacs-deebot","name":"ECOVACS Deebot","vendor":"ECOVACS","kind":"Robot vacuums",
-  "aliases":["ecovacs deebot","deebot","ecovacs (?:robot )?vacuums?","ecovacs [^.]{0,40}vacuums?"],
-  "uses":[],
-  "components":["ECOVACS Home app","firmware"],
-  "source":"https://www.ecovacs.com/global/"},
- {"id":"irobot-roomba","name":"iRobot Roomba","vendor":"iRobot","kind":"Robot vacuums",
-  "aliases":["roomba","irobot"],
-  "uses":[],
-  "components":["iRobot OS","iRobot Home app"],
-  "source":"https://www.irobot.com/"},
- {"id":"roborock","name":"Roborock","vendor":"Roborock","kind":"Robot vacuums",
-  "aliases":["roborock"],
-  "uses":[],
-  "components":["Roborock app","firmware"],
-  "source":"https://us.roborock.com/"},
- {"id":"dreame-vacuums","name":"Dreame robot vacuums","vendor":"Dreame","kind":"Robot vacuums",
-  "aliases":["dreame"],
-  "uses":[],
-  "components":["Dreamehome app","firmware"],
-  "source":"https://www.dreame.tech/"},
- {"id":"neato-botvac","name":"Neato Botvac","vendor":"Neato Robotics","kind":"Robot vacuums",
-  "aliases":["neato","botvac"],
-  "uses":[],
-  "components":["Neato app"],
-  "source":"https://www.neatorobotics.com/"},
- {"id":"ecovacs-goat","name":"ECOVACS Goat","vendor":"ECOVACS","kind":"Lawn mowers",
-  "aliases":["ecovacs goat","ecovacs (?:robot )?lawnmowers?","ecovacs (?:robot )?lawn mowers?"],
-  "uses":[],
-  "components":["ECOVACS Home app","firmware"],
-  "source":"https://www.ecovacs.com/global/"},
- {"id":"husqvarna-automower","name":"Husqvarna Automower","vendor":"Husqvarna","kind":"Lawn mowers",
-  "aliases":["husqvarna","automower"],
-  "uses":[],
-  "components":["Automower Connect app","firmware"],
-  "source":"https://www.husqvarna.com/us/robotic-lawn-mowers/"},
- {"id":"yarbo","name":"Yarbo","vendor":"Yarbo","kind":"Lawn mowers",
-  "aliases":["yarbo"],
-  "uses":[],
-  "components":["Yarbo app","MQTT firmware services"],
-  "source":"https://www.yarbo.com/"},
- {"id":"dji-drones","name":"DJI consumer drones (Mavic / Mini / Air)","vendor":"DJI","kind":"Drones",
-  "aliases":["\\bdji\\b","mavic"],
-  "uses":[],
-  "components":["DJI Fly app","OcuSync","DUML"],
-  "source":"https://www.dji.com/"},
- {"id":"parrot-anafi","name":"Parrot ANAFI / AR.Drone","vendor":"Parrot","kind":"Drones",
-  "aliases":["parrot anafi","anafi","parrot ar\\.?drone"],
-  "uses":[],
-  "components":["FreeFlight app","MAVLink"],
-  "source":"https://www.parrot.com/"},
- {"id":"autel-evo","name":"Autel EVO","vendor":"Autel Robotics","kind":"Drones",
-  "aliases":["autel evo","autel robotics"],
-  "uses":[],
-  "components":["Autel Explorer app"],
-  "source":"https://autelrobotics.com/"},
- {"id":"skydio-x10","name":"Skydio X10","vendor":"Skydio","kind":"Drones",
-  "aliases":["skydio"],
-  "uses":[],
-  "components":["Skydio Autonomy","Skydio app"],
-  "source":"https://www.skydio.com/"},
- {"id":"ros2-robots","name":"ROS 2-based robots (generic)","vendor":"Generic","kind":"Software stacks",
-  "aliases":[],
-  "uses":["ROS 2 / Fast DDS","Cyclone DDS","rosbridge"],
-  "components":["ROS 2","Fast DDS","Cyclone DDS","rosbridge"],
-  "source":"https://docs.ros.org/"},
- {"id":"px4-drones","name":"PX4-based drones (generic)","vendor":"Generic","kind":"Software stacks",
-  "aliases":[],
-  "uses":["PX4"],
-  "components":["PX4 Autopilot","MAVLink","QGroundControl"],
-  "source":"https://px4.io/"},
- {"id":"ardupilot-robots","name":"ArduPilot-based robots (generic)","vendor":"Generic","kind":"Software stacks",
-  "aliases":[],
-  "uses":["ArduPilot"],
-  "components":["ArduPilot","MAVLink","Mission Planner"],
-  "source":"https://ardupilot.org/"},
- {"id":"nvidia-isaac-robots","name":"NVIDIA Isaac robots (generic)","vendor":"Generic","kind":"Software stacks",
-  "aliases":[],
-  "uses":["NVIDIA Isaac"],
-  "components":["Isaac Sim","Isaac Lab","Isaac ROS","GR00T"],
-  "source":"https://developer.nvidia.com/isaac"}
+ {
+  "id": "unitree-g1",
+  "name": "Unitree G1",
+  "vendor": "Unitree Robotics",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "unitree g1",
+   "g1 edu",
+   "unitree sdk"
+  ],
+  "vendor_terms": [
+   "unitree"
+  ],
+  "short_aliases": [
+   "g1"
+  ],
+  "uses": [
+   "ROS 2 / Fast DDS",
+   "Cyclone DDS"
+  ],
+  "components": [
+   "Unitree SDK2",
+   "ROS 2 (unitree_ros2)",
+   "Jetson Orin (EDU)"
+  ],
+  "source": "https://www.unitree.com/g1"
+ },
+ {
+  "id": "unitree-go2",
+  "name": "Unitree Go2",
+  "vendor": "Unitree Robotics",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "unitree go2",
+   "go2 edu",
+   "go2 air",
+   "go2 pro",
+   "unitree sdk"
+  ],
+  "vendor_terms": [
+   "unitree"
+  ],
+  "short_aliases": [
+   "go2"
+  ],
+  "uses": [],
+  "components": [
+   "Unitree SDK2",
+   "DDS firmware services"
+  ],
+  "source": "https://www.unitree.com/go2"
+ },
+ {
+  "id": "unitree-h1",
+  "name": "Unitree H1",
+  "vendor": "Unitree Robotics",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "unitree h1",
+   "unitree sdk"
+  ],
+  "vendor_terms": [
+   "unitree"
+  ],
+  "short_aliases": [
+   "h1"
+  ],
+  "uses": [
+   "ROS 2 / Fast DDS",
+   "Cyclone DDS"
+  ],
+  "components": [
+   "Unitree SDK2",
+   "ROS 2"
+  ],
+  "source": "https://www.unitree.com/h1"
+ },
+ {
+  "id": "unitree-b2",
+  "name": "Unitree B2",
+  "vendor": "Unitree Robotics",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "unitree b2",
+   "unitree b2-w",
+   "unitree sdk"
+  ],
+  "vendor_terms": [
+   "unitree"
+  ],
+  "short_aliases": [
+   "b2"
+  ],
+  "uses": [],
+  "components": [
+   "Unitree SDK2"
+  ],
+  "source": "https://www.unitree.com/b2"
+ },
+ {
+  "id": "boston-dynamics-spot",
+  "name": "Boston Dynamics Spot",
+  "vendor": "Boston Dynamics",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "boston dynamics",
+   "spot robot",
+   "spot quadruped",
+   "spot arm",
+   "spot cam"
+  ],
+  "uses": [],
+  "components": [
+   "Spot SDK",
+   "Spot CAM",
+   "Orbit"
+  ],
+  "source": "https://bostondynamics.com/products/spot/"
+ },
+ {
+  "id": "agility-digit",
+  "name": "Agility Digit",
+  "vendor": "Agility Robotics",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "agility digit",
+   "agility robotics"
+  ],
+  "uses": [],
+  "components": [
+   "Agility Arc"
+  ],
+  "source": "https://agilityrobotics.com/"
+ },
+ {
+  "id": "figure-02",
+  "name": "Figure 02",
+  "vendor": "Figure AI",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "figure 02",
+   "figure ai"
+  ],
+  "uses": [],
+  "components": [
+   "Helix"
+  ],
+  "source": "https://www.figure.ai/"
+ },
+ {
+  "id": "fourier-gr1",
+  "name": "Fourier GR-1",
+  "vendor": "Fourier",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "fourier gr-?1",
+   "fourier intelligence"
+  ],
+  "uses": [],
+  "components": [
+   "Fourier SDK"
+  ],
+  "source": "https://www.fftai.com/"
+ },
+ {
+  "id": "apptronik-apollo",
+  "name": "Apptronik Apollo",
+  "vendor": "Apptronik",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "apptronik"
+  ],
+  "uses": [],
+  "components": [],
+  "source": "https://apptronik.com/"
+ },
+ {
+  "id": "turtlebot4",
+  "name": "TurtleBot 4",
+  "vendor": "Clearpath Robotics",
+  "kind": "Mobile robots",
+  "aliases": [
+   "turtlebot ?4",
+   "turtlebot4"
+  ],
+  "uses": [
+   "ROS 2 / Fast DDS",
+   "rosbridge"
+  ],
+  "components": [
+   "ROS 2 Humble/Jazzy",
+   "Fast DDS (default)",
+   "iRobot Create 3",
+   "Raspberry Pi 4"
+  ],
+  "source": "https://turtlebot.github.io/turtlebot4-user-manual/"
+ },
+ {
+  "id": "clearpath-jackal",
+  "name": "Clearpath Jackal",
+  "vendor": "Clearpath Robotics",
+  "kind": "Mobile robots",
+  "aliases": [
+   "clearpath jackal",
+   "jackal ugv"
+  ],
+  "uses": [
+   "ROS 2 / Fast DDS"
+  ],
+  "components": [
+   "ROS 2"
+  ],
+  "source": "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/"
+ },
+ {
+  "id": "clearpath-husky",
+  "name": "Clearpath Husky",
+  "vendor": "Clearpath Robotics",
+  "kind": "Mobile robots",
+  "aliases": [
+   "clearpath husky",
+   "husky ugv"
+  ],
+  "uses": [
+   "ROS 2 / Fast DDS"
+  ],
+  "components": [
+   "ROS 2"
+  ],
+  "source": "https://clearpathrobotics.com/husky-unmanned-ground-vehicle-robot/"
+ },
+ {
+  "id": "pal-tiago",
+  "name": "PAL Robotics TIAgo",
+  "vendor": "PAL Robotics",
+  "kind": "Mobile robots",
+  "aliases": [
+   "pal robotics",
+   "tiago\\+\\+",
+   "tiago robot"
+  ],
+  "uses": [
+   "ROS 2 / Fast DDS"
+  ],
+  "components": [
+   "ROS 2"
+  ],
+  "source": "https://pal-robotics.com/robots/tiago/"
+ },
+ {
+  "id": "mir-mobile-robots",
+  "name": "MiR100 / MiR200 / MiR250",
+  "vendor": "Mobile Industrial Robots",
+  "kind": "Mobile robots",
+  "aliases": [
+   "mobile industrial robots",
+   "\\bmir ?(?:100|200|250|600|1200|1350)\\b"
+  ],
+  "uses": [],
+  "components": [
+   "MiR REST API",
+   "MiR Fleet"
+  ],
+  "source": "https://www.mobile-industrial-robots.com/"
+ },
+ {
+  "id": "fetch-robot",
+  "name": "Fetch",
+  "vendor": "Fetch Robotics",
+  "kind": "Mobile robots",
+  "aliases": [
+   "fetch robotics",
+   "fetch mobile manipulator"
+  ],
+  "uses": [],
+  "components": [
+   "ROS 1"
+  ],
+  "source": "https://fetchrobotics.com/"
+ },
+ {
+  "id": "rethink-baxter-sawyer",
+  "name": "Baxter / Sawyer",
+  "vendor": "Rethink Robotics",
+  "kind": "Robot arms",
+  "aliases": [
+   "rethink robotics",
+   "baxter",
+   "sawyer"
+  ],
+  "uses": [],
+  "components": [
+   "Intera SDK"
+  ],
+  "source": "https://www.rethinkrobotics.com/"
+ },
+ {
+  "id": "universal-robots-ur",
+  "name": "Universal Robots UR3e / UR5e / UR10e",
+  "vendor": "Universal Robots",
+  "kind": "Robot arms",
+  "aliases": [
+   "universal robots",
+   "\\bur(?:3|5|10|16|20)e\\b",
+   "urscript",
+   "polyscope",
+   "urcaps"
+  ],
+  "uses": [
+   "Universal Robots"
+  ],
+  "components": [
+   "PolyScope",
+   "URScript",
+   "URCaps",
+   "RTDE"
+  ],
+  "source": "https://www.universal-robots.com/"
+ },
+ {
+  "id": "franka-research",
+  "name": "Franka Research 3 / Panda",
+  "vendor": "Franka Robotics",
+  "kind": "Robot arms",
+  "aliases": [
+   "franka emika",
+   "franka research",
+   "franka robotics",
+   "franka panda",
+   "franka control interface"
+  ],
+  "uses": [
+   "ROS 2 / Fast DDS"
+  ],
+  "components": [
+   "Franka Control Interface",
+   "franka_ros2"
+  ],
+  "source": "https://franka.de/"
+ },
+ {
+  "id": "kinova-gen3",
+  "name": "Kinova Gen3",
+  "vendor": "Kinova",
+  "kind": "Robot arms",
+  "aliases": [
+   "kinova",
+   "kortex"
+  ],
+  "uses": [
+   "ROS 2 / Fast DDS"
+  ],
+  "components": [
+   "Kortex API",
+   "ROS 2"
+  ],
+  "source": "https://www.kinovarobotics.com/"
+ },
+ {
+  "id": "ufactory-xarm",
+  "name": "UFACTORY xArm",
+  "vendor": "UFACTORY",
+  "kind": "Robot arms",
+  "aliases": [
+   "ufactory",
+   "xarm"
+  ],
+  "uses": [
+   "ROS 2 / Fast DDS"
+  ],
+  "components": [
+   "UFACTORY Studio",
+   "xArm SDK",
+   "ROS 2"
+  ],
+  "source": "https://www.ufactory.cc/"
+ },
+ {
+  "id": "lerobot-arms",
+  "name": "LeRobot arms (SO-100 / SO-101)",
+  "vendor": "Hugging Face",
+  "kind": "Robot arms",
+  "aliases": [
+   "lerobot",
+   "so-?100",
+   "so-?101"
+  ],
+  "uses": [],
+  "components": [
+   "LeRobot",
+   "SO-100/SO-101 arms"
+  ],
+  "source": "https://github.com/huggingface/lerobot"
+ },
+ {
+  "id": "abb-robots",
+  "name": "ABB industrial robots",
+  "vendor": "ABB",
+  "kind": "Robot arms",
+  "aliases": [
+   "abb robot",
+   "abb irb",
+   "abb omnicore",
+   "robotware"
+  ],
+  "uses": [],
+  "components": [
+   "RobotWare",
+   "OmniCore"
+  ],
+  "source": "https://new.abb.com/products/robotics"
+ },
+ {
+  "id": "fanuc-robots",
+  "name": "FANUC robots",
+  "vendor": "FANUC",
+  "kind": "Robot arms",
+  "aliases": [
+   "fanuc"
+  ],
+  "uses": [],
+  "components": [
+   "R-30iB controller",
+   "ROBOGUIDE"
+  ],
+  "source": "https://www.fanucamerica.com/"
+ },
+ {
+  "id": "kuka-robots",
+  "name": "KUKA robots",
+  "vendor": "KUKA",
+  "kind": "Robot arms",
+  "aliases": [
+   "kuka"
+  ],
+  "uses": [],
+  "components": [
+   "KUKA SystemSoftware (KSS)",
+   "Sunrise.OS"
+  ],
+  "source": "https://www.kuka.com/"
+ },
+ {
+  "id": "yaskawa-motoman",
+  "name": "Yaskawa Motoman",
+  "vendor": "Yaskawa",
+  "kind": "Robot arms",
+  "aliases": [
+   "yaskawa",
+   "motoman"
+  ],
+  "uses": [],
+  "components": [
+   "MotoPlus",
+   "INFORM"
+  ],
+  "source": "https://www.motoman.com/"
+ },
+ {
+  "id": "softbank-nao",
+  "name": "SoftBank NAO",
+  "vendor": "SoftBank Robotics",
+  "kind": "Service and education",
+  "aliases": [
+   "nao robot",
+   "naoqi",
+   "softbank nao",
+   "\\bnao\\b"
+  ],
+  "uses": [],
+  "components": [
+   "NAOqi"
+  ],
+  "source": "https://www.aldebaran.com/en/nao"
+ },
+ {
+  "id": "softbank-pepper",
+  "name": "SoftBank Pepper",
+  "vendor": "SoftBank Robotics",
+  "kind": "Service and education",
+  "aliases": [
+   "pepper robot",
+   "softbank pepper",
+   "pepper and nao"
+  ],
+  "uses": [],
+  "components": [
+   "NAOqi"
+  ],
+  "source": "https://www.aldebaran.com/en/pepper"
+ },
+ {
+  "id": "ecovacs-deebot",
+  "name": "ECOVACS Deebot",
+  "vendor": "ECOVACS",
+  "kind": "Robot vacuums",
+  "aliases": [
+   "ecovacs deebot",
+   "deebot",
+   "ecovacs (?:robot )?vacuums?",
+   "ecovacs [^.]{0,40}vacuums?"
+  ],
+  "uses": [],
+  "components": [
+   "ECOVACS Home app",
+   "firmware"
+  ],
+  "source": "https://www.ecovacs.com/global/"
+ },
+ {
+  "id": "irobot-roomba",
+  "name": "iRobot Roomba",
+  "vendor": "iRobot",
+  "kind": "Robot vacuums",
+  "aliases": [
+   "roomba",
+   "irobot"
+  ],
+  "uses": [],
+  "components": [
+   "iRobot OS",
+   "iRobot Home app"
+  ],
+  "source": "https://www.irobot.com/"
+ },
+ {
+  "id": "roborock",
+  "name": "Roborock",
+  "vendor": "Roborock",
+  "kind": "Robot vacuums",
+  "aliases": [
+   "roborock"
+  ],
+  "uses": [],
+  "components": [
+   "Roborock app",
+   "firmware"
+  ],
+  "source": "https://us.roborock.com/"
+ },
+ {
+  "id": "dreame-vacuums",
+  "name": "Dreame robot vacuums",
+  "vendor": "Dreame",
+  "kind": "Robot vacuums",
+  "aliases": [
+   "dreame"
+  ],
+  "uses": [],
+  "components": [
+   "Dreamehome app",
+   "firmware"
+  ],
+  "source": "https://www.dreame.tech/"
+ },
+ {
+  "id": "neato-botvac",
+  "name": "Neato Botvac",
+  "vendor": "Neato Robotics",
+  "kind": "Robot vacuums",
+  "aliases": [
+   "neato",
+   "botvac"
+  ],
+  "uses": [],
+  "components": [
+   "Neato app"
+  ],
+  "source": "https://www.neatorobotics.com/"
+ },
+ {
+  "id": "ecovacs-goat",
+  "name": "ECOVACS Goat",
+  "vendor": "ECOVACS",
+  "kind": "Lawn mowers",
+  "aliases": [
+   "ecovacs goat",
+   "ecovacs (?:robot )?lawnmowers?",
+   "ecovacs (?:robot )?lawn mowers?"
+  ],
+  "uses": [],
+  "components": [
+   "ECOVACS Home app",
+   "firmware"
+  ],
+  "source": "https://www.ecovacs.com/global/"
+ },
+ {
+  "id": "husqvarna-automower",
+  "name": "Husqvarna Automower",
+  "vendor": "Husqvarna",
+  "kind": "Lawn mowers",
+  "aliases": [
+   "husqvarna",
+   "automower"
+  ],
+  "uses": [],
+  "components": [
+   "Automower Connect app",
+   "firmware"
+  ],
+  "source": "https://www.husqvarna.com/us/robotic-lawn-mowers/"
+ },
+ {
+  "id": "yarbo",
+  "name": "Yarbo",
+  "vendor": "Yarbo",
+  "kind": "Lawn mowers",
+  "aliases": [
+   "yarbo"
+  ],
+  "uses": [],
+  "components": [
+   "Yarbo app",
+   "MQTT firmware services"
+  ],
+  "source": "https://www.yarbo.com/"
+ },
+ {
+  "id": "dji-drones",
+  "name": "DJI consumer drones (Mavic / Mini / Air)",
+  "vendor": "DJI",
+  "kind": "Drones",
+  "aliases": [
+   "\\bdji\\b",
+   "mavic"
+  ],
+  "uses": [],
+  "components": [
+   "DJI Fly app",
+   "OcuSync",
+   "DUML"
+  ],
+  "source": "https://www.dji.com/"
+ },
+ {
+  "id": "parrot-anafi",
+  "name": "Parrot ANAFI / AR.Drone",
+  "vendor": "Parrot",
+  "kind": "Drones",
+  "aliases": [
+   "parrot anafi",
+   "anafi",
+   "parrot ar\\.?drone"
+  ],
+  "uses": [],
+  "components": [
+   "FreeFlight app",
+   "MAVLink"
+  ],
+  "source": "https://www.parrot.com/"
+ },
+ {
+  "id": "autel-evo",
+  "name": "Autel EVO",
+  "vendor": "Autel Robotics",
+  "kind": "Drones",
+  "aliases": [
+   "autel evo",
+   "autel robotics"
+  ],
+  "uses": [],
+  "components": [
+   "Autel Explorer app"
+  ],
+  "source": "https://autelrobotics.com/"
+ },
+ {
+  "id": "skydio-x10",
+  "name": "Skydio X10",
+  "vendor": "Skydio",
+  "kind": "Drones",
+  "aliases": [
+   "skydio"
+  ],
+  "uses": [],
+  "components": [
+   "Skydio Autonomy",
+   "Skydio app"
+  ],
+  "source": "https://www.skydio.com/"
+ },
+ {
+  "id": "ros2-robots",
+  "name": "ROS 2-based robots (generic)",
+  "vendor": "Generic",
+  "kind": "Software stacks",
+  "aliases": [],
+  "uses": [
+   "ROS 2 / Fast DDS",
+   "Cyclone DDS",
+   "rosbridge"
+  ],
+  "components": [
+   "ROS 2",
+   "Fast DDS",
+   "Cyclone DDS",
+   "rosbridge"
+  ],
+  "source": "https://docs.ros.org/"
+ },
+ {
+  "id": "px4-drones",
+  "name": "PX4-based drones (generic)",
+  "vendor": "Generic",
+  "kind": "Software stacks",
+  "aliases": [],
+  "uses": [
+   "PX4"
+  ],
+  "components": [
+   "PX4 Autopilot",
+   "MAVLink",
+   "QGroundControl"
+  ],
+  "source": "https://px4.io/"
+ },
+ {
+  "id": "ardupilot-robots",
+  "name": "ArduPilot-based robots (generic)",
+  "vendor": "Generic",
+  "kind": "Software stacks",
+  "aliases": [],
+  "uses": [
+   "ArduPilot"
+  ],
+  "components": [
+   "ArduPilot",
+   "MAVLink",
+   "Mission Planner"
+  ],
+  "source": "https://ardupilot.org/"
+ },
+ {
+  "id": "nvidia-isaac-robots",
+  "name": "NVIDIA Isaac robots (generic)",
+  "vendor": "Generic",
+  "kind": "Software stacks",
+  "aliases": [],
+  "uses": [
+   "NVIDIA Isaac"
+  ],
+  "components": [
+   "Isaac Sim",
+   "Isaac Lab",
+   "Isaac ROS",
+   "GR00T"
+  ],
+  "source": "https://developer.nvidia.com/isaac"
+ },
+ {
+  "id": "1x-neo",
+  "name": "1X Neo",
+  "vendor": "1X Technologies",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "1x neo",
+   "1x technologies",
+   "neo gamma"
+  ],
+  "uses": [],
+  "components": [
+   "1X app",
+   "Neo firmware"
+  ],
+  "source": "https://www.1x.tech/"
+ },
+ {
+  "id": "neura-4ne1",
+  "name": "Neura 4NE-1",
+  "vendor": "Neura Robotics",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "neura robotics",
+   "4ne-?1",
+   "neura robot"
+  ],
+  "uses": [],
+  "components": [
+   "Neura app"
+  ],
+  "source": "https://neura-robotics.com/"
+ },
+ {
+  "id": "ubtech-walker",
+  "name": "UBTech Walker",
+  "vendor": "UBTech Robotics",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "ubtech",
+   "walker s2?",
+   "walker robot"
+  ],
+  "uses": [],
+  "components": [
+   "UBTech SDK"
+  ],
+  "source": "https://www.ubtrobot.com/"
+ },
+ {
+  "id": "kepler-k2",
+  "name": "Kepler K2",
+  "vendor": "Kepler Robotics",
+  "kind": "Humanoid and legged",
+  "aliases": [
+   "kepler robot",
+   "kepler k2"
+  ],
+  "uses": [],
+  "components": [
+   "Kepler SDK"
+  ],
+  "source": "https://www.keplerhumanoid.com/"
+ },
+ {
+  "id": "dobot-arms",
+  "name": "Dobot arms",
+  "vendor": "Dobot",
+  "kind": "Robot arms",
+  "aliases": [
+   "dobot",
+   "magician"
+  ],
+  "uses": [],
+  "components": [
+   "DobotStudio",
+   "Dobot SDK"
+  ],
+  "source": "https://www.dobot.cc/"
+ },
+ {
+  "id": "staubli-arms",
+  "name": "Stäubli TX2 arms",
+  "vendor": "Stäubli",
+  "kind": "Robot arms",
+  "aliases": [
+   "st(?:ä|a)ubli",
+   "tx2-?60",
+   "tx2-?90"
+  ],
+  "uses": [],
+  "components": [
+   "ValStudio",
+   "CS9 controller"
+  ],
+  "source": "https://www.staubli.com/"
+ },
+ {
+  "id": "comau-arms",
+  "name": "Comau e.DO / Racer",
+  "vendor": "Comau",
+  "kind": "Robot arms",
+  "aliases": [
+   "comau",
+   "racer-?5",
+   "e\\.?do robot"
+  ],
+  "uses": [],
+  "components": [
+   "Comau SDK"
+  ],
+  "source": "https://www.comau.com/"
+ },
+ {
+  "id": "kawasaki-arms",
+  "name": "Kawasaki robots",
+  "vendor": "Kawasaki Robotics",
+  "kind": "Robot arms",
+  "aliases": [
+   "kawasaki robotics",
+   "kawasaki robot"
+  ],
+  "uses": [],
+  "components": [
+   "Kawasaki Controller"
+  ],
+  "source": "https://kawasakirobotics.com/"
+ },
+ {
+  "id": "epson-arms",
+  "name": "Epson robots",
+  "vendor": "Epson",
+  "kind": "Robot arms",
+  "aliases": [
+   "epson robot",
+   "epson rc"
+  ],
+  "uses": [],
+  "components": [
+   "RC+ controller"
+  ],
+  "source": "https://epson.com/robots"
+ },
+ {
+  "id": "yamaha-arms",
+  "name": "Yamaha robots",
+  "vendor": "Yamaha",
+  "kind": "Robot arms",
+  "aliases": [
+   "yamaha robot",
+   "yamaha rc"
+  ],
+  "uses": [],
+  "components": [
+   "RCX controller"
+  ],
+  "source": "https://global.yamaha-motor.com/robot/"
+ },
+ {
+  "id": "omron-ld",
+  "name": "Omron LD mobile robots",
+  "vendor": "Omron",
+  "kind": "Mobile robots",
+  "aliases": [
+   "omron ld",
+   "omron mobile robot"
+  ],
+  "uses": [
+   "ROS 2 / Fast DDS"
+  ],
+  "components": [
+   "ARCL",
+   "MobilePlanner"
+  ],
+  "source": "https://industrial.omron.com/"
+ },
+ {
+  "id": "serve-robotics",
+  "name": "Serve Robotics",
+  "vendor": "Serve Robotics",
+  "kind": "Delivery robots",
+  "aliases": [
+   "serve robotics",
+   "serve delivery robot"
+  ],
+  "uses": [],
+  "components": [
+   "Serve app"
+  ],
+  "source": "https://serverobotics.com/"
+ },
+ {
+  "id": "starship",
+  "name": "Starship delivery robot",
+  "vendor": "Starship Technologies",
+  "kind": "Delivery robots",
+  "aliases": [
+   "starship technologies",
+   "starship robot",
+   "starship delivery"
+  ],
+  "uses": [],
+  "components": [
+   "Starship app"
+  ],
+  "source": "https://www.starship.xyz/"
+ },
+ {
+  "id": "kiwibot",
+  "name": "Kiwibot",
+  "vendor": "Kiwibot",
+  "kind": "Delivery robots",
+  "aliases": [
+   "kiwibot"
+  ],
+  "uses": [],
+  "components": [
+   "Kiwibot app"
+  ],
+  "source": "https://kiwibot.com/"
+ },
+ {
+  "id": "locus",
+  "name": "Locus robots",
+  "vendor": "Locus Robotics",
+  "kind": "Warehouse robots",
+  "aliases": [
+   "locus robotics",
+   "locus robot"
+  ],
+  "uses": [],
+  "components": [
+   "Locus Fleet"
+  ],
+  "source": "https://locusrobotics.com/"
+ },
+ {
+  "id": "geekplus",
+  "name": "Geek+ robots",
+  "vendor": "Geek+",
+  "kind": "Warehouse robots",
+  "aliases": [
+   "geek\\+",
+   "geekplus",
+   "geek plus"
+  ],
+  "uses": [],
+  "components": [
+   "Geek+ RMS"
+  ],
+  "source": "https://www.geekplus.com/"
+ },
+ {
+  "id": "autostore",
+  "name": "AutoStore",
+  "vendor": "AutoStore",
+  "kind": "Warehouse robots",
+  "aliases": [
+   "autostore"
+  ],
+  "uses": [],
+  "components": [
+   "AutoStore controller"
+  ],
+  "source": "https://www.autostore.com/"
+ },
+ {
+  "id": "zipline",
+  "name": "Zipline drone",
+  "vendor": "Zipline",
+  "kind": "Drones",
+  "aliases": [
+   "zipline drone",
+   "zipline delivery"
+  ],
+  "uses": [],
+  "components": [
+   "Zipline app"
+  ],
+  "source": "https://www.flyzipline.com/"
+ },
+ {
+  "id": "wing-drone",
+  "name": "Wing drone",
+  "vendor": "Wing",
+  "kind": "Drones",
+  "aliases": [
+   "wing drone",
+   "wing delivery"
+  ],
+  "uses": [],
+  "components": [
+   "Wing app"
+  ],
+  "source": "https://wing.com/"
+ },
+ {
+  "id": "anduril",
+  "name": "Anduril Ghost / Anvil",
+  "vendor": "Anduril",
+  "kind": "Drones",
+  "aliases": [
+   "anduril",
+   "ghost 4",
+   "ghost-x"
+  ],
+  "uses": [],
+  "components": [
+   "Lattice"
+  ],
+  "source": "https://www.anduril.com/"
+ },
+ {
+  "id": "waymo",
+  "name": "Waymo Driver",
+  "vendor": "Waymo",
+  "kind": "Autonomous vehicles",
+  "aliases": [
+   "waymo",
+   "waymo driver"
+  ],
+  "uses": [],
+  "components": [
+   "Waymo Driver"
+  ],
+  "source": "https://waymo.com/"
+ },
+ {
+  "id": "cruise",
+  "name": "Cruise robotaxi",
+  "vendor": "Cruise",
+  "kind": "Autonomous vehicles",
+  "aliases": [
+   "cruise robotaxi",
+   "cruise autonomous"
+  ],
+  "uses": [],
+  "components": [
+   "Cruise Origin"
+  ],
+  "source": "https://getcruise.com/"
+ },
+ {
+  "id": "zoox",
+  "name": "Zoox robotaxi",
+  "vendor": "Zoox",
+  "kind": "Autonomous vehicles",
+  "aliases": [
+   "zoox"
+  ],
+  "uses": [],
+  "components": [
+   "Zoox app"
+  ],
+  "source": "https://zoox.com/"
+ },
+ {
+  "id": "nuro",
+  "name": "Nuro delivery vehicle",
+  "vendor": "Nuro",
+  "kind": "Autonomous vehicles",
+  "aliases": [
+   "nuro",
+   "nuro r2"
+  ],
+  "uses": [],
+  "components": [
+   "Nuro app"
+  ],
+  "source": "https://nuro.ai/"
+ },
+ {
+  "id": "mobileye",
+  "name": "Mobileye SuperVision",
+  "vendor": "Mobileye",
+  "kind": "Autonomous vehicles",
+  "aliases": [
+   "mobileye",
+   "supervision system"
+  ],
+  "uses": [],
+  "components": [
+   "EyeQ",
+   "SuperVision"
+  ],
+  "source": "https://www.mobileye.com/"
+ },
+ {
+  "id": "davinci",
+  "name": "da Vinci surgical robot",
+  "vendor": "Intuitive Surgical",
+  "kind": "Surgical robots",
+  "aliases": [
+   "da vinci surgical",
+   "intuitive surgical",
+   "da vinci xi",
+   "da vinci 5"
+  ],
+  "uses": [],
+  "components": [
+   "da Vinci console"
+  ],
+  "source": "https://www.intuitive.com/"
+ },
+ {
+  "id": "medtronic-hugo",
+  "name": "Medtronic Hugo RAS",
+  "vendor": "Medtronic",
+  "kind": "Surgical robots",
+  "aliases": [
+   "medtronic hugo",
+   "hugo ras"
+  ],
+  "uses": [],
+  "components": [
+   "Hugo RAS"
+  ],
+  "source": "https://www.medtronic.com/"
+ },
+ {
+  "id": "stryker-mako",
+  "name": "Stryker Mako",
+  "vendor": "Stryker",
+  "kind": "Surgical robots",
+  "aliases": [
+   "stryker mako",
+   "mako robot"
+  ],
+  "uses": [],
+  "components": [
+   "Mako System"
+  ],
+  "source": "https://www.stryker.com/"
+ },
+ {
+  "id": "ekso",
+  "name": "Ekso exoskeleton",
+  "vendor": "Ekso Bionics",
+  "kind": "Exoskeletons",
+  "aliases": [
+   "ekso bionics",
+   "ekso exoskeleton"
+  ],
+  "uses": [],
+  "components": [
+   "Ekso firmware"
+  ],
+  "source": "https://eksobionics.com/"
+ },
+ {
+  "id": "rewalk",
+  "name": "ReWalk exoskeleton",
+  "vendor": "ReWalk Robotics",
+  "kind": "Exoskeletons",
+  "aliases": [
+   "rewalk"
+  ],
+  "uses": [],
+  "components": [
+   "ReWalk firmware"
+  ],
+  "source": "https://rewalk.com/"
+ },
+ {
+  "id": "wandercraft",
+  "name": "Wandercraft exoskeleton",
+  "vendor": "Wandercraft",
+  "kind": "Exoskeletons",
+  "aliases": [
+   "wandercraft"
+  ],
+  "uses": [],
+  "components": [
+   "Wandercraft firmware"
+  ],
+  "source": "https://www.wandercraft.eu/"
+ },
+ {
+  "id": "sarcos",
+  "name": "Sarcos Guardian",
+  "vendor": "Sarcos",
+  "kind": "Exoskeletons",
+  "aliases": [
+   "sarcos",
+   "guardian xt"
+  ],
+  "uses": [],
+  "components": [
+   "Sarcos Guardian"
+  ],
+  "source": "https://www.sarcos.com/"
+ },
+ {
+  "id": "carbon-robotics",
+  "name": "Carbon Robotics LaserWeeder",
+  "vendor": "Carbon Robotics",
+  "kind": "Agricultural robots",
+  "aliases": [
+   "carbon robotics",
+   "laserweeder"
+  ],
+  "uses": [],
+  "components": [
+   "LaserWeeder"
+  ],
+  "source": "https://carbonrobotics.com/"
+ },
+ {
+  "id": "naio",
+  "name": "Naïo Oz",
+  "vendor": "Naïo Technologies",
+  "kind": "Agricultural robots",
+  "aliases": [
+   "naio technologies",
+   "naio oz",
+   "oz robot"
+  ],
+  "uses": [],
+  "components": [
+   "Oz firmware"
+  ],
+  "source": "https://www.naio-technologies.com/"
+ },
+ {
+  "id": "farmwise",
+  "name": "FarmWise Vulcan",
+  "vendor": "FarmWise",
+  "kind": "Agricultural robots",
+  "aliases": [
+   "farmwise",
+   "vulcan robot"
+  ],
+  "uses": [],
+  "components": [
+   "Vulcan"
+  ],
+  "source": "https://www.farmwise.ai/"
+ },
+ {
+  "id": "monarch-tractor",
+  "name": "Monarch MK-V",
+  "vendor": "Monarch Tractor",
+  "kind": "Agricultural robots",
+  "aliases": [
+   "monarch tractor",
+   "mk-v tractor"
+  ],
+  "uses": [],
+  "components": [
+   "MK-V firmware"
+  ],
+  "source": "https://www.monarchtractor.com/"
+ },
+ {
+  "id": "built-robotics",
+  "name": "Built Robotics Exosystem",
+  "vendor": "Built Robotics",
+  "kind": "Construction robots",
+  "aliases": [
+   "built robotics",
+   "exosystem"
+  ],
+  "uses": [],
+  "components": [
+   "Exosystem"
+  ],
+  "source": "https://www.builtrobotics.com/"
+ },
+ {
+  "id": "dusty-robotics",
+  "name": "Dusty Robotics FieldPrinter",
+  "vendor": "Dusty Robotics",
+  "kind": "Construction robots",
+  "aliases": [
+   "dusty robotics",
+   "fieldprinter"
+  ],
+  "uses": [],
+  "components": [
+   "FieldPrinter"
+  ],
+  "source": "https://www.dustyrobotics.com/"
+ },
+ {
+  "id": "hilti-jaibot",
+  "name": "Hilti Jaibot",
+  "vendor": "Hilti",
+  "kind": "Construction robots",
+  "aliases": [
+   "jaibot",
+   "hilti robot"
+  ],
+  "uses": [],
+  "components": [
+   "Jaibot"
+  ],
+  "source": "https://www.hilti.com/"
+ },
+ {
+  "id": "bluerov",
+  "name": "BlueROV2",
+  "vendor": "Blue Robotics",
+  "kind": "Underwater robots",
+  "aliases": [
+   "blue robotics",
+   "bluerov2?",
+   "ardusub"
+  ],
+  "uses": [
+   "ArduPilot"
+  ],
+  "components": [
+   "ArduSub",
+   "BlueOS"
+  ],
+  "source": "https://bluerobotics.com/"
+ },
+ {
+  "id": "seaeye",
+  "name": "Saab Seaeye ROV",
+  "vendor": "Saab Seaeye",
+  "kind": "Underwater robots",
+  "aliases": [
+   "seaeye",
+   "saab seaeye"
+  ],
+  "uses": [],
+  "components": [
+   "Seaeye control"
+  ],
+  "source": "https://www.seaeye.com/"
+ },
+ {
+  "id": "oceaneering-rov",
+  "name": "Oceaneering ROV",
+  "vendor": "Oceaneering",
+  "kind": "Underwater robots",
+  "aliases": [
+   "oceaneering"
+  ],
+  "uses": [],
+  "components": [
+   "Oceaneering ROV"
+  ],
+  "source": "https://www.oceaneering.com/"
+ },
+ {
+  "id": "mammotion",
+  "name": "Mammotion Luba",
+  "vendor": "Mammotion",
+  "kind": "Lawn mowers",
+  "aliases": [
+   "mammotion",
+   "luba robot"
+  ],
+  "uses": [],
+  "components": [
+   "Mammotion app"
+  ],
+  "source": "https://www.mammotion.com/"
+ },
+ {
+  "id": "eufy-vacuum",
+  "name": "Eufy robot vacuum",
+  "vendor": "Eufy",
+  "kind": "Robot vacuums",
+  "aliases": [
+   "eufy",
+   "robovac"
+  ],
+  "uses": [],
+  "components": [
+   "Eufy Clean app"
+  ],
+  "source": "https://www.eufy.com/"
+ },
+ {
+  "id": "shark-vacuum",
+  "name": "Shark robot vacuum",
+  "vendor": "SharkNinja",
+  "kind": "Robot vacuums",
+  "aliases": [
+   "sharkninja",
+   "shark robot vacuum",
+   "shark matrix",
+   "shark ai robot"
+  ],
+  "uses": [],
+  "components": [
+   "SharkClean app"
+  ],
+  "source": "https://www.sharkclean.com/"
+ },
+ {
+  "id": "segway-navimow",
+  "name": "Segway Navimow",
+  "vendor": "Segway",
+  "kind": "Lawn mowers",
+  "aliases": [
+   "navimow",
+   "segway robot"
+  ],
+  "uses": [],
+  "components": [
+   "Navimow app"
+  ],
+  "source": "https://navimow.segway.com/"
+ },
+ {
+  "id": "pudu",
+  "name": "PUDU service robots",
+  "vendor": "PUDU Robotics",
+  "kind": "Service and education",
+  "aliases": [
+   "pudu robotics",
+   "pudu robot",
+   "bella bot",
+   "kettybot"
+  ],
+  "uses": [],
+  "components": [
+   "PUDU app"
+  ],
+  "source": "https://www.pudurobotics.com/"
+ },
+ {
+  "id": "keenon",
+  "name": "Keenon service robots",
+  "vendor": "Keenon",
+  "kind": "Service and education",
+  "aliases": [
+   "keenon"
+  ],
+  "uses": [],
+  "components": [
+   "Keenon app"
+  ],
+  "source": "https://www.keenon.com/"
+ },
+ {
+  "id": "bear-robotics",
+  "name": "Bear Robotics Servi",
+  "vendor": "Bear Robotics",
+  "kind": "Service and education",
+  "aliases": [
+   "bear robotics",
+   "servi robot",
+   "servi\\+"
+  ],
+  "uses": [],
+  "components": [
+   "Servi app"
+  ],
+  "source": "https://www.bearrobotics.ai/"
+ },
+ {
+  "id": "diligent-moxi",
+  "name": "Diligent Moxi",
+  "vendor": "Diligent Robotics",
+  "kind": "Service and education",
+  "aliases": [
+   "diligent robotics",
+   "moxi robot"
+  ],
+  "uses": [],
+  "components": [
+   "Moxi"
+  ],
+  "source": "https://www.diligentrobots.com/"
+ },
+ {
+  "id": "reachy",
+  "name": "Reachy",
+  "vendor": "Pollen Robotics",
+  "kind": "Service and education",
+  "aliases": [
+   "reachy",
+   "pollen robotics"
+  ],
+  "uses": [],
+  "components": [
+   "Reachy SDK"
+  ],
+  "source": "https://www.pollen-robotics.com/"
+ },
+ {
+  "id": "zenoh-robots",
+  "name": "Zenoh-based robots (generic)",
+  "vendor": "Generic",
+  "kind": "Software stacks",
+  "aliases": [],
+  "uses": [
+   "Zenoh"
+  ],
+  "components": [
+   "Zenoh",
+   "zenoh-plugin-ros2dds"
+  ],
+  "source": "https://zenoh.io/"
+ },
+ {
+  "id": "open-rmf",
+  "name": "Open-RMF fleets (generic)",
+  "vendor": "Generic",
+  "kind": "Software stacks",
+  "aliases": [
+   "open-rmf",
+   "openrmf"
+  ],
+  "uses": [],
+  "components": [
+   "Open-RMF"
+  ],
+  "source": "https://www.open-rmf.org/"
+ },
+ {
+  "id": "mavlink-robots",
+  "name": "MAVLink robots (generic)",
+  "vendor": "Generic",
+  "kind": "Software stacks",
+  "aliases": [
+   "mavlink"
+  ],
+  "uses": [
+   "PX4",
+   "ArduPilot"
+  ],
+  "components": [
+   "MAVLink",
+   "QGroundControl",
+   "MAVSDK"
+  ],
+  "source": "https://mavlink.io/"
+ }
 ]

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T20:41+00:00",
+ "checked": "2026-12-31T21:54+00:00",
  "robots": [
   {
    "id": "unitree-g1",
@@ -547,6 +547,618 @@
     "NVIDIA Isaac"
    ],
    "source": "https://developer.nvidia.com/isaac"
+  },
+  {
+   "id": "1x-neo",
+   "name": "1X Neo",
+   "vendor": "1X Technologies",
+   "kind": "Humanoid and legged",
+   "components": [
+    "1X app",
+    "Neo firmware"
+   ],
+   "uses": [],
+   "source": "https://www.1x.tech/"
+  },
+  {
+   "id": "neura-4ne1",
+   "name": "Neura 4NE-1",
+   "vendor": "Neura Robotics",
+   "kind": "Humanoid and legged",
+   "components": [
+    "Neura app"
+   ],
+   "uses": [],
+   "source": "https://neura-robotics.com/"
+  },
+  {
+   "id": "ubtech-walker",
+   "name": "UBTech Walker",
+   "vendor": "UBTech Robotics",
+   "kind": "Humanoid and legged",
+   "components": [
+    "UBTech SDK"
+   ],
+   "uses": [],
+   "source": "https://www.ubtrobot.com/"
+  },
+  {
+   "id": "kepler-k2",
+   "name": "Kepler K2",
+   "vendor": "Kepler Robotics",
+   "kind": "Humanoid and legged",
+   "components": [
+    "Kepler SDK"
+   ],
+   "uses": [],
+   "source": "https://www.keplerhumanoid.com/"
+  },
+  {
+   "id": "dobot-arms",
+   "name": "Dobot arms",
+   "vendor": "Dobot",
+   "kind": "Robot arms",
+   "components": [
+    "DobotStudio",
+    "Dobot SDK"
+   ],
+   "uses": [],
+   "source": "https://www.dobot.cc/"
+  },
+  {
+   "id": "staubli-arms",
+   "name": "Stäubli TX2 arms",
+   "vendor": "Stäubli",
+   "kind": "Robot arms",
+   "components": [
+    "ValStudio",
+    "CS9 controller"
+   ],
+   "uses": [],
+   "source": "https://www.staubli.com/"
+  },
+  {
+   "id": "comau-arms",
+   "name": "Comau e.DO / Racer",
+   "vendor": "Comau",
+   "kind": "Robot arms",
+   "components": [
+    "Comau SDK"
+   ],
+   "uses": [],
+   "source": "https://www.comau.com/"
+  },
+  {
+   "id": "kawasaki-arms",
+   "name": "Kawasaki robots",
+   "vendor": "Kawasaki Robotics",
+   "kind": "Robot arms",
+   "components": [
+    "Kawasaki Controller"
+   ],
+   "uses": [],
+   "source": "https://kawasakirobotics.com/"
+  },
+  {
+   "id": "epson-arms",
+   "name": "Epson robots",
+   "vendor": "Epson",
+   "kind": "Robot arms",
+   "components": [
+    "RC+ controller"
+   ],
+   "uses": [],
+   "source": "https://epson.com/robots"
+  },
+  {
+   "id": "yamaha-arms",
+   "name": "Yamaha robots",
+   "vendor": "Yamaha",
+   "kind": "Robot arms",
+   "components": [
+    "RCX controller"
+   ],
+   "uses": [],
+   "source": "https://global.yamaha-motor.com/robot/"
+  },
+  {
+   "id": "omron-ld",
+   "name": "Omron LD mobile robots",
+   "vendor": "Omron",
+   "kind": "Mobile robots",
+   "components": [
+    "ARCL",
+    "MobilePlanner"
+   ],
+   "uses": [
+    "ROS 2 / Fast DDS"
+   ],
+   "source": "https://industrial.omron.com/"
+  },
+  {
+   "id": "serve-robotics",
+   "name": "Serve Robotics",
+   "vendor": "Serve Robotics",
+   "kind": "Delivery robots",
+   "components": [
+    "Serve app"
+   ],
+   "uses": [],
+   "source": "https://serverobotics.com/"
+  },
+  {
+   "id": "starship",
+   "name": "Starship delivery robot",
+   "vendor": "Starship Technologies",
+   "kind": "Delivery robots",
+   "components": [
+    "Starship app"
+   ],
+   "uses": [],
+   "source": "https://www.starship.xyz/"
+  },
+  {
+   "id": "kiwibot",
+   "name": "Kiwibot",
+   "vendor": "Kiwibot",
+   "kind": "Delivery robots",
+   "components": [
+    "Kiwibot app"
+   ],
+   "uses": [],
+   "source": "https://kiwibot.com/"
+  },
+  {
+   "id": "locus",
+   "name": "Locus robots",
+   "vendor": "Locus Robotics",
+   "kind": "Warehouse robots",
+   "components": [
+    "Locus Fleet"
+   ],
+   "uses": [],
+   "source": "https://locusrobotics.com/"
+  },
+  {
+   "id": "geekplus",
+   "name": "Geek+ robots",
+   "vendor": "Geek+",
+   "kind": "Warehouse robots",
+   "components": [
+    "Geek+ RMS"
+   ],
+   "uses": [],
+   "source": "https://www.geekplus.com/"
+  },
+  {
+   "id": "autostore",
+   "name": "AutoStore",
+   "vendor": "AutoStore",
+   "kind": "Warehouse robots",
+   "components": [
+    "AutoStore controller"
+   ],
+   "uses": [],
+   "source": "https://www.autostore.com/"
+  },
+  {
+   "id": "zipline",
+   "name": "Zipline drone",
+   "vendor": "Zipline",
+   "kind": "Drones",
+   "components": [
+    "Zipline app"
+   ],
+   "uses": [],
+   "source": "https://www.flyzipline.com/"
+  },
+  {
+   "id": "wing-drone",
+   "name": "Wing drone",
+   "vendor": "Wing",
+   "kind": "Drones",
+   "components": [
+    "Wing app"
+   ],
+   "uses": [],
+   "source": "https://wing.com/"
+  },
+  {
+   "id": "anduril",
+   "name": "Anduril Ghost / Anvil",
+   "vendor": "Anduril",
+   "kind": "Drones",
+   "components": [
+    "Lattice"
+   ],
+   "uses": [],
+   "source": "https://www.anduril.com/"
+  },
+  {
+   "id": "waymo",
+   "name": "Waymo Driver",
+   "vendor": "Waymo",
+   "kind": "Autonomous vehicles",
+   "components": [
+    "Waymo Driver"
+   ],
+   "uses": [],
+   "source": "https://waymo.com/"
+  },
+  {
+   "id": "cruise",
+   "name": "Cruise robotaxi",
+   "vendor": "Cruise",
+   "kind": "Autonomous vehicles",
+   "components": [
+    "Cruise Origin"
+   ],
+   "uses": [],
+   "source": "https://getcruise.com/"
+  },
+  {
+   "id": "zoox",
+   "name": "Zoox robotaxi",
+   "vendor": "Zoox",
+   "kind": "Autonomous vehicles",
+   "components": [
+    "Zoox app"
+   ],
+   "uses": [],
+   "source": "https://zoox.com/"
+  },
+  {
+   "id": "nuro",
+   "name": "Nuro delivery vehicle",
+   "vendor": "Nuro",
+   "kind": "Autonomous vehicles",
+   "components": [
+    "Nuro app"
+   ],
+   "uses": [],
+   "source": "https://nuro.ai/"
+  },
+  {
+   "id": "mobileye",
+   "name": "Mobileye SuperVision",
+   "vendor": "Mobileye",
+   "kind": "Autonomous vehicles",
+   "components": [
+    "EyeQ",
+    "SuperVision"
+   ],
+   "uses": [],
+   "source": "https://www.mobileye.com/"
+  },
+  {
+   "id": "davinci",
+   "name": "da Vinci surgical robot",
+   "vendor": "Intuitive Surgical",
+   "kind": "Surgical robots",
+   "components": [
+    "da Vinci console"
+   ],
+   "uses": [],
+   "source": "https://www.intuitive.com/"
+  },
+  {
+   "id": "medtronic-hugo",
+   "name": "Medtronic Hugo RAS",
+   "vendor": "Medtronic",
+   "kind": "Surgical robots",
+   "components": [
+    "Hugo RAS"
+   ],
+   "uses": [],
+   "source": "https://www.medtronic.com/"
+  },
+  {
+   "id": "stryker-mako",
+   "name": "Stryker Mako",
+   "vendor": "Stryker",
+   "kind": "Surgical robots",
+   "components": [
+    "Mako System"
+   ],
+   "uses": [],
+   "source": "https://www.stryker.com/"
+  },
+  {
+   "id": "ekso",
+   "name": "Ekso exoskeleton",
+   "vendor": "Ekso Bionics",
+   "kind": "Exoskeletons",
+   "components": [
+    "Ekso firmware"
+   ],
+   "uses": [],
+   "source": "https://eksobionics.com/"
+  },
+  {
+   "id": "rewalk",
+   "name": "ReWalk exoskeleton",
+   "vendor": "ReWalk Robotics",
+   "kind": "Exoskeletons",
+   "components": [
+    "ReWalk firmware"
+   ],
+   "uses": [],
+   "source": "https://rewalk.com/"
+  },
+  {
+   "id": "wandercraft",
+   "name": "Wandercraft exoskeleton",
+   "vendor": "Wandercraft",
+   "kind": "Exoskeletons",
+   "components": [
+    "Wandercraft firmware"
+   ],
+   "uses": [],
+   "source": "https://www.wandercraft.eu/"
+  },
+  {
+   "id": "sarcos",
+   "name": "Sarcos Guardian",
+   "vendor": "Sarcos",
+   "kind": "Exoskeletons",
+   "components": [
+    "Sarcos Guardian"
+   ],
+   "uses": [],
+   "source": "https://www.sarcos.com/"
+  },
+  {
+   "id": "carbon-robotics",
+   "name": "Carbon Robotics LaserWeeder",
+   "vendor": "Carbon Robotics",
+   "kind": "Agricultural robots",
+   "components": [
+    "LaserWeeder"
+   ],
+   "uses": [],
+   "source": "https://carbonrobotics.com/"
+  },
+  {
+   "id": "naio",
+   "name": "Naïo Oz",
+   "vendor": "Naïo Technologies",
+   "kind": "Agricultural robots",
+   "components": [
+    "Oz firmware"
+   ],
+   "uses": [],
+   "source": "https://www.naio-technologies.com/"
+  },
+  {
+   "id": "farmwise",
+   "name": "FarmWise Vulcan",
+   "vendor": "FarmWise",
+   "kind": "Agricultural robots",
+   "components": [
+    "Vulcan"
+   ],
+   "uses": [],
+   "source": "https://www.farmwise.ai/"
+  },
+  {
+   "id": "monarch-tractor",
+   "name": "Monarch MK-V",
+   "vendor": "Monarch Tractor",
+   "kind": "Agricultural robots",
+   "components": [
+    "MK-V firmware"
+   ],
+   "uses": [],
+   "source": "https://www.monarchtractor.com/"
+  },
+  {
+   "id": "built-robotics",
+   "name": "Built Robotics Exosystem",
+   "vendor": "Built Robotics",
+   "kind": "Construction robots",
+   "components": [
+    "Exosystem"
+   ],
+   "uses": [],
+   "source": "https://www.builtrobotics.com/"
+  },
+  {
+   "id": "dusty-robotics",
+   "name": "Dusty Robotics FieldPrinter",
+   "vendor": "Dusty Robotics",
+   "kind": "Construction robots",
+   "components": [
+    "FieldPrinter"
+   ],
+   "uses": [],
+   "source": "https://www.dustyrobotics.com/"
+  },
+  {
+   "id": "hilti-jaibot",
+   "name": "Hilti Jaibot",
+   "vendor": "Hilti",
+   "kind": "Construction robots",
+   "components": [
+    "Jaibot"
+   ],
+   "uses": [],
+   "source": "https://www.hilti.com/"
+  },
+  {
+   "id": "bluerov",
+   "name": "BlueROV2",
+   "vendor": "Blue Robotics",
+   "kind": "Underwater robots",
+   "components": [
+    "ArduSub",
+    "BlueOS"
+   ],
+   "uses": [
+    "ArduPilot"
+   ],
+   "source": "https://bluerobotics.com/"
+  },
+  {
+   "id": "seaeye",
+   "name": "Saab Seaeye ROV",
+   "vendor": "Saab Seaeye",
+   "kind": "Underwater robots",
+   "components": [
+    "Seaeye control"
+   ],
+   "uses": [],
+   "source": "https://www.seaeye.com/"
+  },
+  {
+   "id": "oceaneering-rov",
+   "name": "Oceaneering ROV",
+   "vendor": "Oceaneering",
+   "kind": "Underwater robots",
+   "components": [
+    "Oceaneering ROV"
+   ],
+   "uses": [],
+   "source": "https://www.oceaneering.com/"
+  },
+  {
+   "id": "mammotion",
+   "name": "Mammotion Luba",
+   "vendor": "Mammotion",
+   "kind": "Lawn mowers",
+   "components": [
+    "Mammotion app"
+   ],
+   "uses": [],
+   "source": "https://www.mammotion.com/"
+  },
+  {
+   "id": "eufy-vacuum",
+   "name": "Eufy robot vacuum",
+   "vendor": "Eufy",
+   "kind": "Robot vacuums",
+   "components": [
+    "Eufy Clean app"
+   ],
+   "uses": [],
+   "source": "https://www.eufy.com/"
+  },
+  {
+   "id": "shark-vacuum",
+   "name": "Shark robot vacuum",
+   "vendor": "SharkNinja",
+   "kind": "Robot vacuums",
+   "components": [
+    "SharkClean app"
+   ],
+   "uses": [],
+   "source": "https://www.sharkclean.com/"
+  },
+  {
+   "id": "segway-navimow",
+   "name": "Segway Navimow",
+   "vendor": "Segway",
+   "kind": "Lawn mowers",
+   "components": [
+    "Navimow app"
+   ],
+   "uses": [],
+   "source": "https://navimow.segway.com/"
+  },
+  {
+   "id": "pudu",
+   "name": "PUDU service robots",
+   "vendor": "PUDU Robotics",
+   "kind": "Service and education",
+   "components": [
+    "PUDU app"
+   ],
+   "uses": [],
+   "source": "https://www.pudurobotics.com/"
+  },
+  {
+   "id": "keenon",
+   "name": "Keenon service robots",
+   "vendor": "Keenon",
+   "kind": "Service and education",
+   "components": [
+    "Keenon app"
+   ],
+   "uses": [],
+   "source": "https://www.keenon.com/"
+  },
+  {
+   "id": "bear-robotics",
+   "name": "Bear Robotics Servi",
+   "vendor": "Bear Robotics",
+   "kind": "Service and education",
+   "components": [
+    "Servi app"
+   ],
+   "uses": [],
+   "source": "https://www.bearrobotics.ai/"
+  },
+  {
+   "id": "diligent-moxi",
+   "name": "Diligent Moxi",
+   "vendor": "Diligent Robotics",
+   "kind": "Service and education",
+   "components": [
+    "Moxi"
+   ],
+   "uses": [],
+   "source": "https://www.diligentrobots.com/"
+  },
+  {
+   "id": "reachy",
+   "name": "Reachy",
+   "vendor": "Pollen Robotics",
+   "kind": "Service and education",
+   "components": [
+    "Reachy SDK"
+   ],
+   "uses": [],
+   "source": "https://www.pollen-robotics.com/"
+  },
+  {
+   "id": "zenoh-robots",
+   "name": "Zenoh-based robots (generic)",
+   "vendor": "Generic",
+   "kind": "Software stacks",
+   "components": [
+    "Zenoh",
+    "zenoh-plugin-ros2dds"
+   ],
+   "uses": [
+    "Zenoh"
+   ],
+   "source": "https://zenoh.io/"
+  },
+  {
+   "id": "open-rmf",
+   "name": "Open-RMF fleets (generic)",
+   "vendor": "Generic",
+   "kind": "Software stacks",
+   "components": [
+    "Open-RMF"
+   ],
+   "uses": [],
+   "source": "https://www.open-rmf.org/"
+  },
+  {
+   "id": "mavlink-robots",
+   "name": "MAVLink robots (generic)",
+   "vendor": "Generic",
+   "kind": "Software stacks",
+   "components": [
+    "MAVLink",
+    "QGroundControl",
+    "MAVSDK"
+   ],
+   "uses": [
+    "PX4",
+    "ArduPilot"
+   ],
+   "source": "https://mavlink.io/"
   }
  ],
  "records": {
@@ -610,6 +1222,34 @@
     "robot": "nvidia-isaac-robots",
     "match": "uses",
     "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2026-133716": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-133717": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-133718": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-133719": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
    }
   ],
   "CVE-2026-24219": [
@@ -729,11 +1369,21 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "GHSA-6j92-jp7c-pcwh": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -743,6 +1393,11 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "MAVLink"
    }
   ],
   "GHSA-p8f8-79c6-vgvg": [
@@ -793,6 +1448,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -847,6 +1507,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "GHSA-6prg-7f44-f36j": [
@@ -897,6 +1562,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -951,6 +1621,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "GHSA-5fgv-8wxq-3f69": [
@@ -1001,6 +1676,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -1055,6 +1735,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-161962": [
@@ -1105,6 +1790,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -1159,6 +1849,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "GHSA-w75r-338m-pc5x": [
@@ -1209,6 +1904,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -1263,6 +1963,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-162649": [
@@ -1313,6 +2018,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -1367,6 +2077,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-162648": [
@@ -1417,6 +2132,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -1471,6 +2191,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-162646": [
@@ -1521,6 +2246,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -1575,6 +2305,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-162644": [
@@ -1625,6 +2360,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -1679,6 +2419,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-162631": [
@@ -1729,6 +2474,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -1783,6 +2533,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-162629": [
@@ -1833,6 +2588,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -1887,6 +2647,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-162622": [
@@ -1937,6 +2702,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -1991,6 +2761,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-161321": [
@@ -2041,6 +2816,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -2095,6 +2875,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-53589": [
@@ -2145,6 +2930,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -2199,6 +2989,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-53590": [
@@ -2249,6 +3044,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -2303,6 +3103,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-49861": [
@@ -2353,6 +3158,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -2407,6 +3217,39 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-128907": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-128908": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-128909": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-128910": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
    }
   ],
   "CVE-2026-115533": [
@@ -2430,6 +3273,41 @@
     "why": "Unitree Go2"
    }
   ],
+  "CVE-2026-114353": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-114354": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "dji"
+   }
+  ],
+  "CVE-2026-114355": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-114356": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-114357": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
   "CVE-2026-65141": [
    {
     "robot": "nvidia-isaac-robots",
@@ -2437,9 +3315,21 @@
     "why": "NVIDIA Isaac"
    }
   ],
+  "CVE-2026-53605": [
+   {
+    "robot": "reachy",
+    "match": "named",
+    "why": "Reachy"
+   }
+  ],
   "CVE-2026-102808": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -2449,6 +3339,25 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-96455": [
+   {
+    "robot": "reachy",
+    "match": "named",
+    "why": "Reachy"
+   }
+  ],
+  "CVE-2026-96456": [
+   {
+    "robot": "reachy",
+    "match": "named",
+    "why": "Reachy"
    }
   ],
   "GHSA-p4mg-89mm-2mjf": [
@@ -2499,6 +3408,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -2553,6 +3467,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2025-67108": [
@@ -2603,6 +3522,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -2657,6 +3581,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2025-63829": [
@@ -2707,6 +3636,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -2761,6 +3695,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-45094": [
@@ -2811,6 +3750,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -2865,6 +3809,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-45096": [
@@ -2917,6 +3866,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-86713": [
@@ -2924,11 +3878,21 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "CVE-2026-86714": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -2983,6 +3947,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-86096": [
@@ -2990,11 +3959,21 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "CVE-2026-86097": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -3018,6 +3997,11 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "CVE-2026-76639": [
@@ -3039,6 +4023,13 @@
     "robot": "dji-drones",
     "match": "named",
     "why": "DJI"
+   }
+  ],
+  "CVE-2026-55419": [
+   {
+    "robot": "reachy",
+    "match": "named",
+    "why": "Reachy"
    }
   ],
   "CVE-2026-78255": [
@@ -3187,6 +4178,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-22591": [
@@ -3237,6 +4233,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -3291,6 +4292,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-63340": [
@@ -3343,6 +4349,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2026-38971": [
@@ -3350,6 +4361,16 @@
     "robot": "ardupilot-robots",
     "match": "uses",
     "why": "ArduPilot"
+   },
+   {
+    "robot": "bluerov",
+    "match": "uses",
+    "why": "ArduPilot"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "MAVLink"
    }
   ],
   "CVE-2026-10557": [
@@ -3376,6 +4397,16 @@
   "CVE-2024-48519": [
    {
     "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   },
+   {
+    "robot": "bluerov",
+    "match": "uses",
+    "why": "ArduPilot"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "ArduPilot"
    }
@@ -3451,6 +4482,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2025-64438": [
@@ -3501,6 +4537,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -3555,6 +4596,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2025-62603": [
@@ -3605,6 +4651,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -3659,6 +4710,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2025-64098": [
@@ -3709,6 +4765,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -3763,6 +4824,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2025-62600": [
@@ -3813,6 +4879,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -3867,6 +4938,18 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-1579": [
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "MAVLink"
    }
   ],
   "CVE-2026-32743": [
@@ -3874,11 +4957,21 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "MAVLink"
    }
   ],
   "CVE-2026-32706": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -3888,6 +4981,11 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "CVE-2026-32713": [
@@ -3895,6 +4993,11 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "MAVLink"
    }
   ],
   "CVE-2026-32709": [
@@ -3902,11 +5005,21 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "MAVLink"
    }
   ],
   "CVE-2026-32705": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -3916,11 +5029,21 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "CVE-2026-32724": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -3930,11 +5053,21 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "CVE-2026-26742": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -3956,6 +5089,11 @@
   "CVE-2025-15150": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -4130,6 +5268,11 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "GHSA-rfc7-3pxc-c68p": [
@@ -4137,11 +5280,21 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "CVE-2025-9020": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -4170,6 +5323,11 @@
   "CVE-2025-5640": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -4239,6 +5397,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -4346,6 +5509,11 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "GHSA-55wq-2hgm-75m4": [
@@ -4353,6 +5521,11 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "mavlink"
    }
   ],
   "CVE-2024-38951": [
@@ -4360,11 +5533,21 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "MavLink"
    }
   ],
   "CVE-2024-38952": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -4419,6 +5602,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2024-30258": [
@@ -4471,6 +5659,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2024-33844": [
@@ -4485,6 +5678,11 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "CVE-2024-30799": [
@@ -4492,11 +5690,21 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "CVE-2024-29460": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -4607,11 +5815,21 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "GHSA-p74g-gvg5-6pgc": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -4666,6 +5884,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2023-50257": [
@@ -4718,11 +5941,21 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2024-24254": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -4732,11 +5965,21 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "GHSA-x57h-c282-63hg": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -4760,11 +6003,21 @@
     "robot": "px4-drones",
     "match": "uses",
     "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
+    "match": "uses",
+    "why": "PX4"
    }
   ],
   "CVE-2023-46256": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -4819,6 +6072,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2023-39948": [
@@ -4869,6 +6127,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -4923,6 +6186,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2023-39947": [
@@ -4973,6 +6241,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -5027,6 +6300,11 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2023-39945": [
@@ -5077,6 +6355,11 @@
    },
    {
     "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
    }
@@ -5131,11 +6414,21 @@
     "robot": "ros2-robots",
     "match": "uses",
     "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "omron-ld",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
    }
   ],
   "CVE-2021-46896": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -5150,6 +6443,11 @@
   "CVE-2021-34125": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }
@@ -5185,6 +6483,16 @@
   "CVE-2022-28711": [
    {
     "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   },
+   {
+    "robot": "bluerov",
+    "match": "uses",
+    "why": "ArduPilot"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "ArduPilot"
    }
@@ -5238,11 +6546,32 @@
     "why": "Universal Robots"
    }
   ],
+  "CVE-2020-10283": [
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "MAVLink"
+   }
+  ],
   "CVE-2020-12739": [
    {
     "robot": "fanuc-robots",
     "match": "named",
     "why": "Fanuc"
+   }
+  ],
+  "CVE-2020-10281": [
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "MAVLink"
+   }
+  ],
+  "CVE-2020-10282": [
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "MAVLink"
    }
   ],
   "CVE-2019-3945": [
@@ -5325,6 +6654,13 @@
     "robot": "neato-botvac",
     "match": "named",
     "why": "Neato"
+   }
+  ],
+  "541": [
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "MAVLINK"
    }
   ],
   "CVE-2019-13584": [
@@ -5450,6 +6786,11 @@
   "CVE-2015-8108": [
    {
     "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   },
+   {
+    "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
    }

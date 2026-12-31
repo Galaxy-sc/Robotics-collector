@@ -16,16 +16,34 @@ var (
 	// This is the positive domain gate; deciding what is noise happens in ai/relevance.py,
 	// where a learned model uses examples and human feedback instead of a word list.
 	physicalRobotRe = regexp.MustCompile(`(?i)\b(` + strings.Join([]string{
-		`ros`, `ros\s?2`, `sros2?`, `dds`, `cyclonedds`, `fast-?rtps`, `fast-?dds`,
+		`ros`, `ros\s?2`, `sros2?`, `dds`, `dds security`, `opendds`, `zenoh`, `cyclonedds`, `fast-?rtps`, `fast-?dds`,
 		`mavlink`, `ardupilot`, `px4`, `moveit2?`, `nav2`, `rclcpp`, `rclpy`, `rosbridge`, `micro-?ros`, `can-fd`,
-		`robots?`, `robotics?`, `cobots?`, `humanoids?`, `quadrupeds?`, `exoskeletons?`,
-		`amrs?`, `agvs?`, `uavs?`, `ugvs?`, `drones?`, `quadcopters?`,
+		`gazebo`, `gz-sim`, `openpilot`,
+		`robots?`, `robotics?`, `cobots?`, `humanoids?`, `quadrupeds?`, `exoskeletons?`, `exosuits?`,
+		`amrs?`, `agvs?`, `uavs?`, `ugvs?`, `drones?`, `quadcopters?`, `robotaxis?`,
 		`teleoperat\w*`, `unitree`, `universal robots`, `polyscope`, `mirobot`,
 		`mobile industrial robots`, `kuka`, `fanuc`, `yaskawa`, `robotstudio`, `robotware`,
-		`ecovacs`, `deebot`, `roomba`, `roborock`, `yarbo`, `ghost robotics`, `packbot`, `reachy`,
-		`lerobot`, `dynamixel`, `boston dynamics`, `agility robotics`,
+		`abb robot\w*`, `kawasaki robotics`, `st(?:ä|a)ubli`, `comau`, `denso robot\w*`, `epson robot\w*`,
+		`yamaha robot\w*`, `dobot`, `robotiq`, `clearpath`, `pal robotics`, `kinova`, `fetch robotics`, `omron ld`,
+		`locus robotics`, `geek\+`, `autostore`, `serve robotics`, `kiwibot`, `starship technologies`, `nuro`,
+		`waymo`, `zoox`, `wayve`, `mobileye`, `comma ai`, `autoware`, `apollo autonomous`, `openvla`, `openpi`,
+		`1x technologies`, `neura robotics`, `kepler robot`, `pudu`, `keenon`, `bear robotics`, `diligent robotics`,
+		`intuitive surgical`, `da vinci surgical`, `medtronic hugo`, `stryker mako`, `ekso`, `rewalk`, `wandercraft`, `sarcos`,
+		`blue robotics`, `bluerov`, `saab seaeye`, `oceaneering`, `carbon robotics`, `naio technologies`, `farmwise`,
+		`built robotics`, `dusty robotics`, `jaibot`, `skydio`, `autel robotics`, `zipline`, `anduril`, `shield ai`,
+		`mammotion`, `eufy`, `sharkninja`, `segway robot`, `ninebot`, `many\s?robotics`,
+		`ecovacs`, `deebot`, `roomba`, `roborock`, `dreame`, `neato`, `yarbo`, `ghost robotics`, `packbot`, `reachy`,
+		`lerobot`, `dynamixel`, `robotis`, `boston dynamics`, `agility robotics`,
 		`agi-?bot`, `ubtech`, `figure ai`, `apptronik`, `tesla optimus`, `booster robotics`, `gemini robotics`,
-		`robotaxis?`, `mujoco`, `robosuite`, `pymavlink`, `mavsdk`, `roslibpy`, `nvidia isaac`,
+		`surgical robots?`, `robot-assisted surgery`, `robotic surgery`, `medical robots?`, `rehabilitation robots?`,
+		`agricultural robots?`, `agri-?robots?`, `harvesting robots?`, `weeding robots?`, `farm robots?`, `robot tractors?`,
+		`(?:agricultural|autonomous|farm) tractors?`, `(?:robotic|autonomous) harvesters?`,
+		`warehouse robots?`, `logistics robots?`, `delivery robots?`, `service robots?`, `cleaning robots?`,
+		`inspection robots?`, `security robots?`, `patrol robots?`, `construction robots?`, `demolition robots?`,
+		`underwater robots?`, `marine robots?`, `\brovs?\b`, `\bauvs?\b`, `\busvs?\b`,
+		`swarm robotics`, `robot swarms?`, `legged robots?`, `bipedal`, `soft robots?`, `robot arms?`, `robotic arms?`,
+		`manipulators?`, `end-?effectors?`, `grippers?`, `teach pendants?`,
+		`mujoco`, `robosuite`, `pymavlink`, `mavsdk`, `roslibpy`, `nvidia isaac`, `qgroundcontrol`, `mission planner`,
 	}, "|") + `)\b`)
 
 	// Physical AI: embodied agents, VLA policies, robot learning stacks, autonomous driving.
@@ -36,7 +54,10 @@ var (
 		`visuomotor`, `diffusion polic(?:y|ies)`, `manipulation polic(?:y|ies)`, `sim[\s-]?(?:to|2)[\s-]?real`,
 		`vision[\s-]+and[\s-]+language navigation`, `isaac[\s-]+(?:sim|lab|gym|ros)`,
 		`(?:llm|vlm|language model)[\s-](?:controlled|driven|powered|enabled|based)\s+(?:robots?|robotics?|agents? in the physical world)`,
-		`autonomous (?:driving|vehicles?)`, `self[\s-]driving`,
+		`autonomous (?:driving|vehicles?)`, `self[\s-]driving`, `robotaxi\w*`,
+		`openpi`, `pi-?zero`, `gemini robotics`, `figure helix`, `dexterous manipulation`,
+		`imitation learning`, `behavior cloning`, `locomotion polic(?:y|ies)`, `humanoid polic(?:y|ies)`,
+		`robot(?:ic)? (?:manipulation|locomotion|grasping|teleoperation)`, `teleoperation`,
 	}, "|") + `)\b`)
 
 	// Strict security indicators (avoids ambiguous academic verbs like "exploits"; see benignVulnRe).
@@ -54,6 +75,10 @@ var (
 		`prompt[\s-]injections?`, `jailbr(?:eak\w*|oken)`, `(?:sensor|gps|gnss|lidar|camera|radar|imu)\s+(?:spoof\w*|jamming)`,
 		`spoofing`, `man-in-the-middle`, `mitm`, `unencrypted`, `cleartext`, `firmware\s+tamper\w*`,
 		`hack(?:s|ed|ers?|ing)`, `zero[\s-]day`,
+		`unauthorized access`, `improper authentication`, `missing authentication`, `access control`,
+		`unprotected`, `weak (?:password|passwords|credential|credentials|authentication)`, `brute[\s-]force`,
+		`replay attacks?`, `message injection`, `sensor injection`, `malicious (?:code|firmware|model|policy)`,
+		`supply[\s-]chain attack`, `model extraction`, `membership inference`, `evasion attack`,
 	}, "|") + `)\b`)
 
 	// Robustness phrasing that is not a security finding ("vulnerable to noise").
@@ -77,16 +102,16 @@ var RiskTaxonomy = map[string]string{
 }
 
 var categoryMatchers = map[string]*regexp.Regexp{
-	"R01": regexp.MustCompile(`(?i)\b(ros|ros\s?2|sros2|dds|cyclonedds|fast-?rtps|fast-?dds|computational graph|roslaunch|rostopic|rosbridge|nav2)\b`),
-	"R02": regexp.MustCompile(`(?i)\b(unauthenticated|hard-?coded|default passwords?|default credentials?|authentication bypass|missing authentication)\b`),
-	"R03": regexp.MustCompile(`(?i)\b(e-?stop|safety plc|torque|speed limit|force limit|safety filters?|safety constraints?|safety guardrails?|collisions?|physical harm|unsafe actions?)\b`),
-	"R04": regexp.MustCompile(`(?i)\b(fleet|mqtt|cloud|apk|mobile app|companion app|websocket|cross-tenant|remote inference|policy server)\b`),
-	"R05": regexp.MustCompile(`(?i)\b(firmware|ota|unsigned|secure boot|urcaps)\b`),
-	"R06": regexp.MustCompile(`(?i)\b(vlas?|vision[\s-]+language[\s-]+action|embodied|physical ai|robot polic(?:y|ies)|prompt[\s-]injections?|jailbr(?:eak\w*|oken)|adversarial (?:patch(?:es)?|instructions?|prompts?)|data poisoning|(?:llm|vlm)[\s-](?:controlled|driven|powered|based))\b`),
-	"R07": regexp.MustCompile(`(?i)\b(lidar|radar|imu|gnss|gps|slam|tactile|spoof\w*|phantom|perception attacks?|visual attacks?|adversarial (?:patch(?:es)?|textures?|objects?))\b`),
-	"R08": regexp.MustCompile(`(?i)\b(ble|bluetooth|mavlink|cleartext|unencrypted|wpa2|rf\s+(?:range|link)|teleoperat\w*)\b`),
-	"R09": regexp.MustCompile(`(?i)\b(sdk|pickle|deserializ\w*|supply[\s-]chain|hugging\s?face|package|model weights?|checkpoints?)\b`),
-	"R10": regexp.MustCompile(`(?i)\b(camera\s+feeds?|microphones?|surveillance|video\s+streams?|privacy|telemetry|gdpr)\b`),
+	"R01": regexp.MustCompile(`(?i)\b(ros|ros\s?2|sros2|dds|dds security|opendds|zenoh|cyclonedds|fast-?rtps|fast-?dds|computational graph|roslaunch|rostopic|rosbridge|nav2|moveit2?|rclcpp|rclpy|micro-?ros|mavlink|gazebo|gz-sim|dora)\b`),
+	"R02": regexp.MustCompile(`(?i)\b(unauthenticated|hard-?coded|default passwords?|default credentials?|authentication bypass|missing authentication|improper authentication|weak (?:password|credential)s?|brute[\s-]force|unprotected|no authentication|access control)\b`),
+	"R03": regexp.MustCompile(`(?i)\b(e-?stop|emergency stop|safety plc|torque|speed limit|force limit|safety filters?|safety constraints?|safety guardrails?|collisions?|physical harm|unsafe actions?|actuators?|joint limits?|trajector(?:y|ies)|motion limits?)\b`),
+	"R04": regexp.MustCompile(`(?i)\b(fleet|mqtt|cloud|apk|mobile app|companion app|websocket|cross-tenant|remote inference|policy server|fleet management|ota server|telemetry|remote (?:control|operation|monitoring)|companion)\b`),
+	"R05": regexp.MustCompile(`(?i)\b(firmware|ota|unsigned|secure boot|urcaps|bootloader|signed firmware|update server|update mechanism|rollback)\b`),
+	"R06": regexp.MustCompile(`(?i)\b(vlas?|vision[\s-]+language[\s-]+action|embodied|physical ai|robot polic(?:y|ies)|prompt[\s-]injections?|jailbr(?:eak\w*|oken)|adversarial (?:patch(?:es)?|instructions?|prompts?)|data poisoning|(?:llm|vlm)[\s-](?:controlled|driven|powered|based)|openvla|openpi|gr00t|humanoid polic(?:y|ies)|imitation learning|behavior cloning|world model|embodied agent)\b`),
+	"R07": regexp.MustCompile(`(?i)\b(lidar|radar|imu|gnss|gps|slam|tactile|spoof\w*|phantom|perception attacks?|visual attacks?|adversarial (?:patch(?:es)?|textures?|objects?)|ultrasonic|infrared|depth camera|stereo camera|visual odometry|localization|mapping|jamming)\b`),
+	"R08": regexp.MustCompile(`(?i)\b(ble|bluetooth|mavlink|cleartext|unencrypted|wpa2|wifi|wi-?fi|rf\s+(?:range|link)|teleoperat\w*|rfid|nfc|zigbee|lora|radio|remote controller|rc link|replay attacks?)\b`),
+	"R09": regexp.MustCompile(`(?i)\b(sdk|pickle|deserializ\w*|supply[\s-]chain|hugging\s?face|package|model weights?|checkpoints?|pypi|npm|ros package|apt|docker|container|compiler|toolchain|model (?:card|registry))\b`),
+	"R10": regexp.MustCompile(`(?i)\b(camera\s+feeds?|microphones?|surveillance|video\s+streams?|privacy|telemetry|gdpr|recording|sensor data|location data)\b`),
 }
 
 var segmentMatchers = map[string]*regexp.Regexp{
@@ -95,9 +120,19 @@ var segmentMatchers = map[string]*regexp.Regexp{
 	"amr-ugv":            regexp.MustCompile(`(?i)\b(amrs?|agvs?|ugvs?|mobile industrial|mir100|packbot|warehouse robots?)\b`),
 	"uav-drone":          regexp.MustCompile(`(?i)\b(drones?|uavs?|quadcopters?|dji|autel|mavlink|ardupilot|px4)\b`),
 	"consumer":           regexp.MustCompile(`(?i)\b(vacuum|roomba|roborock|ecovacs|deebot|lawn\s?mower|yarbo|eilik\w*|toy)\b`),
-	"medical":            regexp.MustCompile(`(?i)\b(surgical|medical robots?|hospital robots?|raven ii|da vinci|exoskeletons?)\b`),
-	"middleware":         regexp.MustCompile(`(?i)\b(ros|ros2|sros2|dds|cyclonedds|fastrtps|fast-dds|nav2|lerobot)\b`),
-	"autonomous-vehicle": regexp.MustCompile(`(?i)\b(autonomous (?:driving|vehicles?)|self[\s-]driving)\b`),
+	"medical":            regexp.MustCompile(`(?i)\b(surgical|medical robots?|hospital robots?|rehabilitation robots?|raven ii|da vinci|exoskeletons?|exosuits?|stryker mako|medtronic hugo)\b`),
+	"middleware":         regexp.MustCompile(`(?i)\b(ros|ros2|sros2|dds|cyclonedds|fastrtps|fast-dds|zenoh|nav2|moveit|lerobot|gazebo|dora|rclcpp|rclpy|micro-ros)\b`),
+	"autonomous-vehicle": regexp.MustCompile(`(?i)\b(autonomous (?:driving|vehicles?)|self[\s-]driving|robotaxis?|waymo|cruise|zoox|nuro|mobileye|openpilot|autoware|apollo)\b`),
+	"agriculture":        regexp.MustCompile(`(?i)\b(agricultural robots?|agri-?robots?|harvesting robots?|weeding robots?|farm robots?|robot tractors?|carbon robotics|naio|farmwise|mammotion|navimow|husqvarna|automower|yarbo)\b`),
+	"construction":       regexp.MustCompile(`(?i)\b(construction robots?|demolition robots?|built robotics|dusty robotics|jaibot|hilti robot)\b`),
+	"logistics":          regexp.MustCompile(`(?i)\b(warehouse robots?|logistics robots?|delivery robots?|amrs?|agvs?|locus robotics|geek\+|autostore|serve robotics|kiwibot|starship technologies|nuro)\b`),
+	"underwater":         regexp.MustCompile(`(?i)\b(underwater robots?|marine robots?|\brovs?\b|\bauvs?\b|\busvs?\b|bluerov|blue robotics|seaeye|oceaneering)\b`),
+	"inspection":         regexp.MustCompile(`(?i)\b(inspection robots?|security robots?|patrol robots?|cleaning robots?|service robots?|pudu|keenon|bear robotics|diligent robotics)\b`),
+	"defense":            regexp.MustCompile(`(?i)\b(defense robots?|military robots?|unmanned (?:ground|aerial|surface) (?:vehicles?|systems?)|anduril|shield ai|packbot|ugvs?)\b`),
+	"swarm":              regexp.MustCompile(`(?i)\b(swarm robotics|robot swarms?|multi-robot|robot fleet|fleet of robots)\b`),
+	"teleoperation":      regexp.MustCompile(`(?i)\b(teleoperat\w*|remote operation|remote control|teach pendant)\b`),
+	"simulation":         regexp.MustCompile(`(?i)\b(simulation|sim-to-real|gazebo|isaac sim|isaac lab|mujoco|robosuite|digital twin)\b`),
+	"exoskeleton":        regexp.MustCompile(`(?i)\b(exoskeletons?|exosuits?|rehabilitation robots?|ekso|rewalk|wandercraft|sarcos)\b`),
 }
 
 var sourceAuthority = map[string]int{

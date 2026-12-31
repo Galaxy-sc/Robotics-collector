@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T20:39+00:00",
+ "checked": "2026-12-31T21:48+00:00",
  "errors": [],
  "products": {
   "ROS 2 / Fast DDS": "Robots running ROS 2 with Fast DDS middleware",
@@ -11,6 +11,23 @@
   "NVIDIA Isaac": "Systems using NVIDIA Isaac Sim, Isaac Lab or GR00T",
   "Universal Robots": "Universal Robots arms; check the advisory for models",
   "Robot vacuums": "Robot vacuums; check the advisory for models",
+  "MAVLink": "Drones and vehicles using MAVLink",
+  "DJI": "DJI drones and controllers",
+  "iRobot Roomba": "Systems using iRobot Roomba; check the advisory for models",
+  "ECOVACS": "Systems using ECOVACS; check the advisory for models",
+  "Roborock": "Systems using Roborock; check the advisory for models",
+  "KUKA": "Systems using KUKA; check the advisory for models",
+  "FANUC": "Systems using FANUC; check the advisory for models",
+  "ABB robots": "Systems using ABB robots; check the advisory for models",
+  "Yaskawa": "Systems using Yaskawa; check the advisory for models",
+  "Franka": "Systems using Franka; check the advisory for models",
+  "Kinova": "Systems using Kinova; check the advisory for models",
+  "Boston Dynamics": "Systems using Boston Dynamics; check the advisory for models",
+  "LeRobot": "Systems using LeRobot; check the advisory for models",
+  "Surgical robots": "Systems using Surgical robots; check the advisory for models",
+  "Cobots": "Systems using Cobots; check the advisory for models",
+  "Exoskeletons": "Systems using Exoskeletons; check the advisory for models",
+  "Autonomous vehicles": "Systems using Autonomous vehicles; check the advisory for models",
   "Other robotics": "Collected records that name no watched product"
  },
  "records": [
@@ -234,6 +251,98 @@
    "versions": [],
    "products": [
     "NVIDIA Isaac"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-133716",
+   "title": "OS command injection in the log export handler of the root-privileged dji_blackbox daemon in DJI Mini 4 Pro, DJI Mini 5 Pro and DJI Mavic 4 Pro allows an unauthenticated attacker with physical access ",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133716",
+   "published": "2026-12-09",
+   "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 7.0,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-133717",
+   "title": "Execution with unnecessary privileges (CWE-250) in the vendor SELinux policy of DJI Mini 4 Pro firmware allows a local attacker with an existing root process in the dji_services domain to read and wri",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133717",
+   "published": "2026-12-09",
+   "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:H/UI:N/VC:L/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 6.8,
+   "severity": "medium",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-133718",
+   "title": "A time-of-check to time-of-use race condition (CWE-367) in the firmware header verification of the FW Verify trusted application of the main controller in DJI Mini 4 Pro firmware allows a local attack",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133718",
+   "published": "2026-12-09",
+   "vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 5.6,
+   "severity": "medium",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-133719",
+   "title": "Improper validation of an array index (CWE-129) in the AMT trusted application of the main controller in DJI Mini 4 Pro firmware allows a local attacker with root privileges and access to the trusted ",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133719",
+   "published": "2026-12-09",
+   "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 8.4,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -550,7 +659,8 @@
     }
    ],
    "products": [
-    "PX4"
+    "PX4",
+    "MAVLink"
    ],
    "confirmed": [],
    "condition": "",
@@ -1744,18 +1854,110 @@
    "backlog": false
   },
   {
+   "evidence": [],
+   "id": "CVE-2026-128907",
+   "title": "Missing authentication for a critical function (CWE-306) in the management service (uavmonitor_usbv1) of the 1300 communications board in DJI AeroScope Mobile (TP703) firmware 03.00.00.26, with 1300 c",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128907",
+   "published": "2026-11-13",
+   "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+   "score": 4.3,
+   "severity": "medium",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-128908",
+   "title": "OS command injection (CWE-78) in the network-configuration handling of the management service (uavmonitor_usbv1) of the 1300 communications board in DJI AeroScope Mobile (TP703) firmware 03.00.00.26, ",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128908",
+   "published": "2026-11-13",
+   "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "score": 8.8,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-128909",
+   "title": "Improper verification of cryptographic signature (CWE-347) in the firmware update handler of the management service (uavmonitor_usbv1) of the 1300 communications board in DJI AeroScope Mobile (TP703) ",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128909",
+   "published": "2026-11-13",
+   "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "score": 8.8,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-128910",
+   "title": "Use of hard-coded credentials (CWE-798) on the 1300 communications board in DJI AeroScope Mobile (TP703) firmware 03.00.00.26, with 1300 communications board firmware 02.00.07.12 through 02.00.08.40, ",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128910",
+   "published": "2026-11-13",
+   "vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "score": 6.8,
+   "severity": "medium",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
    "id": "CVE-2026-115533",
-   "title": "The LeRobot library is vulnerable to arbitrary code execution via unsafe dynamic class instantiation in the from_pretrained() method and rel",
+   "title": "The LeRobot library is vulnerable to arbitrary code execution via unsafe dynamic class instantiation in the from_pretrained() method and related paths. When loading a policy's processor configuration ",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115533",
    "published": "2026-10-26",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
    "score": 8.8,
-   "severity": "",
+   "severity": "high",
    "exploited": false,
-   "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "LeRobot"
    ],
    "confirmed": [],
    "condition": "",
@@ -1814,6 +2016,121 @@
   },
   {
    "evidence": [],
+   "id": "CVE-2026-114353",
+   "title": "Hidden functionality (undocumented backdoor) in the root-privileged 'assistant' daemon in DJI CrystalSky ZS600C firmware v0.3.9.7 through v0.6.6.9 on Android allows a physically-present attacker with ",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114353",
+   "published": "2026-10-23",
+   "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:P/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 7.0,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-114354",
+   "title": "Missing authorization in the native binder service 'android.dji.server' (transaction code 1018) in DJI CrystalSky ZS600C firmware v0.3.9.7 through v0.6.6.9 on Android allows a local application with n",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114354",
+   "published": "2026-10-23",
+   "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:P/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 8.6,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-114355",
+   "title": "OS command injection in the root-privileged 'hardware_monitor' helper in DJI CrystalSky ZS600C firmware v0.3.9.7 through v0.6.6.9 on Android allows a local unprivileged process to execute arbitrary co",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114355",
+   "published": "2026-10-23",
+   "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:P/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 8.6,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-114356",
+   "title": "Missing authorization in the system-privileged 'DJIUpdateService' binder in DJI CrystalSky ZS600C firmware v0.3.9.7 through v0.6.6.9 on Android allows a local application with no permissions to invoke",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114356",
+   "published": "2026-10-23",
+   "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:P/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 7.0,
+   "severity": "high",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
+   "id": "CVE-2026-114357",
+   "title": "Missing authentication for a critical function in the Android Debug Bridge daemon (adbd) in DJI CrystalSky ZS600C firmware v0.3.9.7 through v0.6.6.9 allows an attacker to obtain an unauthenticated she",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114357",
+   "published": "2026-10-23",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:P/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 9.3,
+   "severity": "critical",
+   "exploited": false,
+   "versions": [],
+   "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "evidence": [],
    "id": "CVE-2026-65141",
    "title": "NVIDIA Isaac Lab contains a vulnerability where an attacker could cause an eval injection. A successful exploit of this vulnerability might lead to code execution, information disclosure, data tamperi",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-65141",
@@ -1836,6 +2153,29 @@
    "backlog": false
   },
   {
+   "id": "CVE-2026-53605",
+   "title": "Reachy Mini ISO for Wireless contains the necessary files to build a custom Raspberry Pi OS image for the Reachy Mini Wireless robot, using",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53605",
+   "published": "2026-09-30",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "score": 7.8,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
    "evidence": [],
    "id": "CVE-2026-102808",
    "title": "PX4 Autopilot through 1.17.0 contains a NULL pointer dereference vulnerability in the sd_stress command where the -b byte count parameter is parsed without validation before being passed to malloc() a",
@@ -1847,7 +2187,8 @@
    "exploited": false,
    "versions": [],
    "products": [
-    "PX4"
+    "PX4",
+    "MAVLink"
    ],
    "confirmed": [],
    "condition": "",
@@ -1871,6 +2212,52 @@
    "versions": [],
    "products": [
     "PX4"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "CVE-2026-96455",
+   "title": "The Reachy Mini daemon exposes an HTTP API for managing the robot",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-96455",
+   "published": "2026-09-23",
+   "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "score": 8.8,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "CVE-2026-96456",
+   "title": "The Reachy Mini Bluetooth service asks a connecting device for a PIN before it will accept commands",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-96456",
+   "published": "2026-09-23",
+   "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+   "score": 6.3,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
    ],
    "confirmed": [],
    "condition": "",
@@ -2229,7 +2616,8 @@
    "exploited": false,
    "versions": [],
    "products": [
-    "PX4"
+    "PX4",
+    "MAVLink"
    ],
    "confirmed": [],
    "condition": "",
@@ -2475,6 +2863,29 @@
    "evidence": [],
    "versions": [],
    "products": [
+    "DJI"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "CVE-2026-55419",
+   "title": "Reachy Mini is an SDK for controlling Reachy Mini robots",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55419",
+   "published": "2026-08-25",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+   "score": 5.3,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
     "Other robotics"
    ],
    "confirmed": [],
@@ -2498,7 +2909,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -2523,7 +2934,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -2546,7 +2957,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -2571,7 +2982,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -2773,6 +3184,29 @@
    "versions": [],
    "products": [
     "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "CVE-2026-66410",
+   "title": "Android and iOS apps ECOVACS PRO App improperly validate server certificates. Communication may be retrieved and/or altered.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-66410",
+   "published": "2026-08-10",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+   "score": 4.8,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -3160,7 +3594,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "LeRobot"
    ],
    "confirmed": [],
    "condition": "",
@@ -3503,6 +3937,29 @@
    "escalated": "",
    "banner": false,
    "backlog": true
+  },
+  {
+   "id": "CVE-2026-1579",
+   "title": "The MAVLink communication protocol does not require cryptographic authentication by default",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1579",
+   "published": "2026-03-31",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "score": 9.8,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "MAVLink"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
   },
   {
    "id": "CVE-2026-32743",
@@ -4093,6 +4550,29 @@
    "backlog": true
   },
   {
+   "id": "CVE-2025-41108",
+   "title": "The communication protocol implemented in Ghost Robotics Vision 60 v0.27.2 could allow an attacker to send commands to the robot from an ext",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41108",
+   "published": "2025-10-22",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "score": 9.8,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
    "id": "CVE-2025-23356",
    "title": "NVIDIA Isaac Lab contains a vulnerability in SB3 configuration parsing",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-23356",
@@ -4245,7 +4725,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "LeRobot"
    ],
    "confirmed": [],
    "condition": "",
@@ -4293,7 +4773,8 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Robot vacuums"
+    "Robot vacuums",
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4316,7 +4797,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4339,7 +4820,8 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Robot vacuums"
+    "Robot vacuums",
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4540,7 +5022,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4593,6 +5075,29 @@
    "versions": [],
    "products": [
     "PX4"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "CVE-2025-2394",
+   "title": "Ecovacs Home Android and iOS Mobile Applications up to version 3.3.0 contained embedded access keys and secrets for Alibaba Object Storage S",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-2394",
+   "published": "2025-05-23",
+   "vector": "CVSS:4.0/AV:P/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 4.7,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4710,7 +5215,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4735,7 +5240,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4760,7 +5265,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4785,7 +5290,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4810,7 +5315,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4835,7 +5340,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4860,7 +5365,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4885,7 +5390,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4910,7 +5415,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -4933,7 +5438,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "ECOVACS"
    ],
    "confirmed": [],
    "condition": "",
@@ -5561,7 +6066,8 @@
     }
    ],
    "products": [
-    "PX4"
+    "PX4",
+    "MAVLink"
    ],
    "confirmed": [],
    "condition": "",
@@ -5586,7 +6092,8 @@
    ],
    "versions": [],
    "products": [
-    "PX4"
+    "PX4",
+    "MAVLink"
    ],
    "confirmed": [],
    "condition": "",
@@ -5854,7 +6361,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -5877,7 +6384,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -5900,7 +6407,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -5923,7 +6430,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -5946,7 +6453,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -5969,7 +6476,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -5992,7 +6499,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -6015,7 +6522,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -6844,7 +7351,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "FANUC"
    ],
    "confirmed": [],
    "condition": "",
@@ -6992,7 +7499,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "KUKA"
    ],
    "confirmed": [],
    "condition": "",
@@ -7038,7 +7545,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "KUKA"
    ],
    "confirmed": [],
    "condition": "",
@@ -7061,7 +7568,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "KUKA"
    ],
    "confirmed": [],
    "condition": "",
@@ -7084,7 +7591,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "DJI"
    ],
    "confirmed": [],
    "condition": "",
@@ -7132,7 +7639,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "KUKA"
    ],
    "confirmed": [],
    "condition": "",
@@ -7155,7 +7662,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "FANUC"
    ],
    "confirmed": [],
    "condition": "",
@@ -7178,7 +7685,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "FANUC"
    ],
    "confirmed": [],
    "condition": "",
@@ -7224,7 +7731,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "KUKA"
    ],
    "confirmed": [],
    "condition": "",
@@ -7247,7 +7754,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "KUKA"
    ],
    "confirmed": [],
    "condition": "",
@@ -7297,7 +7804,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "MAVLink"
    ],
    "confirmed": [],
    "condition": "",
@@ -7345,7 +7852,7 @@
    "evidence": [],
    "versions": [],
    "products": [
-    "Other robotics"
+    "FANUC"
    ],
    "confirmed": [],
    "condition": "",
@@ -7463,6 +7970,52 @@
    "versions": [],
    "products": [
     "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "CVE-2020-10281",
+   "title": "This vulnerability applies to the Micro Air Vehicle Link (MAVLink) protocol and allows a remote attacker to gain access to sensitive informa",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-10281",
+   "published": "2020-07-03",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "score": 7.5,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "MAVLink"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "CVE-2020-10282",
+   "title": "The Micro Air Vehicle Link (MAVLink) protocol presents no authentication mechanism on its version 1.0 (nor authorization) whichs leads to a",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-10282",
+   "published": "2020-07-03",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "score": 9.8,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "MAVLink"
    ],
    "confirmed": [],
    "condition": "",
@@ -9893,6 +10446,29 @@
    "backlog": true
   },
   {
+   "id": "CVE-2014-5430",
+   "title": "RVD#910: Untrusted search path vulnerability in ABB RobotStudio 5.6x befor",
+   "url": "https://github.com/aliasrobotics/RVD/issues/910",
+   "published": "2019-11-27",
+   "vector": null,
+   "score": null,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "ABB robots"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
    "id": "CVE-2012-0245",
    "title": "Multiple stack-based buffer overflows in RobNetScanHost.exe in AB",
    "url": "https://github.com/aliasrobotics/RVD/issues/913",
@@ -9966,9 +10542,9 @@
    "backlog": true
   },
   {
-   "id": "677",
-   "title": "Driver locks without discovering that a trajectory has been realized or failed",
-   "url": "https://github.com/aliasrobotics/RVD/issues/677",
+   "id": "674",
+   "title": "Self-collisions break planning when full joint space is used",
+   "url": "https://github.com/aliasrobotics/RVD/issues/674",
    "published": "2019-11-19",
    "vector": null,
    "score": null,
@@ -10035,9 +10611,9 @@
    "backlog": false
   },
   {
-   "id": "702",
-   "title": "Driver locks without discovering that a trajectory has been realized or failed",
-   "url": "https://github.com/aliasrobotics/RVD/issues/702",
+   "id": "699",
+   "title": "Self-collisions break planning when full joint space is used",
+   "url": "https://github.com/aliasrobotics/RVD/issues/699",
    "published": "2019-11-19",
    "vector": null,
    "score": null,
@@ -10085,6 +10661,121 @@
    "title": "Controller reads too many bytes for IO message",
    "url": "https://github.com/aliasrobotics/RVD/issues/720",
    "published": "2019-11-19",
+   "vector": null,
+   "score": null,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "525",
+   "title": "Missing parameter in ROS service call",
+   "url": "https://github.com/aliasrobotics/RVD/issues/525",
+   "published": "2019-11-17",
+   "vector": null,
+   "score": null,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "529",
+   "title": "Missing assignment during construction of JointState object",
+   "url": "https://github.com/aliasrobotics/RVD/issues/529",
+   "published": "2019-11-17",
+   "vector": null,
+   "score": null,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "541",
+   "title": "Typo in function for converting from ROS to MAVLINK messages",
+   "url": "https://github.com/aliasrobotics/RVD/issues/541",
+   "published": "2019-11-17",
+   "vector": null,
+   "score": null,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "MAVLink"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "650",
+   "title": "Incorrect values for joint limits in sia20d package",
+   "url": "https://github.com/aliasrobotics/RVD/issues/650",
+   "published": "2019-11-17",
+   "vector": null,
+   "score": null,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "661",
+   "title": "Incorrect response from FS100 to a control request",
+   "url": "https://github.com/aliasrobotics/RVD/issues/661",
+   "published": "2019-11-17",
    "vector": null,
    "score": null,
    "severity": "",
@@ -10163,7 +10854,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "FANUC"
    ],
    "confirmed": [],
    "condition": "",
@@ -10188,7 +10879,7 @@
    ],
    "versions": [],
    "products": [
-    "Other robotics"
+    "FANUC"
    ],
    "confirmed": [],
    "condition": "",
@@ -10297,6 +10988,75 @@
    "id": "36",
    "title": "RVD#36: The PAL Robotics REEM-C exposes Ethernet and USB ports.",
    "url": "https://github.com/aliasrobotics/RVD/issues/36",
+   "published": "2018-08-21",
+   "vector": null,
+   "score": null,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "37",
+   "title": "RVD#37: Insecure Storage Exposing",
+   "url": "https://github.com/aliasrobotics/RVD/issues/37",
+   "published": "2018-08-21",
+   "vector": null,
+   "score": null,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "38",
+   "title": "RVD#38: App-to-Server Missing Encryption",
+   "url": "https://github.com/aliasrobotics/RVD/issues/38",
+   "published": "2018-08-21",
+   "vector": null,
+   "score": null,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "39",
+   "title": "RVD#39: Remote Firmware Upgrade in Alpha 1S As",
+   "url": "https://github.com/aliasrobotics/RVD/issues/39",
    "published": "2018-08-21",
    "vector": null,
    "score": null,

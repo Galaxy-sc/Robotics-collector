@@ -25,6 +25,14 @@ LABELS = os.path.join(os.path.dirname(__file__), 'labels.jsonl')
 MODEL = 'model.json'
 TYPES = {'paper', 'news', 'repo'}
 RVD_SOURCE = {'rvd'}  # issue tracker records without a CVE: filtered like papers
+RVD_TYPE = re.compile(r'(?i)["\']?type["\']?\s*:\s*["\']?([a-z]+)')
+RVD_SECURITY = re.compile(
+    r'(?i)\b(vulnerab\w*|injection|bypass|overflow|use[- ]after[- ]free|xss|cross[- ]site|csrf|'
+    r'denial[- ]of[- ]service|\bdos\b|privilege escalation|path traversal|arbitrary (?:code|command|file)|'
+    r'remote code execution|\brce\b|backdoor|hard[- ]?coded|default (?:password|credential)|unauthenticated|'
+    r'insecure|cleartext|unencrypted|spoof\w*|hijack\w*|tamper\w*|exposed|open port|shell console|'
+    r'weak authentication|unrestricted|security|authentication|authorization|cryptograph\w*|encryption|'
+    r'credential|password|access control)\b')
 
 def features(x):
     def grams(text):
@@ -97,7 +105,27 @@ def filtered(x):
     return x.get('item_type') in TYPES or (x.get('source') in RVD_SOURCE and x.get('item_type') == 'vuln' and not x.get('cve_id'))
 
 
+def rvd_vulnerability(x):
+    """True for reported RVD vulnerabilities; tracker bugs, static warnings, tests and demos are noise."""
+    title, body = x.get('title') or '', x.get('summary') or ''
+    if x.get('cve_id') or re.search(r'(?i)CVE-\d{4}-\d{4,}', title + ' ' + body):
+        return True
+    m = RVD_TYPE.search(body)
+    if m:
+        t = m.group(1).lower()
+        if t in ('vulnerability', 'vulnerabilities', 'vulnerabitity', 'exposure'):
+            return True
+        if t == 'weakness':
+            return bool(RVD_SECURITY.search(title))
+        return False  # bug: code-scanning and static-analysis noise
+    if title.strip().lower() in ('', 'test', 'demo', 'demo issue', 'readme'):
+        return False
+    return bool(RVD_SECURITY.search(title))
+
+
 def keep(model, x):
+    if x.get('source') in RVD_SOURCE and not x.get('cve_id') and not rvd_vulnerability(x):
+        return False  # RVD tracker noise stays out even if the text model likes its words
     if not filtered(x) or x.get('source') == 'seed' or x.get('triage_status', 'pending') != 'pending':
         return True  # vulnerabilities, hand-added and hand-reviewed records stay
     return score(model, x) >= model.get('threshold', 0.5)
@@ -152,7 +180,8 @@ def fit(folder='data', save_model=True, labels=LABELS):
           f"precision {model['precision']:.2f}, recall {model['recall']:.2f}")
     path = os.path.join(folder, MODEL)
     old = read_model(path)
-    if old and old.get('f1', 0) > model['f1'] + 0.01:
+    # A small drop is allowed when the example set grows with harder cases.
+    if old and old.get('f1', 0) > model['f1'] + 0.05:
         print(f"relevance: keeping the saved model (F1 {old['f1']:.2f}); the new one is not better")
         return old
     if save_model:

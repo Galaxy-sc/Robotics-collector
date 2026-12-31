@@ -20,7 +20,11 @@ const LABELS = {
   general: 'Not specified', 'uav-drone': 'Drones', 'amr-ugv': 'Mobile robots',
   'autonomous-vehicle': 'Autonomous vehicles', 'physical-ai': 'Physical AI',
   industrial: 'Industrial', humanoid: 'Humanoid and legged', medical: 'Medical',
-  consumer: 'Consumer', middleware: 'Middleware',
+  consumer: 'Consumer', middleware: 'Middleware', agriculture: 'Agriculture',
+  construction: 'Construction', logistics: 'Logistics and warehouses',
+  underwater: 'Underwater and marine', inspection: 'Inspection and service',
+  defense: 'Defense', swarm: 'Swarms and fleets', teleoperation: 'Teleoperation',
+  simulation: 'Simulation', exoskeleton: 'Exoskeletons',
 };
 export const label = (v) => LABELS[v] ?? v;
 

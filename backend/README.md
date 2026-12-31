@@ -27,7 +27,7 @@ Keep a copy of the database before the first run of this version.
 | kev | CISA Known Exploited Vulnerabilities (also flags CVEs already in the database) |
 | cisa | CISA ICS/medical advisories (CSAF) |
 | ghsa, repo-advisories, osv | GitHub and OSV advisories for robotics / physical AI packages |
-| rvd | Robot Vulnerability Database |
+| rvd | Robot Vulnerability Database (reported vulnerabilities only; tracker bugs and demos are skipped) |
 | euvd | ENISA EU Vulnerability Database |
 | metasploit, nuclei, exploit-db, github-exploits | public exploit and check references |
 | github-issues | security reports without an advisory |

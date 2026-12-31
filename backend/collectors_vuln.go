@@ -494,6 +494,34 @@ func parseExploitDB(data string, start time.Time) ([]Candidate, error) {
 	return out, nil
 }
 
+var (
+	rvdTypeRe    = regexp.MustCompile(`(?i)["']?type["']?\s*:\s*["']?([a-z]+)`)
+	rvdVulnTitle  = regexp.MustCompile(`(?i)\b(vulnerab\w*|injection|bypass|overflow|use[- ]after[- ]free|xss|cross[- ]site|csrf|denial[- ]of[- ]service|\bdos\b|privilege escalation|path traversal|arbitrary (code|command|file)|remote code execution|\brce\b|backdoor|hard[- ]?coded|default (password|credential)|unauthenticated|insecure|cleartext|unencrypted|spoof\w*|hijack\w*|tamper\w*|exposed|open port|shell console|weak authentication|unrestricted|security|authentication|authorization|cryptograph\w*|encryption|credential|password|access control)\b`)
+)
+
+// rvdVulnerability drops RVD tracker noise: code-scanning bugs/weaknesses, tests and demos.
+// RVD issue bodies carry a YAML block with a type field; old issues may only have a title.
+func rvdVulnerability(title, body string) bool {
+	if extractCVE(title + " " + body) != "" {
+		return true
+	}
+	if m := rvdTypeRe.FindStringSubmatch(body); m != nil {
+		switch strings.ToLower(m[1]) {
+		case "vulnerability", "vulnerabilities", "vulnerabitity", "exposure":
+			return true
+		case "weakness":
+			return rvdVulnTitle.MatchString(title)
+		default: // bug: code-scanning and static-analysis noise
+			return false
+		}
+	}
+	switch strings.ToLower(strings.TrimSpace(title)) {
+	case "", "test", "demo", "demo issue", "readme":
+		return false
+	}
+	return rvdVulnTitle.MatchString(title)
+}
+
 // collectRVD reads the Robot Vulnerability Database issue tracker.
 func collectRVD(ctx context.Context, env *Env) ([]Candidate, error) {
 	type issue struct {
@@ -509,10 +537,9 @@ func collectRVD(ctx context.Context, env *Env) ([]Candidate, error) {
 		env.Start.Format(time.RFC3339)), env.pages(10))
 	var out []Candidate
 	for _, i := range issues {
-		if len(i.PullRequest) > 0 {
+		if len(i.PullRequest) > 0 || !rvdVulnerability(i.Title, i.Body) {
 			continue
 		}
-		// Every issue in RVD is about a robot.
 		out = append(out, Candidate{Trusted: true, Item: EvidenceItem{
 			ID: fmt.Sprintf("rvd:%d", i.Number), CVEID: extractCVE(i.Title + " " + i.Body),
 			Source: "rvd", ItemType: "vuln", Title: i.Title, Summary: i.Body,
