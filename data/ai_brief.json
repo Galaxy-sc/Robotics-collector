@@ -1,12 +1,24 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "model": "gpt-oss:20b",
   "alert": false,
-  "items": [],
+  "items": [
+    {
+      "id": "nvd:CVE-2026-162738",
+      "title": "CVE-2026-162738: A flaw was found in Quay",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162738",
+      "item_type": "cve",
+      "published": "2026-12-30",
+      "evidence_score": 46,
+      "known_exploited": false,
+      "line": "An authenticated user managing robot identity federation bindings can supply a malicious OIDC issuer URL; Quay fetches configuration from that URL without host verification, causing SSRF that can force Quay to send unaut…"
+    }
+  ],
   "history": {
     "gh-repo:2649a377365e4f": "2026-12-28",
     "ghsa:GHSA-58x7-8g6g-mpp8": "2026-12-27",
     "ghsa:GHSA-mj33-2wx4-c32v": "2026-12-27",
-    "nvd:CVE-2026-155258": "2026-12-27"
+    "nvd:CVE-2026-155258": "2026-12-27",
+    "nvd:CVE-2026-162738": "2026-12-31"
   }
 }
