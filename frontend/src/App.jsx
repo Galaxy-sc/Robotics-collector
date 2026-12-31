@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowDownUp, ArrowUp, ChevronDown, ChevronLeft, ChevronRight, Palette, Search, SlidersHorizontal, X } from 'lucide-react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDown, ArrowDownUp, ArrowUp, ChevronDown, ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { loadItems, label, totals, SOURCES, RECENT_DAYS } from './data';
 import Robot from './Robot';
 import CopyCve from './CopyCve';
@@ -24,8 +24,6 @@ const SEVERITIES = ['Critical', 'High', 'Medium', 'Low', 'None', 'Unscored'];
 const EMPTY = { q: '', type: '', platforms: '', severity: '', risks: '', source: '', exploited: false, poc: false, kinetic: false };
 const PAGE_SIZE = 12;
 const LOADING = { items: [], status: 'loading', skipped: 0 };
-const THEMES = { classic: 'Classic', graphite: 'Graphite', silver: 'Silver', indigo: 'Indigo', titanium: 'Titanium', ocean: 'Ocean', dusk: 'Dusk' };
-const THEME_KEY = 'kinetic-theme';
 const SORT_OPTIONS = [
   ['date', 'Newest first'],
   ['date-asc', 'Oldest first'],
@@ -66,16 +64,6 @@ function syncIndexState(filters, sort, page, showBacklog, scope) {
   const view = showBacklog ? 'backlog' : scope === 'new' ? narrowed && 'new' : !narrowed && 'all';
   if (view) url.searchParams.set('view', view); else url.searchParams.delete('view');
   if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url.href);
-}
-
-function readTheme() {
-  try {
-    const saved = window.localStorage.getItem(THEME_KEY);
-    if (Object.hasOwn(THEMES, saved)) return saved;
-  } catch {
-    // The theme can still be changed when browser storage is unavailable.
-  }
-  return 'graphite';
 }
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -288,7 +276,6 @@ export default function App() {
   const [wanted, setWanted] = useState(() => ({ recent: initial.scope === 'new', all: initial.scope === 'all' && !initial.backlog }));
   const [filters, setFilters] = useState(initial.filters);
   const effectiveFilters = useMemo(() => ({ ...filters, terms: filters.q.trim().toLowerCase().split(/\s+/).filter(Boolean) }), [filters]);
-  const [theme, setTheme] = useState(readTheme);
   const [sort, setSort] = useState(initial.sort);
   const [page, setPage] = useState(initial.page);
   const [openRecord, setOpenRecord] = useState(null);
@@ -304,18 +291,6 @@ export default function App() {
   const setCurrent = scope === 'new' ? setRecent : setAll;
   const { items, status, skipped } = current;
   const loading = status === 'loading';
-
-  useLayoutEffect(() => {
-    const root = document.documentElement;
-    root.dataset.theme = theme;
-    const background = window.getComputedStyle(root).getPropertyValue('--bg').trim();
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
-    try {
-      window.localStorage.setItem(THEME_KEY, theme);
-    } catch {
-      // The selected theme remains active until the page is reloaded.
-    }
-  }, [theme]);
 
   useEffect(() => {
     if (!wanted.recent) return;
@@ -452,16 +427,6 @@ export default function App() {
           </a>
           <span className="topbar-divider" aria-hidden="true" />
           <span className="product">Robotics security index</span>
-          <label className="theme-picker">
-            <Palette size={15} aria-hidden="true" />
-            <span>Theme</span>
-            <span className="select-shell">
-              <select aria-label="Theme" value={theme} onChange={(event) => setTheme(event.target.value)}>
-                {Object.entries(THEMES).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
-              </select>
-              <ChevronDown size={14} aria-hidden="true" />
-            </span>
-          </label>
         </div>
       </header>
 

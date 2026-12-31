@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Bot } from 'lucide-react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Bot, ChevronDown } from 'lucide-react';
 import { EntryList } from './Alerts';
 
 const MATCH_ORDER = { named: 0, uses: 1, ai: 2 };
@@ -9,6 +9,9 @@ export default function Robots({ data }) {
   const [query, setQuery] = useState('');
   const [vendor, setVendor] = useState('');
   const [selected, setSelected] = useState('');
+  const [showAll, setShowAll] = useState(false);
+  const [overflow, setOverflow] = useState(false);
+  const listRef = useRef(null);
   const robots = data?.robots ?? [];
   const matchesByRobot = useMemo(() => {
     const out = new Map();
@@ -40,7 +43,6 @@ export default function Robots({ data }) {
       return terms.every((term) => haystack.includes(term));
     });
   }, [robots, query]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!robots.length) return null;
   const robot = robots.find((r) => r.id === selected);
   const hits = robot ? matchesByRobot.get(robot.id) ?? [] : [];
   const records = hits.map((hit) => {
@@ -52,6 +54,18 @@ export default function Robots({ data }) {
   const mapped = robots.filter((r) => (matchesByRobot.get(r.id)?.length ?? 0) > 0).length;
   const source = safeUrl(robot?.source);
   const searching = terms.length > 0;
+  const clamped = !showAll && (searching || !shownVendor);
+  useLayoutEffect(() => {
+    const element = listRef.current;
+    if (!element) return;
+    const check = () => setOverflow(element.scrollHeight > element.clientHeight + 2);
+    check();
+    if (!window.ResizeObserver) return;
+    const observer = new ResizeObserver(check);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [clamped, query, vendor, selected, robots]);
+  if (!robots.length) return null;
   const robotChip = (r) => {
     const count = matchesByRobot.get(r.id)?.length ?? 0;
     const active = selected === r.id;
@@ -77,38 +91,47 @@ export default function Robots({ data }) {
         <input type="search" placeholder="Search robot, vendor or component" value={query}
           onChange={(event) => setQuery(event.target.value)} />
       </label>
-      {searching ? (
-        filtered.length ? vendors.map(([name, list]) => {
-          const matches = list.filter((r) => filtered.includes(r));
-          if (!matches.length) return null;
-          return (
-            <div className="robot-group" key={name}>
-              <h3>{name}</h3>
-              <div className="robot-chips">{matches.map(robotChip)}</div>
+      <div ref={listRef} id="robot-list" className={clamped ? 'robot-list is-clamped' : 'robot-list'}>
+        {searching ? (
+          filtered.length ? vendors.map(([name, list]) => {
+            const matches = list.filter((r) => filtered.includes(r));
+            if (!matches.length) return null;
+            return (
+              <div className="robot-group" key={name}>
+                <h3>{name}</h3>
+                <div className="robot-chips">{matches.map(robotChip)}</div>
+              </div>
+            );
+          }) : <p className="intel-note" role="status">No robot matches &quot;{query.trim()}&quot;.</p>
+        ) : (
+          <>
+            <div className="robot-chips robot-vendors">
+              {vendors.map(([name, list]) => (
+                <button type="button" key={name} className={vendor === name ? 'robot-chip is-active' : 'robot-chip'}
+                  aria-pressed={vendor === name} onClick={() => {
+                    const next = vendor === name ? '' : name;
+                    setVendor(next);
+                    setShowAll(false);
+                    if (robot && next && robot.vendor !== next) setSelected('');
+                  }}>
+                  {name}<span className="robot-count">{list.length}</span>
+                </button>
+              ))}
             </div>
-          );
-        }) : <p className="intel-note" role="status">No robot matches &quot;{query.trim()}&quot;.</p>
-      ) : (
-        <>
-          <div className="robot-chips robot-vendors">
-            {vendors.map(([name, list]) => (
-              <button type="button" key={name} className={vendor === name ? 'robot-chip is-active' : 'robot-chip'}
-                aria-pressed={vendor === name} onClick={() => {
-                  const next = vendor === name ? '' : name;
-                  setVendor(next);
-                  if (robot && next && robot.vendor !== next) setSelected('');
-                }}>
-                {name}<span className="robot-count">{list.length}</span>
-              </button>
-            ))}
-          </div>
-          {shownVendor && (
-            <div className="robot-group robot-products">
-              <h3>{shownVendor[0]} models</h3>
-              <div className="robot-chips">{shownVendor[1].map(robotChip)}</div>
-            </div>
-          )}
-        </>
+            {shownVendor && (
+              <div className="robot-group robot-products">
+                <h3>{shownVendor[0]} models</h3>
+                <div className="robot-chips">{shownVendor[1].map(robotChip)}</div>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+      {(overflow || showAll) && (
+        <button type="button" className="intel-more robot-more" aria-expanded={showAll} aria-controls="robot-list"
+          onClick={() => setShowAll((open) => !open)}>
+          {showAll ? 'Show less' : 'Show all'} <ChevronDown size={15} aria-hidden="true" />
+        </button>
       )}
       {robot && (
         <div className="robot-detail">
