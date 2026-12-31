@@ -47,22 +47,27 @@ class RobotMapTest(unittest.TestCase):
         by_robot = {h['robot']: h['match'] for h in out['CVE-5']}
         self.assertEqual(by_robot, {'unitree-g1': 'uses', 'unitree-go2': 'uses', 'robot-vacuum': 'ai'})
 
-    def test_guess_stores_only_known_ids_for_unmapped_records(self):
+    def test_guess_only_new_vulnerabilities_and_known_ids(self):
         import json, tempfile
         with tempfile.TemporaryDirectory() as d:
-            paths = {k: os.path.join(d, k) for k in ('catalog.json', 'alerts.json', 'ai_alerts.json', 'guesses.json')}
+            paths = {k: os.path.join(d, k) for k in ('catalog.json', 'alerts.json', 'ai_alerts.json', 'new.jsonl', 'guesses.json')}
             with open(paths['catalog.json'], 'w', encoding='utf-8') as f:
                 json.dump(CATALOG, f)
             with open(paths['alerts.json'], 'w', encoding='utf-8') as f:
                 json.dump({'records': [
                     {'id': 'CVE-1', 'title': 'Unitree G1 issue', 'summary': '', 'products': []},
                     {'id': 'CVE-2', 'title': 'Unknown vacuum issue', 'summary': '', 'products': []},
+                    {'id': 'CVE-3', 'title': 'Old issue not in new', 'summary': '', 'products': []},
+                    {'id': 'CVE-4', 'title': 'New paper not a vulnerability', 'summary': '', 'products': []},
                 ]}, f)
             with open(paths['ai_alerts.json'], 'w', encoding='utf-8') as f:
                 json.dump({'alerts': {}, 'resolved': {}}, f)
-            old = {k: getattr(rr, k) for k in ('CATALOG', 'ALERTS', 'AI_ALERTS', 'GUESSES')}
+            with open(paths['new.jsonl'], 'w', encoding='utf-8') as f:
+                f.write(json.dumps({'id': 'euvd:2', 'cve_id': 'CVE-2', 'item_type': 'cve'}) + '\n')
+                f.write(json.dumps({'id': 'arxiv:4', 'cve_id': None, 'item_type': 'paper'}) + '\n')
+            old = {k: getattr(rr, k) for k in ('CATALOG', 'ALERTS', 'AI_ALERTS', 'NEW', 'GUESSES')}
             rr.CATALOG, rr.ALERTS = paths['catalog.json'], paths['alerts.json']
-            rr.AI_ALERTS, rr.GUESSES = paths['ai_alerts.json'], paths['guesses.json']
+            rr.AI_ALERTS, rr.NEW, rr.GUESSES = paths['ai_alerts.json'], paths['new.jsonl'], paths['guesses.json']
             try:
                 done = rr.guess(5, ask=lambda catalog, record: [
                     {'robot': 'unitree-go2', 'why': 'model guess'}, {'robot': 'not-a-robot', 'why': 'drop'}])

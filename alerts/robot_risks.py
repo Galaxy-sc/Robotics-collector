@@ -20,7 +20,9 @@ import datetime as dt, hashlib, json, os, re, sys, urllib.request
 
 CATALOG, ROBOTS = 'alerts/catalog.json', 'alerts/robots.json'
 ALERTS, AI_ALERTS = 'data/alerts.json', 'data/ai_alerts.json'
+NEW = 'data/new.jsonl'
 OUT, GUESSES = 'data/robot_risks.json', 'data/robot_guesses.json'
+TYPES = {'vuln', 'cve', 'advisory', 'exploit'}  # vulnerabilities and exploits only
 MODEL = os.environ.get('MODEL', 'gpt-oss:20b')
 OLLAMA = os.environ.get('OLLAMA', 'http://127.0.0.1:11434')
 THINK = {'': False, 'false': False, 'true': True}.get(os.environ.get('THINK', 'low'), os.environ.get('THINK', 'low'))
@@ -189,33 +191,52 @@ def ask_model(catalog, record, chat=post):
     return data.get('matches') if isinstance(data, dict) else []
 
 
+def new_keys():
+    """Vulnerability and exploit keys from data/new.jsonl (the same records triage reads)."""
+    keys = set()
+    try:
+        with open(NEW, encoding='utf-8') as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                try:
+                    x = json.loads(line)
+                except ValueError:
+                    continue
+                if isinstance(x, dict) and x.get('item_type') in TYPES:
+                    keys.add(x.get('cve_id') or str(x.get('id') or '').split(':', 1)[-1])
+    except OSError:
+        pass
+    keys.discard('')
+    return keys
+
+
 def guess(limit=25, ask=ask_model):
-    """Asks the model only about unmapped records; keeps earlier guesses for unchanged records."""
+    """Asks the model only about unmapped vulnerabilities and exploits from new.jsonl."""
     catalog = read(CATALOG, [])
     records = merged_records(read(ALERTS, {}), read(AI_ALERTS, {}))
     guesses = read(GUESSES, None) or {'items': {}}
     guesses.setdefault('items', {})
     known = {r['id'] for r in catalog}
     deterministic = map_records(catalog, records, None)
-    ai_ids = set(((read(AI_ALERTS, {}) or {}).get('alerts') or {}))
+    fresh = new_keys()
 
     def priority(rid):
         r = records[rid]
-        return (0 if r.get('banner') else 1, 0 if rid in ai_ids else 1,
-                PRIORITY.get(r.get('level'), 3), 0 if r.get('exploited') else 1,
+        return (PRIORITY.get(r.get('level'), 3), 0 if r.get('exploited') else 1,
                 -(float(r.get('score') or r.get('cvss_score') or 0)), str(r.get('published') or ''))
 
     todo = []
     for rid, record in sorted(records.items(), key=lambda kv: priority(kv[0])):
-        if rid in deterministic:
-            continue  # already mapped by a fact, no guess needed
+        if rid not in fresh or rid in deterministic:
+            continue  # only new vulnerabilities/exploits that a fact did not already map
         entry = guesses['items'].get(rid)
         if isinstance(entry, dict) and entry.get('mark') == mark_of(record):
             continue
         todo.append(rid)
         if len(todo) >= limit:
             break
-    print(f'guessing robots for {len(todo)} unmapped records')
+    print(f'guessing robots for {len(todo)} new unmapped records')
     done = 0
     for rid in todo:
         record = records[rid]
