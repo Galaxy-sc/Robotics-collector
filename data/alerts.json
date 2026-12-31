@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T07:22+00:00",
+ "checked": "2026-12-31T11:21+00:00",
  "errors": [],
  "products": {
   "ROS 2 / Fast DDS": "Robots running ROS 2 with Fast DDS middleware",
@@ -14,6 +14,29 @@
   "Other robotics": "Collected records that name no watched product"
  },
  "records": [
+  {
+   "id": "CVE-2026-162738",
+   "title": "A flaw was found in Quay",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162738",
+   "published": "2026-12-30",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:N/A:N",
+   "score": 5,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
   {
    "id": "CVE-2026-160390",
    "title": "APITable before 1.14.0-beta.1 contains a server-side request forgery vulnerability in the automation 'Send web request' action that passes u",
