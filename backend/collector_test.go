@@ -27,23 +27,20 @@ func TestClassifier(t *testing.T) {
 	}
 	for _, c := range keep {
 		it := EvidenceItem{Source: "arxiv", ItemType: c.kind, Title: c.title, Summary: c.summary}
-		if !EvaluateAndEnrich(&it, nil, false) {
+		if !EvaluateAndEnrich(&it, false) {
 			t.Errorf("dropped: %s", c.title)
 		}
 	}
+	// Word collisions such as "Robot Framework command injection" or "MoveIt file transfer" pass
+	// this domain gate; the learned filter in ai/relevance.py rejects them (test_relevance.py).
 	drop := []string{
-		"UiPath RPA remote code execution",
-		"Robot Framework command injection",
 		"Humanoid locomotion is vulnerable to noise",
 		"A new VLA benchmark for robot manipulation",
 		"Prompt injection in a chatbot",
-		"MOVEit authentication bypass vulnerability",
-		"RuggedCom ROS backdoor",
-		"Bypass of the I am not a robot captcha vulnerability",
 	}
 	for _, title := range drop {
 		it := EvidenceItem{Source: "arxiv", ItemType: "paper", Title: title}
-		if EvaluateAndEnrich(&it, nil, false) {
+		if EvaluateAndEnrich(&it, false) {
 			t.Errorf("kept: %s", title)
 		}
 	}
@@ -167,7 +164,7 @@ func TestAllCollectors(t *testing.T) {
 		kept := 0
 		for _, c := range items {
 			it := c.Item
-			if EvaluateAndEnrich(&it, c.CPEs, c.Trusted) {
+			if EvaluateAndEnrich(&it, c.Trusted) {
 				kept++
 			}
 		}
@@ -259,7 +256,7 @@ func TestRecallFromPreviousVersion(t *testing.T) {
 		"LLM-powered drones jailbreak",
 	} {
 		it := EvidenceItem{Source: "googlenews", ItemType: "news", Title: title}
-		if !EvaluateAndEnrich(&it, nil, false) {
+		if !EvaluateAndEnrich(&it, false) {
 			t.Errorf("dropped: %s", title)
 		}
 	}

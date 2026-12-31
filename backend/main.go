@@ -149,7 +149,7 @@ func runCollection(ctx context.Context, store *Store, env *Env, sources []Source
 			if r.name == "kev" && !inWindow(item.Published, env.forSource(r.name).Start) {
 				continue
 			}
-			if !EvaluateAndEnrich(&item, c.CPEs, c.Trusted) {
+			if !EvaluateAndEnrich(&item, c.Trusted) {
 				continue
 			}
 			relevant++

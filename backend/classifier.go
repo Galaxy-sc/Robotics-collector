@@ -12,29 +12,9 @@ var (
 	htmlTagRe    = regexp.MustCompile(`<[^>]*>`)
 	whitespaceRe = regexp.MustCompile(`\s+`)
 
-	// Hard exclusion patterns to eliminate IT software, RPA tools, TLS padding oracles, and marketing noise.
-	// "Robot Framework" (the test tool) is case-sensitive so that "a humanoid robot framework" survives.
-	exclusionRe = regexp.MustCompile(`(?i)\b(` + strings.Join([]string{
-		`robotic process automation`, `rpa`, `automation anywhere`, `uipath`,
-		`astronrpa`, `bizrobo`, `blue prism`, `progressive robot`, `hmailserver`,
-		`robotftp`, `(?-i:Robot Framework)`, `robot accounts?`, `robots\.txt`,
-		`robotsparser`, `kernel test robot`, `bleichenbacher`, `padding oracle`,
-		`aka a robot attack`, `everlasting robot`, `marvin attack`, `minecraft`,
-		`erc20`, `smart contracts?`, `wordpress`, `wpvr`, `summer camp`,
-		`cagr of`, `market is projected`,
-		// Name collisions: Progress MOVEit, RuggedCom/MikroTik "ROS", CA Nimsoft "robot" agents.
-		`(?-i:MOVEit)`, `ruggedcom`, `rugged operating system`, `routeros`, `mikrotik`, `nimsoft`, `nimcontroller`, `not a robot`, `re?captcha`, `trading (?:ro)?bots?`,
-	}, "|") + `)\b`)
-
-	// Excluded non-robotics enterprise IT vendors in CPE 2.3 configurations.
-	excludedCPEVendors = map[string]bool{
-		"ibm": true, "redhat": true, "goharbor": true, "jenkins": true,
-		"wordpress": true, "paloaltonetworks": true, "citrix": true,
-		"f5": true, "fortra": true, "broadcom": true, "ca": true,
-		"progressiverobot": true,
-	}
-
 	// Genuine cyber-physical robotics platforms, middleware, and OEMs.
+	// This is the positive domain gate; deciding what is noise happens in ai/relevance.py,
+	// where a learned model uses examples and human feedback instead of a word list.
 	physicalRobotRe = regexp.MustCompile(`(?i)\b(` + strings.Join([]string{
 		`ros`, `ros\s?2`, `sros2?`, `dds`, `cyclonedds`, `fast-?rtps`, `fast-?dds`,
 		`mavlink`, `ardupilot`, `px4`, `moveit2?`, `nav2`, `rclcpp`, `rclpy`, `rosbridge`, `micro-?ros`, `can-fd`,
@@ -135,40 +115,12 @@ func StripHTML(raw string) string {
 	return strings.TrimSpace(whitespaceRe.ReplaceAllString(noTags, " "))
 }
 
-// IsExcludedByCPE returns true if all CPE 2.3 entries belong to non-robotics IT software vendors.
-func IsExcludedByCPE(cpes []string) bool {
-	if len(cpes) == 0 {
-		return false
-	}
-	hasHardware := false
-	vendorCount := 0
-	allExcluded := true
-
-	for _, cpe := range cpes {
-		parts := strings.Split(cpe, ":")
-		if len(parts) > 4 {
-			if parts[2] == "h" {
-				hasHardware = true
-			}
-			vendor := strings.ToLower(parts[3])
-			vendorCount++
-			if !excludedCPEVendors[vendor] {
-				allExcluded = false
-			}
-		}
-	}
-	if hasHardware || vendorCount == 0 {
-		return false
-	}
-	return allExcluded
-}
-
 const maxSummaryRunes = 1500
 
 // EvaluateAndEnrich validates domain relevance and populates risk categories.
 // trusted marks records that come from a known robotics package or repository.
 // Returns false if the item is classified as non-robotics noise.
-func EvaluateAndEnrich(item *EvidenceItem, cpes []string, trusted bool) bool {
+func EvaluateAndEnrich(item *EvidenceItem, trusted bool) bool {
 	item.Title = StripHTML(item.Title)
 	// Classify on the complete text; truncate only what is stored.
 	item.Summary = StripHTML(item.Summary)
@@ -176,12 +128,6 @@ func EvaluateAndEnrich(item *EvidenceItem, cpes []string, trusted bool) bool {
 	isAI := physicalAIRe.MatchString(fullText)
 
 	if item.Source != "seed" && !trusted {
-		if exclusionRe.MatchString(fullText) {
-			return false
-		}
-		if IsExcludedByCPE(cpes) {
-			return false
-		}
 		if !isAI && !physicalRobotRe.MatchString(fullText) {
 			return false
 		}
