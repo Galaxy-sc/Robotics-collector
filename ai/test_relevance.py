@@ -58,6 +58,16 @@ class Relevance(unittest.TestCase):
             kept = relevance.fit(d, labels=labels)
             self.assertEqual((kept['threshold'], kept.get('marker')), (0.123, 'saved'))
 
+    def test_rvd_code_scanning_noise_is_filtered_but_cves_stay(self):
+        model = relevance.fit('data', save_model=False)
+        noise = {**rec('n', 'RVD#1044: (warning) fscanf() without field width limits can crash with huge input', 'vuln'), 'source': 'rvd'}
+        self.assertFalse(relevance.keep(model, noise))
+        robot = {**rec('r', "RVD#14: Insecure transport in SoftBank's Pepper and NAO robot's Qi Protocol", 'vuln'), 'source': 'rvd'}
+        self.assertTrue(relevance.keep(model, robot))
+        cve = {**rec('c', 'RVD#1465: getchar.c in Vim allows remote attackers to execute commands', 'vuln'),
+               'source': 'rvd', 'cve_id': 'CVE-2019-12735'}
+        self.assertTrue(relevance.keep(model, cve))
+
     def test_model_rejects_name_collisions(self):
         model = relevance.fit('data', save_model=False)
         for title, summary in [

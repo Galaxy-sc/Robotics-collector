@@ -171,7 +171,7 @@ def review(state, model=judge_review, save=lambda: None):
             continue
         r['reviewed'], r['review'] = True, a.get('why', '')
         if not a['urgent']:
-            state.setdefault('rejected', {})[k] = state['alerts'].pop(k)
+            state.setdefault('rejected', {})[k] = slim(state['alerts'].pop(k))
         log(f"    {'KEPT' if a['urgent'] else 'REMOVED'}: {r['review']}")
         save()
 
@@ -251,6 +251,12 @@ def older_than(alert_days, published, today):
     except ValueError:
         return False
 
+def slim(r):
+    """Archived records keep what the site shows; the long source summary is not needed there."""
+    r.pop('summary', None)
+    return r
+
+
 def expire(state, today):
     """Moves alerts published more than ALERT_DAYS ago to the older tab (resolved). No fix needed."""
     for k, r in list(state['alerts'].items()):
@@ -258,7 +264,8 @@ def expire(state, today):
             continue  # being judged again; settle() decides
         if older_than(ALERT_DAYS, r.get('published'), today):
             state['alerts'].pop(k)
-            state.setdefault('resolved', {})[k] = r
+            state.setdefault('resolved', {})[k] = slim(r)
+
 
 def settle(state, r, fix, today):
     """Puts a record in the alerts, or in resolved (the older tab) when it is older than ALERT_DAYS or fixed."""
@@ -266,7 +273,10 @@ def settle(state, r, fix, today):
     state['resolved'].pop(r['id'], None)
     old = older_than(ALERT_DAYS, r.get('published'), today)
     r['versions'] = [{'affected': 'see the advisory', 'fixed': fix}] if fix else []
-    state['resolved' if fix or old else 'alerts'][r['id']] = r
+    if fix or old:
+        state['resolved'][r['id']] = slim(r)
+    else:
+        state['alerts'][r['id']] = r
 
 def run(state, today, model=ask, fix_of=find_fix, budget=BUDGET,
         context=lambda x: ('', '', ''), save=lambda: None):

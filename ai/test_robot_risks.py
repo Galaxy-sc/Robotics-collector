@@ -133,6 +133,28 @@ class RobotMapTest(unittest.TestCase):
                          [{'robot': 'robot-vacuum', 'match': 'named', 'why': 'Deebot'}])
         self.assertEqual(mapped['CVE-7'], [{'robot': 'robot-vacuum', 'match': 'named', 'why': 'Deebot'}])
 
+    def test_alerts_keep_only_watched_exploit_or_robot_records(self):
+        import json, tempfile
+        sys.path.insert(0, os.path.dirname(os.path.abspath(rr.__file__)))
+        import build
+        rows = [
+            {'id': 'rvd:1', 'item_type': 'vuln', 'title': 'RVD#1: some code warning', 'url': 'u1', 'summary': ''},
+            {'id': 'rvd:2', 'item_type': 'vuln', 'title': 'Unitree G1 issues', 'url': 'u2', 'summary': ''},
+            {'id': 'nvd:CVE-9', 'item_type': 'cve', 'title': 'CVE-9: exploit out', 'url': 'u3', 'summary': '', 'has_poc': True},
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'items.jsonl')
+            with open(path, 'w', encoding='utf-8') as f:
+                for r in rows:
+                    f.write(json.dumps(r) + '\n')
+            old = build.DB
+            build.DB = path
+            try:
+                got = [r['id'] for r, names in build.from_db([], CATALOG, rr.compile_catalog(CATALOG))]
+            finally:
+                build.DB = old
+        self.assertEqual(got, ['2', 'CVE-9'])
+
     def test_merge_prefers_ai_versions_and_keeps_products(self):
         alerts = {'records': [{'id': 'X', 'title': 't', 'products': ['Unitree'], 'versions': []}]}
         ai = {'resolved': {'X': {'id': 'X', 'title': 't', 'versions': [{'affected': 'fw', 'fixed': '1.2'}],

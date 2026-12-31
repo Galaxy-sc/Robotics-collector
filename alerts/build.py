@@ -1,6 +1,7 @@
 """Builds data/alerts.json from GitHub advisories, NVD and the collected database (data/items.jsonl).
 No AI: versions and severity come from the sources."""
 import datetime as dt, json, os, re, time, urllib.parse, urllib.request
+import robot_risks
 
 NOW = dt.datetime.now(dt.timezone.utc)
 OUT = 'data/alerts.json'
@@ -80,7 +81,7 @@ def from_nvd(keyword=None, cve=None):
                'severity': (metric.get('baseSeverity') or '').lower(), 'exploited': 'cisaExploitAdd' in c,
                'versions': versions}
 
-def from_db(watch):
+def from_db(watch, catalog=(), compiled=None):
     """Vulnerability records the daily collector already stored, with the watched products they name."""
     with open(DB) as f:
         for line in f:
@@ -93,6 +94,14 @@ def from_db(watch):
             names = [p['name'] for p in watch
                      if (p.get('repo') and f"/{p['repo']}/".lower() in x['url'].lower())
                      or (p.get('keyword') and re.search(rf"\b{re.escape(p['keyword'])}", title, re.I))]
+            # Records about no watched product and with no exploit evidence only bloat the file,
+            # unless they name a robot from the catalog.
+            if not names and not x.get('has_poc') and not x.get('known_exploited'):
+                probe = {'title': title, 'summary': x.get('summary') or '', 'url': x['url'], 'products': []}
+                named = compiled and any((robot_risks.match_robot(r, compiled[r['id']], probe) or ('',))[0] == 'named'
+                                         for r in catalog)
+                if not named:
+                    continue
             evidence = ['public PoC linked (unverified)'] if x.get('has_poc') else []
             if POC.search(x.get('summary') or ''):
                 evidence.append('PoC mentioned in description')
@@ -125,6 +134,9 @@ def main():
         watch = json.load(f)
     with open('alerts/robots.json') as f:
         robots = json.load(f)
+    with open('alerts/catalog.json') as f:
+        catalog = json.load(f)
+    compiled = robot_risks.compile_catalog(catalog)
     records, errors = {}, []
 
     def add(r, name):
@@ -160,7 +172,7 @@ def main():
                 if r['id'] == c['cve']:
                     add(r, c['product'])
     urls = {r['url']: key for key, r in records.items()}
-    for r, names in from_db(watch):
+    for r, names in from_db(watch, catalog, compiled):
         key = urls.get(r['url'], r['id'])
         if key in records:
             r['id'] = key

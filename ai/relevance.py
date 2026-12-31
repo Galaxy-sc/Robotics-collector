@@ -7,8 +7,9 @@ whose triage_status is verified or rejected becomes a labeled example.
 The decision threshold is chosen by cross-validation, not written by hand. The trained model
 and its held-out score are saved in data/model.json; a new model replaces the old one only
 when its score is not lower, so a bad batch of examples cannot make the filter worse.
-CVEs, advisories and exploits are never touched. Nothing is deleted: rejected records are
-moved to data/rejected.jsonl and come back if a later model accepts them.
+CVEs, advisories and exploits are never touched. RVD issues without a CVE are screened too:
+that tracker holds many machine-written code-scanning warnings. Nothing is deleted: rejected
+records are moved to data/rejected.jsonl and come back if a later model accepts them.
 
   python3 ai/relevance.py eval                  accuracy on examples the model did not train on
   python3 ai/relevance.py train data            trains, picks the threshold, saves data/model.json
@@ -23,6 +24,7 @@ from collections import Counter
 LABELS = os.path.join(os.path.dirname(__file__), 'labels.jsonl')
 MODEL = 'model.json'
 TYPES = {'paper', 'news', 'repo'}
+RVD_SOURCE = {'rvd'}  # issue tracker records without a CVE: filtered like papers
 
 def features(x):
     def grams(text):
@@ -79,7 +81,7 @@ def human_feedback(folder):
     for name in ('items.jsonl', 'rejected.jsonl'):
         for _, x in lines(os.path.join(folder, name)):
             status = x.get('triage_status', 'pending')
-            if status in ('verified', 'rejected') and x.get('item_type') in TYPES and x.get('id'):
+            if status in ('verified', 'rejected') and filtered(x) and x.get('id'):
                 out[x['id']] = {'id': x['id'], 'title': x.get('title') or '', 'summary': x.get('summary') or '',
                                 'relevant': 1 if status == 'verified' else 0}
     return list(out.values())
@@ -90,8 +92,13 @@ def examples(folder='data', labels=LABELS):
         merged[x['id']] = x  # a human decision beats the seed label
     return list(merged.values())
 
+def filtered(x):
+    """True for records the learned filter checks. CVEs, advisories and locks are never touched."""
+    return x.get('item_type') in TYPES or (x.get('source') in RVD_SOURCE and x.get('item_type') == 'vuln' and not x.get('cve_id'))
+
+
 def keep(model, x):
-    if x.get('item_type') not in TYPES or x.get('source') == 'seed' or x.get('triage_status', 'pending') != 'pending':
+    if not filtered(x) or x.get('source') == 'seed' or x.get('triage_status', 'pending') != 'pending':
         return True  # vulnerabilities, hand-added and hand-reviewed records stay
     return score(model, x) >= model.get('threshold', 0.5)
 
@@ -172,7 +179,7 @@ def report(path, out):
     os.makedirs(out, exist_ok=True)
     groups = {'relevant': [], 'irrelevant': []}
     for x in rows:
-        p = score(model, x) if x.get('item_type') in TYPES else 1.0
+        p = score(model, x) if filtered(x) else 1.0
         groups['relevant' if keep(model, x) else 'irrelevant'].append((p, x))
     for name, group in groups.items():
         with open(os.path.join(out, name + '.csv'), 'w', newline='', encoding='utf-8-sig') as f:
@@ -191,7 +198,7 @@ def review(folder='data', count=40):
     rows = []
     for name in ('items.jsonl', 'rejected.jsonl'):
         for _, x in lines(os.path.join(folder, name)):
-            if x.get('item_type') in TYPES and x.get('source') != 'seed' and x.get('triage_status', 'pending') == 'pending':
+            if filtered(x) and x.get('source') != 'seed' and x.get('triage_status', 'pending') == 'pending':
                 p = score(model, x)
                 rows.append((abs(p - model['threshold']), p, keep(model, x), x))
     rows.sort(key=lambda r: r[0])

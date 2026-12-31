@@ -25,6 +25,7 @@ class Triage(unittest.TestCase):
         self.assertIn('CVE-1', s['alerts'])
         triage.run(s, dt.date(2026, 12, 31), model=None, fix_of=lambda r, m: '')  # day 11: older tab
         self.assertEqual((list(s['alerts']), list(s['resolved'])), ([], ['CVE-1']))
+        self.assertNotIn('summary', s['resolved']['CVE-1'])  # the archive keeps no long summary
         fixed = state()
         triage.ingest(fixed, [item()])
         triage.run(fixed, TODAY, model=lambda t: answer(), fix_of=lambda r, m: '2.0')
@@ -113,6 +114,7 @@ class Triage(unittest.TestCase):
         self.assertIn('CVE-1', s['alerts'])
         triage.review(s, model=lambda t: {'urgent': False, 'why': 'only a crash'})
         self.assertEqual((s['alerts'], s['rejected']['CVE-1']['review']), ({}, 'only a crash'))
+        self.assertNotIn('summary', s['rejected']['CVE-1'])
 
     def test_only_records_with_exploit_evidence_are_queued(self):
         s = state()
