@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30T17:18+00:00",
+ "checked": "2026-12-31T00:02+00:00",
  "errors": [],
  "products": {
   "ROS 2 / Fast DDS": "Robots running ROS 2 with Fast DDS middleware",
@@ -954,7 +954,7 @@
    "backlog": false
   },
   {
-   "id": "GHSA-f4hw-9j9g-j8xj",
+   "id": "CVE-2026-162649",
    "title": "Fast DDS WriterProxy CPU exhaustion via crafted RTPS GAP sequence range",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-f4hw-9j9g-j8xj",
    "published": "2026-11-30",
@@ -991,7 +991,7 @@
    "backlog": false
   },
   {
-   "id": "GHSA-58x7-8g6g-mpp8",
+   "id": "CVE-2026-162647",
    "title": "RTCP BIND locator spoofing in the TCP transport causes persistent DoS of legitimate peers",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-58x7-8g6g-mpp8",
    "published": "2026-11-30",
@@ -1028,7 +1028,7 @@
    "backlog": false
   },
   {
-   "id": "GHSA-6pwr-vh77-2x8m",
+   "id": "CVE-2026-162648",
    "title": "Unauthenticated remote DoS via unbounded TCP-connection thread/FD spawning in the TCP transport",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-6pwr-vh77-2x8m",
    "published": "2026-11-30",
@@ -1102,7 +1102,7 @@
    "backlog": false
   },
   {
-   "id": "GHSA-rf35-h54v-4g45",
+   "id": "CVE-2026-162646",
    "title": "Fast DDS DDS-Security SRTPS CryptoHeader validation bypass due to missing transform identifier checks",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-rf35-h54v-4g45",
    "published": "2026-11-30",
@@ -1140,12 +1140,12 @@
    "backlog": false
   },
   {
-   "id": "GHSA-mg54-9fm8-xvf3",
+   "id": "CVE-2026-162645",
    "title": "Heap Out-of-Bounds READ+WRITE in AESGCMGMAC_Transform::deserialize_SecureDataBody via Unchecked Attacker protected_len (Integer-Overflow-Bypassed Size Guard) \u2192 EVP_DecryptUpdate OOB",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-mg54-9fm8-xvf3",
    "published": "2026-11-30",
-   "vector": null,
-   "score": null,
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 8.7,
    "severity": "high",
    "exploited": false,
    "evidence": [],
@@ -1175,12 +1175,12 @@
    "backlog": false
   },
   {
-   "id": "GHSA-f5r6-qvhq-mx93",
+   "id": "CVE-2026-162644",
    "title": "Heap-Buffer-Overflow (Write) in CacheChange_t::setFragmentSize() via DATA_FRAG Reassembly Sizing",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-f5r6-qvhq-mx93",
    "published": "2026-11-30",
-   "vector": null,
-   "score": null,
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 9.3,
    "severity": "high",
    "exploited": false,
    "evidence": [
@@ -1206,13 +1206,13 @@
      "source": "https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_setup.html"
     }
    ],
-   "level": "warn",
+   "level": "alert",
    "escalated": "",
-   "banner": false,
+   "banner": true,
    "backlog": false
   },
   {
-   "id": "GHSA-f6cw-h682-xw3p",
+   "id": "CVE-2026-162638",
    "title": "Fast DDS DDS-Security AES-GCM-GMAC race causes heap use-after-free during protected RTPS processing",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-f6cw-h682-xw3p",
    "published": "2026-11-30",
@@ -1249,7 +1249,7 @@
    "backlog": false
   },
   {
-   "id": "GHSA-f5r5-m785-f5wg",
+   "id": "CVE-2026-162631",
    "title": " Potential Remote Code Execution: stack buffer overflow in `EDPStatic::fromProperty` via a manipulated SPDP DATA(p) when Static Endpoint Discovery is enabled",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-f5r5-m785-f5wg",
    "published": "2026-11-30",
@@ -1286,7 +1286,7 @@
    "backlog": false
   },
   {
-   "id": "GHSA-33xc-m88x-3cp8",
+   "id": "CVE-2026-162630",
    "title": "Fast-DDS Heap Buffer Overflow in StatelessReader DATA_FRAG Reuse Path (Incomplete Fix of CVE-2025-62799)",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-33xc-m88x-3cp8",
    "published": "2026-11-30",
@@ -1323,12 +1323,12 @@
    "backlog": false
   },
   {
-   "id": "GHSA-g355-8h7f-6w8v",
+   "id": "CVE-2026-162629",
    "title": "# [Bug] SIGABRT: assertion failure in `StatelessReader::change_received` when receiving DATA from unmatched writer with EXCLUSIVE_OWNERSHIP_QOS",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-g355-8h7f-6w8v",
    "published": "2026-11-30",
-   "vector": null,
-   "score": null,
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "score": 8.7,
    "severity": "high",
    "exploited": false,
    "evidence": [
@@ -1397,7 +1397,7 @@
    "backlog": false
   },
   {
-   "id": "GHSA-w92j-25c7-68qx",
+   "id": "CVE-2026-162622",
    "title": "Pre-auth stale memory disclosure in Fast-DDS via fragmentSize=0 DATA_FRAG",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-w92j-25c7-68qx",
    "published": "2026-11-30",
@@ -1434,7 +1434,7 @@
    "backlog": false
   },
   {
-   "id": "GHSA-wfcj-cv96-9wj9",
+   "id": "CVE-2026-162728",
    "title": "Pre-authentication remote DoS in DDS-Security PKI-DH handshake via empty-Subject certificate",
    "url": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-wfcj-cv96-9wj9",
    "published": "2026-11-30",
@@ -3175,15 +3175,15 @@
    "backlog": false
   },
   {
-   "evidence": [],
    "id": "CVE-2026-84698",
-   "title": "PX4 Autopilot contains a heap buffer overflow vulnerability in the sd_bench command that writes a four-byte block number into a user-supplied sized allocation. Attackers can invoke sd_bench with a blo",
+   "title": "PX4 Autopilot contains a heap buffer overflow vulnerability in the sd_bench command that writes a four-byte block number into a user-supplie",
    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84698",
    "published": "2026-09-02",
-   "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-   "score": 7.1,
-   "severity": "high",
+   "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "score": 6.5,
+   "severity": "",
    "exploited": false,
+   "evidence": [],
    "versions": [],
    "products": [
     "PX4"
