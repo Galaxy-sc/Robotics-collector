@@ -2,12 +2,12 @@ import { useMemo, useState } from 'react';
 import { Bot } from 'lucide-react';
 import { EntryList } from './Alerts';
 
-const KIND_ORDER = ['Humanoid and legged', 'Mobile robots', 'Robot arms', 'Drones', 'Robot vacuums',
-  'Lawn mowers', 'Service and education', 'Software stacks'];
 const MATCH_ORDER = { named: 0, uses: 1, ai: 2 };
 const safeUrl = (value) => typeof value === 'string' && /^https?:\/\//i.test(value.trim()) ? value.trim() : undefined;
 
 export default function Robots({ data }) {
+  const [query, setQuery] = useState('');
+  const [vendor, setVendor] = useState('');
   const [selected, setSelected] = useState('');
   const robots = data?.robots ?? [];
   const matchesByRobot = useMemo(() => {
@@ -16,31 +16,52 @@ export default function Robots({ data }) {
       for (const hit of Array.isArray(hits) ? hits : []) {
         if (!hit || typeof hit.robot !== 'string') continue;
         if (!out.has(hit.robot)) out.set(hit.robot, []);
-        out.get(hit.robot).push({ rid, match: hit.match, why: hit.why || '' });
+        out.get(hit.robot).push({ rid, match: hit.match, why: hit.why || '', quote: hit.quote || '' });
       }
     }
     return out;
   }, [data]);
   const recordsById = useMemo(() => new Map((data?.records ?? []).map((r) => [r.id, r])), [data]);
-  const groups = useMemo(() => {
-    const map = new Map(KIND_ORDER.map((kind) => [kind, []]));
+  const vendors = useMemo(() => {
+    const map = new Map();
     for (const robot of robots) {
-      const kind = KIND_ORDER.includes(robot.kind) ? robot.kind : 'Other';
-      if (!map.has(kind)) map.set(kind, []);
-      map.get(kind).push(robot);
+      const name = robot.vendor || 'Other';
+      if (!map.has(name)) map.set(name, []);
+      map.get(name).push(robot);
     }
-    return [...map].filter(([, list]) => list.length > 0);
+    return [...map];
   }, [robots]);
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const filtered = useMemo(() => {
+    if (!terms.length) return [];
+    return robots.filter((robot) => {
+      const haystack = [robot.name, robot.vendor, robot.kind, ...(robot.components ?? []), ...(robot.uses ?? [])]
+        .join(' ').toLowerCase();
+      return terms.every((term) => haystack.includes(term));
+    });
+  }, [robots, query]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!robots.length) return null;
   const robot = robots.find((r) => r.id === selected);
   const hits = robot ? matchesByRobot.get(robot.id) ?? [] : [];
   const records = hits.map((hit) => {
     const record = recordsById.get(hit.rid);
-    return record ? { ...record, robotMatch: { match: hit.match, why: hit.why } } : null;
+    return record ? { ...record, robotMatch: { match: hit.match, why: hit.why, quote: hit.quote } } : null;
   }).filter(Boolean).sort((a, b) => (MATCH_ORDER[a.robotMatch.match] ?? 3) - (MATCH_ORDER[b.robotMatch.match] ?? 3)
     || (b.score ?? 0) - (a.score ?? 0) || String(b.published || '').localeCompare(String(a.published || '')));
+  const shownVendor = vendors.find(([name]) => name === vendor);
   const mapped = robots.filter((r) => (matchesByRobot.get(r.id)?.length ?? 0) > 0).length;
   const source = safeUrl(robot?.source);
+  const searching = terms.length > 0;
+  const robotChip = (r) => {
+    const count = matchesByRobot.get(r.id)?.length ?? 0;
+    const active = selected === r.id;
+    return (
+      <button type="button" key={r.id} className={active ? 'robot-chip is-active' : 'robot-chip'}
+        title={r.vendor} aria-pressed={active} onClick={() => setSelected(active ? '' : r.id)}>
+        {r.name}{count > 0 && <span className="robot-count">{count}</span>}
+      </button>
+    );
+  };
   return (
     <section className="intel-panel robot-panel" aria-labelledby="robot-heading">
       <header className="intel-heading">
@@ -51,25 +72,44 @@ export default function Robots({ data }) {
             {' '}{mapped} of {robots.length} have at least one match.</p>
         </div>
       </header>
-      <div className="robot-groups">
-        {groups.map(([kind, list]) => (
-          <div className="robot-group" key={kind}>
-            <h3>{kind}</h3>
-            <div className="robot-chips">
-              {list.map((r) => {
-                const count = matchesByRobot.get(r.id)?.length ?? 0;
-                const active = selected === r.id;
-                return (
-                  <button type="button" key={r.id} className={active ? 'robot-chip is-active' : 'robot-chip'}
-                    aria-pressed={active} onClick={() => setSelected(active ? '' : r.id)}>
-                    {r.name}{count > 0 && <span className="robot-count">{count}</span>}
-                  </button>
-                );
-              })}
+      <label className="robot-search">
+        <span className="sr-only">Search robots</span>
+        <input type="search" placeholder="Search robot, vendor or component" value={query}
+          onChange={(event) => setQuery(event.target.value)} />
+      </label>
+      {searching ? (
+        filtered.length ? vendors.map(([name, list]) => {
+          const matches = list.filter((r) => filtered.includes(r));
+          if (!matches.length) return null;
+          return (
+            <div className="robot-group" key={name}>
+              <h3>{name}</h3>
+              <div className="robot-chips">{matches.map(robotChip)}</div>
             </div>
+          );
+        }) : <p className="intel-note" role="status">No robot matches &quot;{query.trim()}&quot;.</p>
+      ) : (
+        <>
+          <div className="robot-chips robot-vendors">
+            {vendors.map(([name, list]) => (
+              <button type="button" key={name} className={vendor === name ? 'robot-chip is-active' : 'robot-chip'}
+                aria-pressed={vendor === name} onClick={() => {
+                  const next = vendor === name ? '' : name;
+                  setVendor(next);
+                  if (robot && next && robot.vendor !== next) setSelected('');
+                }}>
+                {name}<span className="robot-count">{list.length}</span>
+              </button>
+            ))}
           </div>
-        ))}
-      </div>
+          {shownVendor && (
+            <div className="robot-group robot-products">
+              <h3>{shownVendor[0]} models</h3>
+              <div className="robot-chips">{shownVendor[1].map(robotChip)}</div>
+            </div>
+          )}
+        </>
+      )}
       {robot && (
         <div className="robot-detail">
           <div className="robot-detail-head">
@@ -89,7 +129,7 @@ export default function Robots({ data }) {
             <>
               <p className="intel-note">{records.length} matching record{records.length === 1 ? '' : 's'}.
                 {' '}&quot;Names this robot&quot; is direct. &quot;Uses ...&quot; is possible because the robot uses
-                that component. &quot;AI guess&quot; is a model guess.</p>
+                that component. &quot;AI guess&quot; is a model guess with a quote from the source.</p>
               <EntryList key={robot.id} records={records} preview={5} />
             </>
           ) : (

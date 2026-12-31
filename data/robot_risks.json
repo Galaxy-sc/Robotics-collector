@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T19:40+00:00",
+ "checked": "2026-12-31T20:04+00:00",
  "robots": [
   {
    "id": "unitree-g1",
@@ -4033,23 +4033,68 @@
   ],
   "CVE-2025-60017": [
    {
+    "robot": "unitree-g1",
+    "match": "named",
+    "why": "G1"
+   },
+   {
     "robot": "unitree-go2",
     "match": "named",
     "why": "Unitree Go2"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "named",
+    "why": "H1"
+   },
+   {
+    "robot": "unitree-b2",
+    "match": "named",
+    "why": "B2"
    }
   ],
   "CVE-2025-60250": [
    {
-    "robot": "unitree-go2",
+    "robot": "unitree-g1",
     "match": "named",
-    "why": "Unitree Go2"
-   }
-  ],
-  "CVE-2025-60251": [
+    "why": "G1"
+   },
    {
     "robot": "unitree-go2",
     "match": "named",
     "why": "Unitree Go2"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "named",
+    "why": "H1"
+   },
+   {
+    "robot": "unitree-b2",
+    "match": "named",
+    "why": "B2"
+   }
+  ],
+  "CVE-2025-60251": [
+   {
+    "robot": "unitree-g1",
+    "match": "named",
+    "why": "G1"
+   },
+   {
+    "robot": "unitree-go2",
+    "match": "named",
+    "why": "Unitree Go2"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "named",
+    "why": "H1"
+   },
+   {
+    "robot": "unitree-b2",
+    "match": "named",
+    "why": "B2"
    }
   ],
   "CVE-2025-10772": [

@@ -849,9 +849,13 @@ th[aria-sort] .column-sort { color: var(--mint); }
 .intel-brief-nav button:hover:not(:disabled) { background: var(--raised); border-color: var(--accent-edge); }
 .intel-brief-nav button:disabled { opacity: .4; }
 .intel-backlog { margin-top: 12px; }
-.robot-groups { display: grid; gap: 10px; margin-top: 12px; }
+.robot-search { display: block; margin-top: 11px; }
+.robot-search input { width: 100%; min-height: 34px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--text); padding: 6px 9px; font-size: .83rem; }
+.robot-search input::placeholder { color: var(--muted); }
+.robot-group { margin-top: 12px; }
 .robot-group h3 { margin-bottom: 6px; color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .robot-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.robot-vendors { margin-top: 10px; }
 .robot-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 9px; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; font-size: .8rem; }
 .robot-chip:hover { border-color: var(--accent-edge); color: var(--text); }
 .robot-chip.is-active { background: var(--mint-quiet); border-color: var(--accent-edge); color: var(--mint); }
@@ -863,6 +867,12 @@ th[aria-sort] .column-sort { color: var(--mint); }
 .robot-detail-head p { margin-top: 2px; color: var(--muted); font-size: .78rem; }
 .robot-detail-head a { color: var(--mint); }
 .robot-components { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; color: var(--muted); font-size: .78rem; }
+@media (min-width: 850px) {
+  main.wrap:has(> .robot-panel):has(> .intel-brief) { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 12px; }
+  main.wrap:has(> .robot-panel):has(> .intel-brief) > * { grid-column: 1 / -1; min-width: 0; }
+  main.wrap:has(> .robot-panel):has(> .intel-brief) > .robot-panel { grid-column: 1; align-self: stretch; display: flex; flex-direction: column; }
+  main.wrap:has(> .robot-panel):has(> .intel-brief) > .intel-brief { grid-column: 2; align-self: stretch; }
+}
 .intel-robot-hits { margin-top: 5px; }
 .intel-robot-hits strong { color: var(--text); font-weight: 550; }
 @media (max-width: 700px) {
@@ -872,6 +882,7 @@ th[aria-sort] .column-sort { color: var(--mint); }
   .intel-entry-main { gap: 7px; }
   .intel-score { min-width: 48px; padding-inline: 5px; }
   .robot-chip { min-height: 34px; }
+  .robot-search input { min-height: 40px; }
   .intel-brief-nav button { width: 36px; height: 36px; }
 }
 

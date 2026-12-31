@@ -101,7 +101,7 @@ function Entry({ r }) {
         <div className="intel-detail-body">
           {r.why && <p><strong>AI assessment:</strong> {r.why}</p>}
           {r.robotMatch?.match === 'uses' && <p><strong>Robot match:</strong> This record affects {r.robotMatch.why}, a component this robot uses. Your setup may differ.</p>}
-          {r.robotMatch?.match === 'ai' && <p><strong>AI guess:</strong> {r.robotMatch.why || 'The model guessed this robot from the record text.'}</p>}
+          {r.robotMatch?.match === 'ai' && <p><strong>AI guess:</strong> {r.robotMatch.why || 'The model guessed this robot from the record text.'}{r.robotMatch.quote && <> Quote from source: “{r.robotMatch.quote}”</>}</p>}
           {r.confirmed?.length > 0 && <p><strong>Confirmed robots:</strong> {r.confirmed.join(', ')}</p>}
           {r.possible?.map((x) => <p key={x.robot}><strong>Possibly:</strong> {x.robot}, {x.when} (<a href={safeUrl(x.source)} target="_blank" rel="noreferrer">source</a>)</p>)}
           {r.condition && <p><strong>Condition:</strong> {r.condition}</p>}
