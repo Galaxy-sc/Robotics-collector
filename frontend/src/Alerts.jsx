@@ -1,9 +1,9 @@
 import { useEffect, useId, useState } from 'react';
-import { ArrowUpRight, Check, ChevronDown, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ShieldAlert } from 'lucide-react';
 import { parseCvss, severityFor } from './data';
 import CopyCve from './CopyCve';
 
-const files = import.meta.glob(['../../data/alerts.json', '../../data/ai_alerts.json'], { eager: true, query: '?url', import: 'default' });
+const files = import.meta.glob(['../../data/alerts.json', '../../data/ai_alerts.json', '../../data/robot_risks.json'], { eager: true, query: '?url', import: 'default' });
 const fetchJson = async (name, signal) => {
   const url = files[`../../data/${name}`];
   if (!url) throw new Error(`${name} is unavailable`);
@@ -18,7 +18,7 @@ const safeUrl = (value) => typeof value === 'string' && /^https?:\/\//i.test(val
 const normalizeAlert = (r) => ({ ...r, evidence: array(r.evidence), confirmed: array(r.confirmed),
   possible: array(r.possible).filter(object), products: array(r.products), versions: array(r.versions).filter(object) });
 
-function merge(data, ai, errors) {
+function merge(data, ai, robots, errors) {
   const rulesAvailable = object(data) && Array.isArray(data.records) && object(data.products);
   const aiAvailable = object(ai) && (object(ai.alerts) || object(ai.resolved));
   const records = new Map((rulesAvailable ? data.records : []).filter((r) => object(r) && r.id).map((r) => [r.id, { ...normalizeAlert(r), banner: false }]));
@@ -34,7 +34,10 @@ function merge(data, ai, errors) {
     Object.values(ai.resolved ?? {}).forEach((r) => put(r, { banner: false, backlog: true }));
   }
   return { checked: rulesAvailable ? data.checked : null, products: rulesAvailable ? data.products : {},
-    records: [...records.values()], rulesAvailable, aiAvailable, errors: [
+    records: [...records.values()], rulesAvailable, aiAvailable,
+    robots: array(robots?.robots).filter(object),
+    robotMatches: object(robots?.records) ? robots.records : {},
+    errors: [
       ...errors, ...array(data?.errors),
       ...(!rulesAvailable ? ['Robot risk data unavailable'] : []),
       ...(!aiAvailable ? ['AI exploitation alerts unavailable'] : []),
@@ -46,11 +49,12 @@ export function useAlerts() {
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
-    Promise.allSettled([fetchJson('alerts.json', controller.signal), fetchJson('ai_alerts.json', controller.signal)])
-      .then(([rules, ai]) => {
+    Promise.allSettled([fetchJson('alerts.json', controller.signal), fetchJson('ai_alerts.json', controller.signal),
+      fetchJson('robot_risks.json', controller.signal)])
+      .then(([rules, ai, robots]) => {
         if (controller.signal.aborted) return;
         const errors = [rules, ai].filter((r) => r.status === 'rejected').map((r) => r.reason?.message || 'Data fetch failed');
-        setData(merge(rules.value, ai.value, errors));
+        setData(merge(rules.value, ai.value, robots.status === 'fulfilled' ? robots.value : null, errors));
       });
     return () => controller.abort();
   }, [attempt]);
@@ -66,10 +70,6 @@ export const backlog = (data) => data?.records.filter((r) => r.backlog)
   .sort((a, b) => order[a.level] - order[b.level] || b.confirmed.length - a.confirmed.length
     || (b.score ?? 0) - (a.score ?? 0)) ?? [];
 
-function load() {
-  try { return array(JSON.parse(localStorage.getItem('stack'))).filter((value) => typeof value === 'string'); } catch { return []; }
-}
-
 function Entry({ r }) {
   const title = r.title || r.id;
   const score = parseCvss(r.score);
@@ -81,11 +81,15 @@ function Entry({ r }) {
           <span className="intel-id cve-label">{r.id}<CopyCve value={r.id} /></span>
           {safeUrl(r.url) ? <a className="intel-link" href={safeUrl(r.url)} target="_blank" rel="noreferrer">{title}<ArrowUpRight size={13} aria-hidden="true" /></a> : <span className="intel-link">{title}</span>}
           <div className="intel-meta intel-evidence">
+            {r.robotMatch && <span className="evidence-tag" title={r.robotMatch.match === 'uses' ? `Uses ${r.robotMatch.why}` : r.robotMatch.match === 'ai' ? r.robotMatch.why : 'The advisory names this robot'}>
+              {r.robotMatch.match === 'named' ? 'Names this robot' : r.robotMatch.match === 'uses' ? `Uses ${r.robotMatch.why}` : 'AI guess'}
+            </span>}
             {r.exploited && <span className="evidence-tag evidence-confirmed">Known exploited</span>}
             {r.evidence.map((e, i) => <span className={`evidence-tag ${/unverified|mentioned/i.test(e) ? 'evidence-possible' : ''}`} key={i}>{e}</span>)}
             {!r.exploited && !r.evidence.length && <span>No exploit evidence found</span>}
             <span>Published {r.published || 'unknown'}</span>
           </div>
+          {r.robotHits?.length > 0 && <div className="intel-meta intel-robot-hits"><strong>Robots at risk:</strong> {r.robotHits.map((h) => h.match === 'ai' ? `${h.name} (AI guess)` : h.name).join(', ')}</div>}
         </div>
         <span className={score == null ? 'intel-score' : `intel-score severity-${severity}`} title={score == null ? 'CVSS not rated' : `CVSS ${score}`}>
           <small>CVSS</small>{score == null ? '—' : score.toFixed(1)}<small>{severityFor(score)}</small>
@@ -96,6 +100,8 @@ function Entry({ r }) {
         <summary>Assessment &amp; evidence <ChevronDown size={14} aria-hidden="true" /></summary>
         <div className="intel-detail-body">
           {r.why && <p><strong>AI assessment:</strong> {r.why}</p>}
+          {r.robotMatch?.match === 'uses' && <p><strong>Robot match:</strong> This record affects {r.robotMatch.why}, a component this robot uses. Your setup may differ.</p>}
+          {r.robotMatch?.match === 'ai' && <p><strong>AI guess:</strong> {r.robotMatch.why || 'The model guessed this robot from the record text.'}</p>}
           {r.confirmed?.length > 0 && <p><strong>Confirmed robots:</strong> {r.confirmed.join(', ')}</p>}
           {r.possible?.map((x) => <p key={x.robot}><strong>Possibly:</strong> {x.robot}, {x.when} (<a href={safeUrl(x.source)} target="_blank" rel="noreferrer">source</a>)</p>)}
           {r.condition && <p><strong>Condition:</strong> {r.condition}</p>}
@@ -110,7 +116,7 @@ function Entry({ r }) {
 
 const INTEL_PAGE_SIZE = 12;
 
-function EntryList({ records, preview = 3, paginated = false }) {
+export function EntryList({ records, preview = 3, paginated = false }) {
   const [expanded, setExpanded] = useState(paginated);
   const [page, setPage] = useState(1);
   const id = useId();
@@ -179,21 +185,15 @@ export function Backlog({ data }) {
 }
 
 export default function Alerts({ data, onRetry }) {
-  const [stack, setStack] = useState(load);
   const [urgentOpen, setUrgentOpen] = useState(false);
-  const [stackOpen, setStackOpen] = useState(() => load().length > 0);
   const urgentId = useId();
-  const stackId = useId();
   if (!data) return <section className="intel-panel" role="status"><p className="intel-note">Loading security intelligence…</p></section>;
-  const toggle = (name) => {
-    const next = stack.includes(name) ? stack.filter((n) => n !== name) : [...stack, name];
-    setStack(next);
-    try { localStorage.setItem('stack', JSON.stringify(next)); } catch { /* private mode */ }
-  };
-  const critical = urgent(data);
-  const mine = data.records.filter((r) => r.products.some((p) => stack.includes(p)))
-    .sort((a, b) => order[a.level] - order[b.level]);
   const stale = Boolean(data.checked) && days(data.checked) > 0.5;
+  const robotsById = new Map(data.robots.map((robot) => [robot.id, robot]));
+  const robotHits = (id) => (data.robotMatches[id] ?? []).map((hit) => ({
+    ...hit, name: robotsById.get(hit.robot)?.name || hit.robot,
+  }));
+  const critical = urgent(data).map((r) => ({ ...r, robotHits: robotHits(r.id) }));
   return (
     <>
       {data.errors.length > 0 && (
@@ -216,34 +216,11 @@ export default function Alerts({ data, onRetry }) {
           <div id={urgentId} hidden={!urgentOpen}><EntryList records={critical} preview={2} /></div>
         </section>
       )}
-      <section className="intel-panel intel-stack" aria-labelledby="stack-heading">
-        <header className="intel-heading">
-          <ShieldCheck className="intel-heading-icon" size={20} aria-hidden="true" />
-          <div><h2 id="stack-heading">Is my robot at risk? {stack.length > 0 && <span className="intel-count">{stack.length}</span>}</h2><p>{!data.rulesAvailable ? 'Platform matching unavailable' : stack.length ? `${mine.length.toLocaleString('en-US')} matching records` : 'Select the platforms in your stack.'}</p></div>
-          <button type="button" className="intel-section-toggle" aria-expanded={stackOpen} aria-controls={stackId} onClick={() => setStackOpen(!stackOpen)}>
-            {stackOpen ? 'Hide' : 'Check'} <ChevronDown size={16} aria-hidden="true" />
-          </button>
-        </header>
-        <div id={stackId} hidden={!stackOpen}>
-        <div className="intel-platforms">
-          {!data.rulesAvailable && <p className="intel-warning">Platform matching is unavailable until risk data loads.</p>}
-          {Object.keys(data.products).map((name) => (
-            <button type="button" key={name} aria-pressed={stack.includes(name)} onClick={() => toggle(name)}>
-              {stack.includes(name) && <Check size={12} aria-hidden="true" />}{name}
-            </button>
-          ))}
-        </div>
-        {data.rulesAvailable && stack.length > 0 && <div className="intel-matches">
-          <p className="intel-match-count" role="status">{mine.length ? `${mine.length} matching record${mine.length === 1 ? '' : 's'}` : 'No matching record found. This does not mean you are safe.'}</p>
-          {mine.length > 0 && <EntryList key={stack.slice().sort().join("|")} records={mine} />}
-        </div>}
-        </div>
-        <details className="intel-freshness">
-          <summary>Data coverage · Checked {data.checked && Number.isFinite(Date.parse(data.checked)) ? new Date(data.checked).toLocaleString() : 'unavailable'} <ChevronDown size={13} aria-hidden="true" /></summary>
-          <p>Compare your version yourself; NVD keyword searches cover the last 120 days, plus our collected database.</p>
-        </details>
-        {stale && <p className="intel-warning"><strong>Data may be incomplete:</strong> not updated for 12 hours</p>}
-      </section>
+      <details className="intel-freshness">
+        <summary>Data coverage · Checked {data.checked && Number.isFinite(Date.parse(data.checked)) ? new Date(data.checked).toLocaleString() : 'unavailable'} <ChevronDown size={13} aria-hidden="true" /></summary>
+        <p>Compare your version yourself; NVD keyword searches cover the last 120 days, plus our collected database.</p>
+      </details>
+      {stale && <p className="intel-warning"><strong>Data may be incomplete:</strong> not updated for 12 hours</p>}
     </>
   );
 }

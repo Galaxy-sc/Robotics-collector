@@ -4,6 +4,7 @@ import { loadItems, label, totals, SOURCES, RECENT_DAYS } from './data';
 import Robot from './Robot';
 import CopyCve from './CopyCve';
 import Brief, { useBrief } from './Brief';
+import Robots from './Robots';
 import Alerts, { Backlog, backlog, useAlerts, urgent } from './Alerts';
 
 const FACETS = [
@@ -474,6 +475,7 @@ export default function App() {
         </section>
 
         <Alerts data={alerts} onRetry={retryAlerts} />
+        <Robots data={alerts} />
         <Brief brief={brief} onRetry={retryBrief} />
 
         <div className="index-controls" ref={controls}>

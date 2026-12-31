@@ -1,0 +1,6610 @@
+{
+ "checked": "2026-12-31T19:40+00:00",
+ "robots": [
+  {
+   "id": "unitree-g1",
+   "name": "Unitree G1",
+   "vendor": "Unitree Robotics",
+   "kind": "Humanoid and legged",
+   "components": [
+    "Unitree SDK2",
+    "ROS 2 (unitree_ros2)",
+    "Jetson Orin (EDU)"
+   ],
+   "uses": [
+    "ROS 2 / Fast DDS",
+    "Cyclone DDS"
+   ],
+   "source": "https://www.unitree.com/g1"
+  },
+  {
+   "id": "unitree-go2",
+   "name": "Unitree Go2",
+   "vendor": "Unitree Robotics",
+   "kind": "Humanoid and legged",
+   "components": [
+    "Unitree SDK2",
+    "DDS firmware services"
+   ],
+   "uses": [],
+   "source": "https://www.unitree.com/go2"
+  },
+  {
+   "id": "unitree-h1",
+   "name": "Unitree H1",
+   "vendor": "Unitree Robotics",
+   "kind": "Humanoid and legged",
+   "components": [
+    "Unitree SDK2",
+    "ROS 2"
+   ],
+   "uses": [
+    "ROS 2 / Fast DDS",
+    "Cyclone DDS"
+   ],
+   "source": "https://www.unitree.com/h1"
+  },
+  {
+   "id": "unitree-b2",
+   "name": "Unitree B2",
+   "vendor": "Unitree Robotics",
+   "kind": "Humanoid and legged",
+   "components": [
+    "Unitree SDK2"
+   ],
+   "uses": [],
+   "source": "https://www.unitree.com/b2"
+  },
+  {
+   "id": "boston-dynamics-spot",
+   "name": "Boston Dynamics Spot",
+   "vendor": "Boston Dynamics",
+   "kind": "Humanoid and legged",
+   "components": [
+    "Spot SDK",
+    "Spot CAM",
+    "Orbit"
+   ],
+   "uses": [],
+   "source": "https://bostondynamics.com/products/spot/"
+  },
+  {
+   "id": "agility-digit",
+   "name": "Agility Digit",
+   "vendor": "Agility Robotics",
+   "kind": "Humanoid and legged",
+   "components": [
+    "Agility Arc"
+   ],
+   "uses": [],
+   "source": "https://agilityrobotics.com/"
+  },
+  {
+   "id": "figure-02",
+   "name": "Figure 02",
+   "vendor": "Figure AI",
+   "kind": "Humanoid and legged",
+   "components": [
+    "Helix"
+   ],
+   "uses": [],
+   "source": "https://www.figure.ai/"
+  },
+  {
+   "id": "fourier-gr1",
+   "name": "Fourier GR-1",
+   "vendor": "Fourier",
+   "kind": "Humanoid and legged",
+   "components": [
+    "Fourier SDK"
+   ],
+   "uses": [],
+   "source": "https://www.fftai.com/"
+  },
+  {
+   "id": "apptronik-apollo",
+   "name": "Apptronik Apollo",
+   "vendor": "Apptronik",
+   "kind": "Humanoid and legged",
+   "components": [],
+   "uses": [],
+   "source": "https://apptronik.com/"
+  },
+  {
+   "id": "turtlebot4",
+   "name": "TurtleBot 4",
+   "vendor": "Clearpath Robotics",
+   "kind": "Mobile robots",
+   "components": [
+    "ROS 2 Humble/Jazzy",
+    "Fast DDS (default)",
+    "iRobot Create 3",
+    "Raspberry Pi 4"
+   ],
+   "uses": [
+    "ROS 2 / Fast DDS",
+    "rosbridge"
+   ],
+   "source": "https://turtlebot.github.io/turtlebot4-user-manual/"
+  },
+  {
+   "id": "clearpath-jackal",
+   "name": "Clearpath Jackal",
+   "vendor": "Clearpath Robotics",
+   "kind": "Mobile robots",
+   "components": [
+    "ROS 2"
+   ],
+   "uses": [
+    "ROS 2 / Fast DDS"
+   ],
+   "source": "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/"
+  },
+  {
+   "id": "clearpath-husky",
+   "name": "Clearpath Husky",
+   "vendor": "Clearpath Robotics",
+   "kind": "Mobile robots",
+   "components": [
+    "ROS 2"
+   ],
+   "uses": [
+    "ROS 2 / Fast DDS"
+   ],
+   "source": "https://clearpathrobotics.com/husky-unmanned-ground-vehicle-robot/"
+  },
+  {
+   "id": "pal-tiago",
+   "name": "PAL Robotics TIAgo",
+   "vendor": "PAL Robotics",
+   "kind": "Mobile robots",
+   "components": [
+    "ROS 2"
+   ],
+   "uses": [
+    "ROS 2 / Fast DDS"
+   ],
+   "source": "https://pal-robotics.com/robots/tiago/"
+  },
+  {
+   "id": "mir-mobile-robots",
+   "name": "MiR100 / MiR200 / MiR250",
+   "vendor": "Mobile Industrial Robots",
+   "kind": "Mobile robots",
+   "components": [
+    "MiR REST API",
+    "MiR Fleet"
+   ],
+   "uses": [],
+   "source": "https://www.mobile-industrial-robots.com/"
+  },
+  {
+   "id": "fetch-robot",
+   "name": "Fetch",
+   "vendor": "Fetch Robotics",
+   "kind": "Mobile robots",
+   "components": [
+    "ROS 1"
+   ],
+   "uses": [],
+   "source": "https://fetchrobotics.com/"
+  },
+  {
+   "id": "rethink-baxter-sawyer",
+   "name": "Baxter / Sawyer",
+   "vendor": "Rethink Robotics",
+   "kind": "Robot arms",
+   "components": [
+    "Intera SDK"
+   ],
+   "uses": [],
+   "source": "https://www.rethinkrobotics.com/"
+  },
+  {
+   "id": "universal-robots-ur",
+   "name": "Universal Robots UR3e / UR5e / UR10e",
+   "vendor": "Universal Robots",
+   "kind": "Robot arms",
+   "components": [
+    "PolyScope",
+    "URScript",
+    "URCaps",
+    "RTDE"
+   ],
+   "uses": [
+    "Universal Robots"
+   ],
+   "source": "https://www.universal-robots.com/"
+  },
+  {
+   "id": "franka-research",
+   "name": "Franka Research 3 / Panda",
+   "vendor": "Franka Robotics",
+   "kind": "Robot arms",
+   "components": [
+    "Franka Control Interface",
+    "franka_ros2"
+   ],
+   "uses": [
+    "ROS 2 / Fast DDS"
+   ],
+   "source": "https://franka.de/"
+  },
+  {
+   "id": "kinova-gen3",
+   "name": "Kinova Gen3",
+   "vendor": "Kinova",
+   "kind": "Robot arms",
+   "components": [
+    "Kortex API",
+    "ROS 2"
+   ],
+   "uses": [
+    "ROS 2 / Fast DDS"
+   ],
+   "source": "https://www.kinovarobotics.com/"
+  },
+  {
+   "id": "ufactory-xarm",
+   "name": "UFACTORY xArm",
+   "vendor": "UFACTORY",
+   "kind": "Robot arms",
+   "components": [
+    "UFACTORY Studio",
+    "xArm SDK",
+    "ROS 2"
+   ],
+   "uses": [
+    "ROS 2 / Fast DDS"
+   ],
+   "source": "https://www.ufactory.cc/"
+  },
+  {
+   "id": "lerobot-arms",
+   "name": "LeRobot arms (SO-100 / SO-101)",
+   "vendor": "Hugging Face",
+   "kind": "Robot arms",
+   "components": [
+    "LeRobot",
+    "SO-100/SO-101 arms"
+   ],
+   "uses": [],
+   "source": "https://github.com/huggingface/lerobot"
+  },
+  {
+   "id": "abb-robots",
+   "name": "ABB industrial robots",
+   "vendor": "ABB",
+   "kind": "Robot arms",
+   "components": [
+    "RobotWare",
+    "OmniCore"
+   ],
+   "uses": [],
+   "source": "https://new.abb.com/products/robotics"
+  },
+  {
+   "id": "fanuc-robots",
+   "name": "FANUC robots",
+   "vendor": "FANUC",
+   "kind": "Robot arms",
+   "components": [
+    "R-30iB controller",
+    "ROBOGUIDE"
+   ],
+   "uses": [],
+   "source": "https://www.fanucamerica.com/"
+  },
+  {
+   "id": "kuka-robots",
+   "name": "KUKA robots",
+   "vendor": "KUKA",
+   "kind": "Robot arms",
+   "components": [
+    "KUKA SystemSoftware (KSS)",
+    "Sunrise.OS"
+   ],
+   "uses": [],
+   "source": "https://www.kuka.com/"
+  },
+  {
+   "id": "yaskawa-motoman",
+   "name": "Yaskawa Motoman",
+   "vendor": "Yaskawa",
+   "kind": "Robot arms",
+   "components": [
+    "MotoPlus",
+    "INFORM"
+   ],
+   "uses": [],
+   "source": "https://www.motoman.com/"
+  },
+  {
+   "id": "softbank-nao",
+   "name": "SoftBank NAO",
+   "vendor": "SoftBank Robotics",
+   "kind": "Service and education",
+   "components": [
+    "NAOqi"
+   ],
+   "uses": [],
+   "source": "https://www.aldebaran.com/en/nao"
+  },
+  {
+   "id": "softbank-pepper",
+   "name": "SoftBank Pepper",
+   "vendor": "SoftBank Robotics",
+   "kind": "Service and education",
+   "components": [
+    "NAOqi"
+   ],
+   "uses": [],
+   "source": "https://www.aldebaran.com/en/pepper"
+  },
+  {
+   "id": "ecovacs-deebot",
+   "name": "ECOVACS Deebot",
+   "vendor": "ECOVACS",
+   "kind": "Robot vacuums",
+   "components": [
+    "ECOVACS Home app",
+    "firmware"
+   ],
+   "uses": [],
+   "source": "https://www.ecovacs.com/global/"
+  },
+  {
+   "id": "irobot-roomba",
+   "name": "iRobot Roomba",
+   "vendor": "iRobot",
+   "kind": "Robot vacuums",
+   "components": [
+    "iRobot OS",
+    "iRobot Home app"
+   ],
+   "uses": [],
+   "source": "https://www.irobot.com/"
+  },
+  {
+   "id": "roborock",
+   "name": "Roborock",
+   "vendor": "Roborock",
+   "kind": "Robot vacuums",
+   "components": [
+    "Roborock app",
+    "firmware"
+   ],
+   "uses": [],
+   "source": "https://us.roborock.com/"
+  },
+  {
+   "id": "dreame-vacuums",
+   "name": "Dreame robot vacuums",
+   "vendor": "Dreame",
+   "kind": "Robot vacuums",
+   "components": [
+    "Dreamehome app",
+    "firmware"
+   ],
+   "uses": [],
+   "source": "https://www.dreame.tech/"
+  },
+  {
+   "id": "neato-botvac",
+   "name": "Neato Botvac",
+   "vendor": "Neato Robotics",
+   "kind": "Robot vacuums",
+   "components": [
+    "Neato app"
+   ],
+   "uses": [],
+   "source": "https://www.neatorobotics.com/"
+  },
+  {
+   "id": "ecovacs-goat",
+   "name": "ECOVACS Goat",
+   "vendor": "ECOVACS",
+   "kind": "Lawn mowers",
+   "components": [
+    "ECOVACS Home app",
+    "firmware"
+   ],
+   "uses": [],
+   "source": "https://www.ecovacs.com/global/"
+  },
+  {
+   "id": "husqvarna-automower",
+   "name": "Husqvarna Automower",
+   "vendor": "Husqvarna",
+   "kind": "Lawn mowers",
+   "components": [
+    "Automower Connect app",
+    "firmware"
+   ],
+   "uses": [],
+   "source": "https://www.husqvarna.com/us/robotic-lawn-mowers/"
+  },
+  {
+   "id": "yarbo",
+   "name": "Yarbo",
+   "vendor": "Yarbo",
+   "kind": "Lawn mowers",
+   "components": [
+    "Yarbo app",
+    "MQTT firmware services"
+   ],
+   "uses": [],
+   "source": "https://www.yarbo.com/"
+  },
+  {
+   "id": "dji-drones",
+   "name": "DJI consumer drones (Mavic / Mini / Air)",
+   "vendor": "DJI",
+   "kind": "Drones",
+   "components": [
+    "DJI Fly app",
+    "OcuSync",
+    "DUML"
+   ],
+   "uses": [],
+   "source": "https://www.dji.com/"
+  },
+  {
+   "id": "parrot-anafi",
+   "name": "Parrot ANAFI / AR.Drone",
+   "vendor": "Parrot",
+   "kind": "Drones",
+   "components": [
+    "FreeFlight app",
+    "MAVLink"
+   ],
+   "uses": [],
+   "source": "https://www.parrot.com/"
+  },
+  {
+   "id": "autel-evo",
+   "name": "Autel EVO",
+   "vendor": "Autel Robotics",
+   "kind": "Drones",
+   "components": [
+    "Autel Explorer app"
+   ],
+   "uses": [],
+   "source": "https://autelrobotics.com/"
+  },
+  {
+   "id": "skydio-x10",
+   "name": "Skydio X10",
+   "vendor": "Skydio",
+   "kind": "Drones",
+   "components": [
+    "Skydio Autonomy",
+    "Skydio app"
+   ],
+   "uses": [],
+   "source": "https://www.skydio.com/"
+  },
+  {
+   "id": "ros2-robots",
+   "name": "ROS 2-based robots (generic)",
+   "vendor": "Generic",
+   "kind": "Software stacks",
+   "components": [
+    "ROS 2",
+    "Fast DDS",
+    "Cyclone DDS",
+    "rosbridge"
+   ],
+   "uses": [
+    "ROS 2 / Fast DDS",
+    "Cyclone DDS",
+    "rosbridge"
+   ],
+   "source": "https://docs.ros.org/"
+  },
+  {
+   "id": "px4-drones",
+   "name": "PX4-based drones (generic)",
+   "vendor": "Generic",
+   "kind": "Software stacks",
+   "components": [
+    "PX4 Autopilot",
+    "MAVLink",
+    "QGroundControl"
+   ],
+   "uses": [
+    "PX4"
+   ],
+   "source": "https://px4.io/"
+  },
+  {
+   "id": "ardupilot-robots",
+   "name": "ArduPilot-based robots (generic)",
+   "vendor": "Generic",
+   "kind": "Software stacks",
+   "components": [
+    "ArduPilot",
+    "MAVLink",
+    "Mission Planner"
+   ],
+   "uses": [
+    "ArduPilot"
+   ],
+   "source": "https://ardupilot.org/"
+  },
+  {
+   "id": "nvidia-isaac-robots",
+   "name": "NVIDIA Isaac robots (generic)",
+   "vendor": "Generic",
+   "kind": "Software stacks",
+   "components": [
+    "Isaac Sim",
+    "Isaac Lab",
+    "Isaac ROS",
+    "GR00T"
+   ],
+   "uses": [
+    "NVIDIA Isaac"
+   ],
+   "source": "https://developer.nvidia.com/isaac"
+  }
+ ],
+ "records": {
+  "CVE-2026-151433": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "Cyclone DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "Cyclone DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "Cyclone DDS"
+   }
+  ],
+  "CVE-2026-151234": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "Cyclone DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "Cyclone DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "Cyclone DDS"
+   }
+  ],
+  "CVE-2026-133313": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2026-24256": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2026-47446": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2026-67464": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2026-24219": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "GHSA-v5vv-xh5g-6h84": [
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "rosbridge"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "rosbridge"
+   }
+  ],
+  "GHSA-j9qm-7vhg-6j3h": [
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "rosbridge"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "rosbridge"
+   }
+  ],
+  "GHSA-qg24-mmpr-389h": [
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "rosbridge"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "rosbridge"
+   }
+  ],
+  "GHSA-w7c6-86jx-xr89": [
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "rosbridge"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "rosbridge"
+   }
+  ],
+  "GHSA-mj33-2wx4-c32v": [
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "rosbridge"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "rosbridge"
+   }
+  ],
+  "GHSA-pg9h-8vc8-fqh8": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "GHSA-6j92-jp7c-pcwh": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "GHSA-2pf2-4mm4-5583": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "GHSA-p8f8-79c6-vgvg": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "GHSA-3m58-hxq8-985j": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "GHSA-6prg-7f44-f36j": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "GHSA-m6f5-9h75-494p": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "GHSA-5fgv-8wxq-3f69": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "GHSA-4r2x-mjm7-r285": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-161962": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "GHSA-vx4x-38rc-27w8": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "GHSA-w75r-338m-pc5x": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "GHSA-hhx6-8qfx-8c23": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-162649": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-162647": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-162648": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-161322": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-162646": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-162645": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-162644": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-162638": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-162631": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-162630": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-162629": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-53588": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-162622": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-162728": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-161321": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-49863": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-53589": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-55063": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-53590": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-49862": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-49861": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-45098": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-115533": [
+   {
+    "robot": "lerobot-arms",
+    "match": "named",
+    "why": "LeRobot"
+   }
+  ],
+  "CVE-2026-115995": [
+   {
+    "robot": "unitree-go2",
+    "match": "named",
+    "why": "Unitree Go2"
+   }
+  ],
+  "CVE-2026-115996": [
+   {
+    "robot": "unitree-go2",
+    "match": "named",
+    "why": "Unitree Go2"
+   }
+  ],
+  "CVE-2026-65141": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2026-102808": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-102809": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "GHSA-p4mg-89mm-2mjf": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-45092": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2025-67108": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2025-65865": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2025-63829": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-45093": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-45094": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-45095": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-45096": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-86713": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-86714": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-102681": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-86096": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-86097": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2021-44320": [
+   {
+    "robot": "parrot-anafi",
+    "match": "named",
+    "why": "Parrot AR.Drone"
+   }
+  ],
+  "CVE-2021-44319": [
+   {
+    "robot": "parrot-anafi",
+    "match": "named",
+    "why": "Parrot AR.Drone"
+   }
+  ],
+  "CVE-2026-84698": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-76639": [
+   {
+    "robot": "unitree-g1",
+    "match": "named",
+    "why": "Unitree G1"
+   }
+  ],
+  "CVE-2026-76640": [
+   {
+    "robot": "unitree-g1",
+    "match": "named",
+    "why": "Unitree G1"
+   }
+  ],
+  "CVE-2026-78251": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-78255": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-78306": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-78321": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-77812": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2026-158928": [
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "rosbridge"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "rosbridge"
+   }
+  ],
+  "CVE-2026-66403": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "DEEBOT"
+   }
+  ],
+  "CVE-2026-66404": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "DEEBOT"
+   }
+  ],
+  "CVE-2026-66405": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "DEEBOT"
+   }
+  ],
+  "CVE-2026-66406": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "DEEBOT"
+   }
+  ],
+  "CVE-2026-66407": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "DEEBOT"
+   }
+  ],
+  "CVE-2026-66408": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "DEEBOT"
+   }
+  ],
+  "CVE-2026-66409": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "DEEBOT"
+   }
+  ],
+  "CVE-2026-66411": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "DEEBOT"
+   }
+  ],
+  "CVE-2026-22590": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-22591": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-45097": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-63340": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-38971": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "CVE-2026-10557": [
+   {
+    "robot": "yarbo",
+    "match": "named",
+    "why": "Yarbo"
+   }
+  ],
+  "CVE-2026-7368": [
+   {
+    "robot": "yarbo",
+    "match": "named",
+    "why": "Yarbo"
+   }
+  ],
+  "CVE-2026-24212": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2024-48519": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "CVE-2026-8153": [
+   {
+    "robot": "universal-robots-ur",
+    "match": "named",
+    "why": "Universal Robots"
+   }
+  ],
+  "CVE-2026-7415": [
+   {
+    "robot": "yarbo",
+    "match": "named",
+    "why": "Yarbo"
+   }
+  ],
+  "CVE-2026-25874": [
+   {
+    "robot": "lerobot-arms",
+    "match": "named",
+    "why": "LeRobot"
+   }
+  ],
+  "CVE-2025-65016": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2025-64438": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2025-62799": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2025-62603": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2025-62602": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2025-64098": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2025-62601": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2025-62600": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2025-62599": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2026-32743": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-32706": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-32707": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-32713": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-32709": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-32705": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-32708": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-32724": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-26741": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-26742": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2026-27509": [
+   {
+    "robot": "unitree-go2",
+    "match": "named",
+    "why": "Unitree Go2"
+   }
+  ],
+  "CVE-2026-27510": [
+   {
+    "robot": "unitree-go2",
+    "match": "named",
+    "why": "Unitree Go2"
+   }
+  ],
+  "CVE-2025-15150": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2025-33222": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2025-33223": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2025-33224": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2025-33210": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2025-33183": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2025-33184": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2025-23356": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2025-35027": [
+   {
+    "robot": "unitree-g1",
+    "match": "named",
+    "why": "Unitree G1"
+   },
+   {
+    "robot": "unitree-go2",
+    "match": "named",
+    "why": "Unitree Go2"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "named",
+    "why": "Unitree H1"
+   },
+   {
+    "robot": "unitree-b2",
+    "match": "named",
+    "why": "Unitree B2"
+   }
+  ],
+  "CVE-2025-60017": [
+   {
+    "robot": "unitree-go2",
+    "match": "named",
+    "why": "Unitree Go2"
+   }
+  ],
+  "CVE-2025-60250": [
+   {
+    "robot": "unitree-go2",
+    "match": "named",
+    "why": "Unitree Go2"
+   }
+  ],
+  "CVE-2025-60251": [
+   {
+    "robot": "unitree-go2",
+    "match": "named",
+    "why": "Unitree Go2"
+   }
+  ],
+  "CVE-2025-10772": [
+   {
+    "robot": "lerobot-arms",
+    "match": "named",
+    "why": "LeRobot"
+   }
+  ],
+  "CVE-2025-30198": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "ECOVACS robot vacuums"
+   }
+  ],
+  "CVE-2025-30199": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "ECOVACS vacuum"
+   }
+  ],
+  "CVE-2025-30200": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "ECOVACS robot vacuums"
+   }
+  ],
+  "GHSA-mq93-4g5w-w34h": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "GHSA-rfc7-3pxc-c68p": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2025-9020": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2025-23296": [
+   {
+    "robot": "nvidia-isaac-robots",
+    "match": "uses",
+    "why": "NVIDIA Isaac"
+   }
+  ],
+  "CVE-2025-8749": [
+   {
+    "robot": "mir-mobile-robots",
+    "match": "named",
+    "why": "Mobile Industrial Robots"
+   }
+  ],
+  "CVE-2025-44251": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "Ecovacs Deebot"
+   }
+  ],
+  "CVE-2025-5640": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2024-10838": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "Cyclone DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "Cyclone DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "Cyclone DDS"
+   }
+  ],
+  "CVE-2025-24807": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2024-11147": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "ECOVACS robot lawnmowers and vacuums"
+   },
+   {
+    "robot": "ecovacs-goat",
+    "match": "named",
+    "why": "ECOVACS robot lawnmowers"
+   }
+  ],
+  "CVE-2024-12078": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "ECOVACS robot lawn mowers and vacuums"
+   },
+   {
+    "robot": "ecovacs-goat",
+    "match": "named",
+    "why": "ECOVACS robot lawn mowers"
+   }
+  ],
+  "CVE-2024-12079": [
+   {
+    "robot": "ecovacs-goat",
+    "match": "named",
+    "why": "ECOVACS robot lawnmowers"
+   }
+  ],
+  "CVE-2024-52325": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "ECOVACS robot lawnmowers and vacuums"
+   },
+   {
+    "robot": "ecovacs-goat",
+    "match": "named",
+    "why": "ECOVACS robot lawnmowers"
+   }
+  ],
+  "CVE-2024-52327": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "ECOVACS robot lawnmowers and vacuums"
+   },
+   {
+    "robot": "ecovacs-goat",
+    "match": "named",
+    "why": "ECOVACS robot lawnmowers"
+   }
+  ],
+  "CVE-2024-52328": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "ECOVACS robot lawnmowers and vacuums"
+   },
+   {
+    "robot": "ecovacs-goat",
+    "match": "named",
+    "why": "ECOVACS robot lawnmowers"
+   }
+  ],
+  "CVE-2024-52330": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "ECOVACS lawnmowers and vacuums"
+   },
+   {
+    "robot": "ecovacs-goat",
+    "match": "named",
+    "why": "ECOVACS lawnmowers"
+   }
+  ],
+  "CVE-2024-52331": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "ECOVACS robot lawnmowers and vacuums"
+   },
+   {
+    "robot": "ecovacs-goat",
+    "match": "named",
+    "why": "ECOVACS robot lawnmowers"
+   }
+  ],
+  "CVE-2024-42911": [
+   {
+    "robot": "ecovacs-deebot",
+    "match": "named",
+    "why": "Deebot"
+   }
+  ],
+  "CVE-2024-40427": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "GHSA-55wq-2hgm-75m4": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2024-38951": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2024-38952": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2024-30259": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2024-30258": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2024-33844": [
+   {
+    "robot": "parrot-anafi",
+    "match": "named",
+    "why": "Parrot ANAFI"
+   }
+  ],
+  "CVE-2024-30800": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2024-30799": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2024-29460": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2023-51452": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2023-51453": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2023-51454": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2023-51455": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2023-51456": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2023-6948": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2023-6949": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2023-6951": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2024-28231": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "GHSA-p74g-gvg5-6pgc": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2023-50716": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2023-50257": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2024-24254": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2024-24255": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "GHSA-x57h-c282-63hg": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2023-50121": [
+   {
+    "robot": "autel-evo",
+    "match": "named",
+    "why": "Autel EVO"
+   }
+  ],
+  "CVE-2023-47335": [
+   {
+    "robot": "autel-evo",
+    "match": "named",
+    "why": "Autel Robotics"
+   }
+  ],
+  "CVE-2023-47625": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2023-46256": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2023-42459": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2023-39948": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2023-39949": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2023-39947": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2023-39946": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2023-39945": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2023-39534": [
+   {
+    "robot": "unitree-g1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "unitree-h1",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "turtlebot4",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-jackal",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "clearpath-husky",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "pal-tiago",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "franka-research",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "kinova-gen3",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ufactory-xarm",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   },
+   {
+    "robot": "ros2-robots",
+    "match": "uses",
+    "why": "ROS 2 / Fast DDS"
+   }
+  ],
+  "CVE-2021-46896": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2023-1864": [
+   {
+    "robot": "fanuc-robots",
+    "match": "named",
+    "why": "FANUC"
+   }
+  ],
+  "CVE-2021-34125": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2022-2242": [
+   {
+    "robot": "kuka-robots",
+    "match": "named",
+    "why": "KUKA"
+   }
+  ],
+  "CVE-2021-33014": [
+   {
+    "robot": "kuka-robots",
+    "match": "named",
+    "why": "KUKA"
+   }
+  ],
+  "CVE-2021-33016": [
+   {
+    "robot": "kuka-robots",
+    "match": "named",
+    "why": "KUKA"
+   }
+  ],
+  "CVE-2022-29945": [
+   {
+    "robot": "dji-drones",
+    "match": "named",
+    "why": "DJI"
+   }
+  ],
+  "CVE-2022-28711": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "CVE-2020-10635": [
+   {
+    "robot": "kuka-robots",
+    "match": "named",
+    "why": "KUKA"
+   }
+  ],
+  "CVE-2021-32996": [
+   {
+    "robot": "fanuc-robots",
+    "match": "named",
+    "why": "FANUC"
+   }
+  ],
+  "CVE-2021-32998": [
+   {
+    "robot": "fanuc-robots",
+    "match": "named",
+    "why": "FANUC"
+   }
+  ],
+  "CVE-2021-22279": [
+   {
+    "robot": "abb-robots",
+    "match": "named",
+    "why": "RobotWare"
+   }
+  ],
+  "CVE-2020-10291": [
+   {
+    "robot": "kuka-robots",
+    "match": "named",
+    "why": "KUKA"
+   }
+  ],
+  "CVE-2020-10292": [
+   {
+    "robot": "kuka-robots",
+    "match": "named",
+    "why": "KUKA"
+   }
+  ],
+  "CVE-2020-10290": [
+   {
+    "robot": "universal-robots-ur",
+    "match": "named",
+    "why": "Universal Robots"
+   }
+  ],
+  "CVE-2020-12739": [
+   {
+    "robot": "fanuc-robots",
+    "match": "named",
+    "why": "Fanuc"
+   }
+  ],
+  "3288": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3289": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2585": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2586": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2587": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2601": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2619": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2620": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2621": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2622": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2623": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2624": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2625": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2626": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2627": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2628": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2630": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2631": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2632": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2641": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2642": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2643": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2666": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2667": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2672": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2674": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2681": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2682": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2683": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2684": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2685": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2686": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2688": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2689": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2691": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2693": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2695": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2696": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2698": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2700": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2702": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2704": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2705": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2707": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2708": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2709": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2710": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2711": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2712": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2713": [
+   {
+    "robot": "ardupilot-robots",
+    "match": "uses",
+    "why": "ArduPilot"
+   }
+  ],
+  "2719": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2720": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2721": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2722": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2740": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2744": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2819": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2822": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2823": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2828": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2831": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2851": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2928": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "2932": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3045": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3047": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3049": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3050": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3051": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3052": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3053": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3054": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3055": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3056": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3057": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3058": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3059": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3060": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3061": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3062": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3063": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3064": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3065": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3066": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3067": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3068": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3069": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3070": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3071": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3072": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3073": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3074": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3075": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3076": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3077": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3078": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3079": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3080": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3081": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3082": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3083": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3084": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3085": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3086": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3087": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3088": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3089": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3090": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3091": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3092": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3093": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3094": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3095": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3096": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3097": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3098": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3099": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3100": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3102": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3104": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3150": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3155": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3164": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3170": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3222": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3223": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3224": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3225": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3226": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3227": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3228": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3229": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3230": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3231": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3232": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3233": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3234": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3235": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3236": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3237": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3238": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3239": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3240": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3241": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3242": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3243": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3244": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3245": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3246": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3247": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3248": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3249": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3250": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3251": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3252": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3253": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3254": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3255": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3256": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3257": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3264": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3278": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "3285": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "CVE-2019-3945": [
+   {
+    "robot": "parrot-anafi",
+    "match": "named",
+    "why": "Parrot ANAFI"
+   }
+  ],
+  "CVE-2020-10270": [
+   {
+    "robot": "mir-mobile-robots",
+    "match": "named",
+    "why": "MiR100"
+   }
+  ],
+  "CVE-2020-10271": [
+   {
+    "robot": "mir-mobile-robots",
+    "match": "named",
+    "why": "MiR100"
+   }
+  ],
+  "CVE-2020-10272": [
+   {
+    "robot": "mir-mobile-robots",
+    "match": "named",
+    "why": "MiR100"
+   }
+  ],
+  "1877": [
+   {
+    "robot": "softbank-nao",
+    "match": "named",
+    "why": "NAO"
+   },
+   {
+    "robot": "softbank-pepper",
+    "match": "named",
+    "why": "pepper and NAO"
+   }
+  ],
+  "CVE-2020-10265": [
+   {
+    "robot": "universal-robots-ur",
+    "match": "named",
+    "why": "Universal Robots"
+   }
+  ],
+  "CVE-2020-10266": [
+   {
+    "robot": "universal-robots-ur",
+    "match": "named",
+    "why": "Universal Robots"
+   }
+  ],
+  "CVE-2020-10267": [
+   {
+    "robot": "universal-robots-ur",
+    "match": "named",
+    "why": "Universal Robots"
+   }
+  ],
+  "CVE-2018-1000802": [
+   {
+    "robot": "universal-robots-ur",
+    "match": "named",
+    "why": "Universal Robots"
+   }
+  ],
+  "CVE-2019-3944": [
+   {
+    "robot": "parrot-anafi",
+    "match": "named",
+    "why": "Parrot ANAFI"
+   }
+  ],
+  "CVE-2016-6210": [
+   {
+    "robot": "universal-robots-ur",
+    "match": "named",
+    "why": "Universal Robots"
+   }
+  ],
+  "CVE-2018-19441": [
+   {
+    "robot": "neato-botvac",
+    "match": "named",
+    "why": "Neato"
+   }
+  ],
+  "1192": [
+   {
+    "robot": "kuka-robots",
+    "match": "named",
+    "why": "kuka"
+   }
+  ],
+  "1193": [
+   {
+    "robot": "kuka-robots",
+    "match": "named",
+    "why": "kuka"
+   }
+  ],
+  "1194": [
+   {
+    "robot": "kuka-robots",
+    "match": "named",
+    "why": "kuka"
+   }
+  ],
+  "542": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ],
+  "643": [
+   {
+    "robot": "yaskawa-motoman",
+    "match": "named",
+    "why": "Motoman"
+   }
+  ],
+  "648": [
+   {
+    "robot": "yaskawa-motoman",
+    "match": "named",
+    "why": "Motoman"
+   }
+  ],
+  "651": [
+   {
+    "robot": "yaskawa-motoman",
+    "match": "named",
+    "why": "Motoman"
+   }
+  ],
+  "CVE-2019-13584": [
+   {
+    "robot": "fanuc-robots",
+    "match": "named",
+    "why": "FANUC"
+   }
+  ],
+  "CVE-2019-13585": [
+   {
+    "robot": "fanuc-robots",
+    "match": "named",
+    "why": "FANUC"
+   }
+  ],
+  "CVE-2018-19442": [
+   {
+    "robot": "neato-botvac",
+    "match": "named",
+    "why": "Neato"
+   }
+  ],
+  "CVE-2018-18638": [
+   {
+    "robot": "neato-botvac",
+    "match": "named",
+    "why": "Neato"
+   }
+  ],
+  "34": [
+   {
+    "robot": "universal-robots-ur",
+    "match": "named",
+    "why": "Universal Robots"
+   }
+  ],
+  "36": [
+   {
+    "robot": "pal-tiago",
+    "match": "named",
+    "why": "PAL Robotics"
+   }
+  ],
+  "33": [
+   {
+    "robot": "rethink-baxter-sawyer",
+    "match": "named",
+    "why": "Baxter"
+   }
+  ],
+  "14": [
+   {
+    "robot": "softbank-nao",
+    "match": "named",
+    "why": "NAO robot"
+   },
+   {
+    "robot": "softbank-pepper",
+    "match": "named",
+    "why": "Pepper and NAO"
+   }
+  ],
+  "15": [
+   {
+    "robot": "universal-robots-ur",
+    "match": "named",
+    "why": "Universal Robots"
+   }
+  ],
+  "16": [
+   {
+    "robot": "rethink-baxter-sawyer",
+    "match": "named",
+    "why": "Rethink Robotics"
+   }
+  ],
+  "11": [
+   {
+    "robot": "rethink-baxter-sawyer",
+    "match": "named",
+    "why": "Rethink Robotics"
+   }
+  ],
+  "12": [
+   {
+    "robot": "softbank-nao",
+    "match": "named",
+    "why": "NAO"
+   },
+   {
+    "robot": "softbank-pepper",
+    "match": "named",
+    "why": "Pepper and NAO"
+   }
+  ],
+  "9": [
+   {
+    "robot": "softbank-nao",
+    "match": "named",
+    "why": "NAO"
+   },
+   {
+    "robot": "softbank-pepper",
+    "match": "named",
+    "why": "Pepper and NAO"
+   }
+  ],
+  "CVE-2018-10633": [
+   {
+    "robot": "universal-robots-ur",
+    "match": "named",
+    "why": "Universal Robots"
+   }
+  ],
+  "CVE-2018-10635": [
+   {
+    "robot": "universal-robots-ur",
+    "match": "named",
+    "why": "Universal Robots"
+   }
+  ],
+  "CVE-2015-8108": [
+   {
+    "robot": "px4-drones",
+    "match": "uses",
+    "why": "PX4"
+   }
+  ]
+ }
+}

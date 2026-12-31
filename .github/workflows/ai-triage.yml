@@ -83,12 +83,18 @@ jobs:
       - uses: ./.github/actions/ollama
       - name: Merge the parts and choose the alerts
         run: python3 ai/triage.py finish
+      - name: Map records to robots and guess the unmapped ones
+        run: |
+          python3 alerts/robot_risks.py guess 20
+          python3 alerts/robot_risks.py build
       - name: Commit
         if: always()          # keep what was judged even if the job ran out of time
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           [ -f data/ai_alerts.json ] && git add data/ai_alerts.json
+          [ -f data/robot_risks.json ] && git add data/robot_risks.json
+          [ -f data/robot_guesses.json ] && git add data/robot_guesses.json
           git diff --cached --quiet && exit 0
           git commit -m "data: AI triage $(date -u +%F)"
           git pull --rebase

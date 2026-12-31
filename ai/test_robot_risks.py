@@ -1,0 +1,89 @@
+import os, sys, unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'alerts'))
+import robot_risks as rr
+
+CATALOG = [
+    {'id': 'unitree-g1', 'name': 'Unitree G1', 'aliases': ['unitree g1', 'g1 edu'],
+     'uses': ['Unitree', 'ROS 2 / Fast DDS']},
+    {'id': 'unitree-go2', 'name': 'Unitree Go2', 'aliases': ['unitree go2'], 'uses': ['Unitree']},
+    {'id': 'robot-vacuum', 'name': 'ECOVACS Deebot', 'aliases': ['deebot'], 'uses': []},
+]
+
+
+class RobotMapTest(unittest.TestCase):
+    def test_named_match_wins_over_component(self):
+        records = {'CVE-1': {'id': 'CVE-1', 'title': 'Unitree G1 EDU RCE via DDS',
+                             'summary': '', 'products': ['Unitree', 'ROS 2 / Fast DDS']}}
+        out = rr.map_records(CATALOG, records)
+        by_robot = {h['robot']: h for h in out['CVE-1']}
+        self.assertEqual(by_robot['unitree-g1'], {'robot': 'unitree-g1', 'match': 'named', 'why': 'Unitree G1'})
+        self.assertEqual(by_robot['unitree-go2']['match'], 'uses')
+
+    def test_component_match_is_possible_for_robots_without_a_name(self):
+        records = {'CVE-2': {'id': 'CVE-2', 'title': 'Fast DDS buffer overflow', 'summary': '',
+                             'products': ['ROS 2 / Fast DDS']}}
+        out = rr.map_records(CATALOG, records)
+        self.assertEqual([(h['robot'], h['match']) for h in out['CVE-2']], [('unitree-g1', 'uses')])
+
+    def test_unmatched_record_gets_ai_guess_with_mark(self):
+        records = {'CVE-3': {'id': 'CVE-3', 'title': 'Vacuum firmware key', 'summary': '', 'products': []},
+                   'CVE-4': {'id': 'CVE-4', 'title': 'Something else', 'summary': '', 'products': []}}
+        guesses = {'items': {
+            'CVE-3': {'mark': rr.mark_of(records['CVE-3']),
+                      'guesses': [{'robot': 'robot-vacuum', 'why': 'guesses this vacuum'}]},
+            'CVE-4': {'mark': 'oldmark', 'guesses': [{'robot': 'unitree-go2', 'why': 'stale'}]},
+        }}
+        out = rr.map_records(CATALOG, records, guesses)
+        self.assertEqual(out['CVE-3'], [{'robot': 'robot-vacuum', 'match': 'ai', 'why': 'guesses this vacuum'}])
+        self.assertNotIn('CVE-4', out)  # stale guesses for changed text are ignored
+
+    def test_ai_guess_added_only_for_unmatched_robots(self):
+        records = {'CVE-5': {'id': 'CVE-5', 'title': 'Unitree firmware issue', 'summary': '',
+                             'products': ['Unitree']}}
+        guesses = {'items': {'CVE-5': {'mark': rr.mark_of(records['CVE-5']),
+                                       'guesses': [{'robot': 'robot-vacuum', 'why': 'guess'}]}}}
+        out = rr.map_records(CATALOG, records, guesses)
+        by_robot = {h['robot']: h['match'] for h in out['CVE-5']}
+        self.assertEqual(by_robot, {'unitree-g1': 'uses', 'unitree-go2': 'uses', 'robot-vacuum': 'ai'})
+
+    def test_guess_stores_only_known_ids_for_unmapped_records(self):
+        import json, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            paths = {k: os.path.join(d, k) for k in ('catalog.json', 'alerts.json', 'ai_alerts.json', 'guesses.json')}
+            with open(paths['catalog.json'], 'w', encoding='utf-8') as f:
+                json.dump(CATALOG, f)
+            with open(paths['alerts.json'], 'w', encoding='utf-8') as f:
+                json.dump({'records': [
+                    {'id': 'CVE-1', 'title': 'Unitree G1 issue', 'summary': '', 'products': []},
+                    {'id': 'CVE-2', 'title': 'Unknown vacuum issue', 'summary': '', 'products': []},
+                ]}, f)
+            with open(paths['ai_alerts.json'], 'w', encoding='utf-8') as f:
+                json.dump({'alerts': {}, 'resolved': {}}, f)
+            old = {k: getattr(rr, k) for k in ('CATALOG', 'ALERTS', 'AI_ALERTS', 'GUESSES')}
+            rr.CATALOG, rr.ALERTS = paths['catalog.json'], paths['alerts.json']
+            rr.AI_ALERTS, rr.GUESSES = paths['ai_alerts.json'], paths['guesses.json']
+            try:
+                done = rr.guess(5, ask=lambda catalog, record: [
+                    {'robot': 'unitree-go2', 'why': 'model guess'}, {'robot': 'not-a-robot', 'why': 'drop'}])
+                with open(paths['guesses.json'], encoding='utf-8') as f:
+                    saved = json.load(f)['items']
+            finally:
+                for k, v in old.items():
+                    setattr(rr, k, v)
+        self.assertEqual(done, 1)
+        self.assertEqual(list(saved), ['CVE-2'])
+        self.assertEqual(saved['CVE-2']['guesses'], [{'robot': 'unitree-go2', 'why': 'model guess'}])
+
+    def test_merge_prefers_ai_versions_and_keeps_products(self):
+        alerts = {'records': [{'id': 'X', 'title': 't', 'products': ['Unitree'], 'versions': []}]}
+        ai = {'resolved': {'X': {'id': 'X', 'title': 't', 'versions': [{'affected': 'fw', 'fixed': '1.2'}],
+                                 'products': []}}}
+        merged = rr.merged_records(alerts, ai)['X']
+        self.assertEqual(merged['products'], ['Unitree'])
+        self.assertEqual(merged['versions'][0]['fixed'], '1.2')
+        self.assertTrue(merged['backlog'])
+
+
+if __name__ == '__main__':
+    unittest.main()
