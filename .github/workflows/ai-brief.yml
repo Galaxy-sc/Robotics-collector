@@ -1,9 +1,7 @@
 name: AI brief
 
 on:
-  workflow_run:
-    workflows: ["Daily collection"]
-    types: [completed]
+  workflow_call:                      # a step of the daily pipeline
   workflow_dispatch:
 
 permissions:
@@ -15,13 +13,12 @@ concurrency:
 
 jobs:
   brief:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ github.event.repository.default_branch }}   # includes the new data
+          ref: ${{ github.ref_name }}   # includes the new data
 
       - uses: actions/setup-go@v6
         with:

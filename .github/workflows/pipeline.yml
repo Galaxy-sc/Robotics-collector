@@ -1,5 +1,9 @@
 name: Daily collection
 
+# The only scheduled workflow. Each step starts after the one before it:
+# collect -> alerts -> AI brief -> AI triage -> deploy site
+# A failed step does not stop the later ones; a failed collection stops everything.
+
 on:
   schedule:
     - cron: "17 3 * * *"   # UTC; 06:47 in Tehran
@@ -60,3 +64,33 @@ jobs:
           git commit -m "data: collection $(date -u +%F)"
           git pull --rebase
           git push
+
+  alerts:
+    needs: collect
+    permissions:
+      contents: write
+    uses: ./.github/workflows/alerts.yml
+
+  brief:
+    needs: [collect, alerts]
+    if: ${{ !cancelled() && needs.collect.result == 'success' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/ai-brief.yml
+
+  triage:
+    needs: [collect, brief]
+    if: ${{ !cancelled() && needs.collect.result == 'success' }}
+    permissions:
+      contents: write
+      issues: write
+    uses: ./.github/workflows/ai-triage.yml
+
+  deploy:
+    needs: [collect, alerts, brief, triage]
+    if: ${{ !cancelled() && needs.collect.result == 'success' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
