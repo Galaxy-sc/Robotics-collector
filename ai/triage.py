@@ -18,7 +18,7 @@ MODEL = os.environ.get('MODEL', 'gpt-oss:20b')
 OLLAMA = os.environ.get('OLLAMA', 'http://127.0.0.1:11434')
 BUDGET = int(os.environ.get('BUDGET_SECONDS', '10800'))
 RULES = 3  # raise this when the prompt or the rules change: everything is judged again
-GRACE_DAYS = 0  # keep a patched flaw in the alert for this many days after publication
+ALERT_DAYS = 10  # an alert moves to the older tab after this many days, with or without a fix
 TYPES = {'vuln', 'cve', 'advisory', 'exploit'}
 POC = re.compile(r'proof[- ]of[- ]concept|\bPoC\b|exploit (is|has been)( made)? (public|disclosed|released)', re.I)
 
@@ -245,17 +245,33 @@ def record(x, a):
             'confirmed': [], 'condition': '', 'versions': [], 'possible': [],
             'exploited': bool(x.get('known_exploited')), 'level': 'alert', 'cvss_vector': x.get('cvss_vector')}
 
+def older_than(alert_days, published, today):
+    try:
+        return bool(published) and (today - dt.date.fromisoformat(published[:10])).days > alert_days
+    except ValueError:
+        return False
+
+def expire(state, today):
+    """Moves alerts published more than ALERT_DAYS ago to the older tab (resolved). No fix needed."""
+    for k, r in list(state['alerts'].items()):
+        if k in state['queue']:
+            continue  # being judged again; settle() decides
+        if older_than(ALERT_DAYS, r.get('published'), today):
+            state['alerts'].pop(k)
+            state.setdefault('resolved', {})[k] = r
+
 def settle(state, r, fix, today):
-    """Puts a record in the alerts, or in resolved once a fix is published."""
+    """Puts a record in the alerts, or in resolved (the older tab) when it is older than ALERT_DAYS or fixed."""
     state['alerts'].pop(r['id'], None)
     state['resolved'].pop(r['id'], None)
-    old = r['published'] and (today - dt.date.fromisoformat(r['published'])).days > GRACE_DAYS
+    old = older_than(ALERT_DAYS, r.get('published'), today)
     r['versions'] = [{'affected': 'see the advisory', 'fixed': fix}] if fix else []
-    state['resolved' if fix and (old or not GRACE_DAYS) else 'alerts'][r['id']] = r
+    state['resolved' if fix or old else 'alerts'][r['id']] = r
 
 def run(state, today, model=ask, fix_of=find_fix, budget=BUDGET,
         context=lambda x: ('', '', ''), save=lambda: None):
     stop = time.monotonic() + budget
+    expire(state, today)
     # Alerts that are about to be judged again get their fix check then.
     old = [(k, r) for k, r in state['alerts'].items() if k not in state['queue']]
     log(f"STEP 1/2: has a fix appeared for {len(old)} current alerts?")
@@ -358,6 +374,7 @@ def plan():
     if os.path.exists(OUT):
         state.update(read(OUT))  # a damaged file stops the run instead of dropping alerts
     migrate(state)
+    expire(state, dt.date.today())
     with open(NEW) as f:
         ingest(state, [json.loads(line) for line in f if line.strip()])
     shards = split(state)
@@ -401,6 +418,17 @@ def finish():
     log(f"FINISHED: alerts {len(state['alerts'])}, removed by review {len(state['rejected'])}, "
         f"resolved {len(state['resolved'])}, still queued {len(state['queue'])}")
 
+def expire_file():
+    state = read(OUT)
+    expire(state, dt.date.today())
+    write(OUT, state)
+    log(f"expired: alerts {len(state['alerts'])}, older tab {len(state['resolved'])}")
+
 if __name__ == '__main__':
     step = sys.argv[1]
-    judge(int(sys.argv[2])) if step == 'judge' else {'plan': plan, 'finish': finish}[step]()
+    if step == 'judge':
+        judge(int(sys.argv[2]))
+    elif step == 'expire':
+        expire_file()
+    else:
+        {'plan': plan, 'finish': finish}[step]()

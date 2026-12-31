@@ -171,7 +171,38 @@
   "CVE-2019-13584": "TrueFalse",
   "2649a377365e4f": "TrueFalse"
  },
- "alerts": {
+ "alerts": {},
+ "resolved": {
+  "CVE-2024-52325": {
+   "id": "CVE-2024-52325",
+   "cve_id": "CVE-2024-52325",
+   "item_type": "cve",
+   "summary": "ECOVACS robot lawnmowers and vacuums are vulnerable to command injection via SetNetPin() over an unauthenticated BLE connection.",
+   "title": "ECOVACS robot lawnmowers and vacuums are vulnerable to command injection via SetNetPin() over an unauthenticated BLE connection.",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52325",
+   "published": "2025-01-23",
+   "score": 9.6,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The advisory states that the vulnerability allows remote code execution over BLE.",
+   "exploit": "https://dontvacuum.me/talks/DEFCON32/DEFCON32_reveng_hacking_ecovacs_robots.pdf",
+   "impact": "code_execution",
+   "reach": "internet_or_network",
+   "quote": "A Bluetooth Remote Code Execution (BLE RCE) vulnerability has been identified in ECOVACS' Deebot product series. Under specific technical conditions, successful exploitation of this vulnerability could allow an attacker to remotely compromise the affected devices.",
+   "confirmed": [],
+   "condition": "",
+   "versions": [
+    {
+     "affected": "see the advisory",
+     "fixed": "1.17.0, 1.2.120, 1.36.187, 1.38.0, 1.49.0, 1.70.0, 1.76.6, 1.81.10, 1.93.0, 1.95.0"
+    }
+   ],
+   "possible": [],
+   "exploited": false,
+   "level": "alert",
+   "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+  },
   "CVE-2017-9097": {
    "id": "CVE-2017-9097",
    "cve_id": "CVE-2017-9097",
@@ -596,38 +627,6 @@
    "review": "The flaw permits remote code execution via a crafted UDP packet."
   }
  },
- "resolved": {
-  "CVE-2024-52325": {
-   "id": "CVE-2024-52325",
-   "cve_id": "CVE-2024-52325",
-   "item_type": "cve",
-   "summary": "ECOVACS robot lawnmowers and vacuums are vulnerable to command injection via SetNetPin() over an unauthenticated BLE connection.",
-   "title": "ECOVACS robot lawnmowers and vacuums are vulnerable to command injection via SetNetPin() over an unauthenticated BLE connection.",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52325",
-   "published": "2025-01-23",
-   "score": 9.6,
-   "evidence": [
-    "public exploit or PoC linked (unverified)"
-   ],
-   "why": "The advisory states that the vulnerability allows remote code execution over BLE.",
-   "exploit": "https://dontvacuum.me/talks/DEFCON32/DEFCON32_reveng_hacking_ecovacs_robots.pdf",
-   "impact": "code_execution",
-   "reach": "internet_or_network",
-   "quote": "A Bluetooth Remote Code Execution (BLE RCE) vulnerability has been identified in ECOVACS' Deebot product series. Under specific technical conditions, successful exploitation of this vulnerability could allow an attacker to remotely compromise the affected devices.",
-   "confirmed": [],
-   "condition": "",
-   "versions": [
-    {
-     "affected": "see the advisory",
-     "fixed": "1.17.0, 1.2.120, 1.36.187, 1.38.0, 1.49.0, 1.70.0, 1.76.6, 1.81.10, 1.93.0, 1.95.0"
-    }
-   ],
-   "possible": [],
-   "exploited": false,
-   "level": "alert",
-   "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
-  }
- },
  "rejected": {
   "CVE-2024-41649": {
    "id": "CVE-2024-41649",
@@ -711,6 +710,6 @@
    "review": "The vulnerability requires local or physical access to execute code, so it does not enable remote exploitation."
   }
  },
- "checked": "2026-12-31T11:42+00:00",
+ "checked": "2026-12-31T18:43+00:00",
  "rules": 3
 }

@@ -2,7 +2,7 @@ import datetime as dt, unittest
 import pages, triage
 
 def item(**k):
-    return {'id': 'nvd:CVE-1', 'cve_id': 'CVE-1', 'item_type': 'cve', 'title': 'robot RCE', 'url': 'u', 'published': '2026-08-27',
+    return {'id': 'nvd:CVE-1', 'cve_id': 'CVE-1', 'item_type': 'cve', 'title': 'robot RCE', 'url': 'u', 'published': '2026-12-20',
             'summary': 'Unauthenticated remote code execution.', 'cvss_vector': 'CVSS:3.1/AV:A/AC:L/PR:N/C:H', 'has_poc': True, **k}
 
 def answer(**k):
@@ -15,16 +15,20 @@ def state():
 TODAY = dt.date(2026, 12, 27)
 
 class Triage(unittest.TestCase):
-    def test_alert_stays_until_a_fix_is_published(self):
+    def test_alert_leaves_after_ten_days_or_a_fix(self):
         s = state()
-        triage.ingest(s, [item()])
+        triage.ingest(s, [item()])  # published 2026-12-20
         triage.run(s, TODAY, model=lambda t: answer(), fix_of=lambda r, m: '')
         self.assertIn('CVE-1', s['alerts'])
         triage.ingest(s, [])  # new.jsonl is empty the next day
-        triage.run(s, TODAY, model=None, fix_of=lambda r, m: '')
+        triage.run(s, dt.date(2026, 12, 30), model=None, fix_of=lambda r, m: '')  # day 10
         self.assertIn('CVE-1', s['alerts'])
-        triage.run(s, TODAY, model=None, fix_of=lambda r, m: '2.0')
+        triage.run(s, dt.date(2026, 12, 31), model=None, fix_of=lambda r, m: '')  # day 11: older tab
         self.assertEqual((list(s['alerts']), list(s['resolved'])), ([], ['CVE-1']))
+        fixed = state()
+        triage.ingest(fixed, [item()])
+        triage.run(fixed, TODAY, model=lambda t: answer(), fix_of=lambda r, m: '2.0')
+        self.assertEqual((list(fixed['alerts']), list(fixed['resolved'])), ([], ['CVE-1']))
 
     def test_failures_lose_nothing(self):
         s = state()
