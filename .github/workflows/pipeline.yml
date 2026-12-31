@@ -52,6 +52,9 @@ jobs:
           ONLY: ${{ inputs.sources }}
         run: go run . -db "$GITHUB_WORKSPACE/$DATA_DIR/items.jsonl" -days "$DAYS" -only "$ONLY" -timeout 150m
 
+      - name: Move off-topic papers, news and repositories to rejected.jsonl
+        run: python3 ai/relevance.py apply "$DATA_DIR"
+
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
