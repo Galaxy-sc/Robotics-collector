@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowDownUp, ArrowUp, ChevronDown, ChevronLeft, ChevronRight, Palette, Search, SlidersHorizontal, X } from 'lucide-react';
-import { loadItems, label } from './data';
+import { loadItems, label, totals, SOURCES, RECENT_DAYS } from './data';
 import Robot from './Robot';
 import CopyCve from './CopyCve';
 import Brief, { useBrief } from './Brief';
@@ -22,7 +22,7 @@ const TYPE_LABELS = { Vulnerabilities: 'Vulnerability', Exploits: 'Exploit', 'Ne
 const SEVERITIES = ['Critical', 'High', 'Medium', 'Low', 'None', 'Unscored'];
 const EMPTY = { q: '', type: '', platforms: '', severity: '', risks: '', source: '', exploited: false, poc: false, kinetic: false };
 const PAGE_SIZE = 12;
-const BOOT_DURATION = 520;
+const LOADING = { items: [], status: 'loading', skipped: 0 };
 const THEMES = { classic: 'Classic', graphite: 'Graphite', silver: 'Silver', indigo: 'Indigo', titanium: 'Titanium', ocean: 'Ocean', dusk: 'Dusk' };
 const THEME_KEY = 'kinetic-theme';
 const SORT_OPTIONS = [
@@ -45,10 +45,15 @@ function readIndexState() {
   }
   const sort = SORT_OPTIONS.some(([key]) => key === params.get('sort')) ? params.get('sort') : 'date';
   const page = Number(params.get('page'));
-  return { filters, sort, page: Number.isSafeInteger(page) && page > 0 ? page : 1, backlog: params.get('view') === 'backlog' };
+  const view = params.get('view');
+  // A shared link with filters, sorting or a page number means the whole index.
+  const narrowed = Object.values(FILTER_PARAMS).some((param) => params.has(param)) || params.has('sort') || params.has('page');
+  const scope = view !== 'new' && (view === 'all' || view === 'backlog' || narrowed) ? 'all' : 'new';
+  if (scope === 'new') filters.type = '';
+  return { filters, sort, scope, page: Number.isSafeInteger(page) && page > 0 ? page : 1, backlog: view === 'backlog' };
 }
 
-function syncIndexState(filters, sort, page, showBacklog) {
+function syncIndexState(filters, sort, page, showBacklog, scope) {
   const url = new URL(window.location.href);
   for (const [field, param] of Object.entries(FILTER_PARAMS)) {
     if (filters[field]) url.searchParams.set(param, typeof filters[field] === 'boolean' ? '1' : filters[field]);
@@ -56,7 +61,9 @@ function syncIndexState(filters, sort, page, showBacklog) {
   }
   if (sort === 'date') url.searchParams.delete('sort'); else url.searchParams.set('sort', sort);
   if (page === 1) url.searchParams.delete('page'); else url.searchParams.set('page', String(page));
-  if (showBacklog) url.searchParams.set('view', 'backlog'); else url.searchParams.delete('view');
+  const narrowed = Object.values(FILTER_PARAMS).some((param) => url.searchParams.has(param)) || sort !== 'date' || page !== 1;
+  const view = showBacklog ? 'backlog' : scope === 'new' ? narrowed && 'new' : !narrowed && 'all';
+  if (view) url.searchParams.set('view', view); else url.searchParams.delete('view');
   if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url.href);
 }
 
@@ -101,6 +108,8 @@ function counts(items, filters, key) {
 
 function facetOptions(items, filters, key) {
   const options = counts(items, filters, key);
+  // A filter chosen on another tab stays visible even if nothing here has it.
+  if (filters[key] && !options.has(filters[key])) options.set(filters[key], 0);
   if (key === 'severity') return SEVERITIES.map((value) => [value, options.get(value) ?? 0]);
   return [...options].sort(([a, first], [b, second]) => second - first || label(a).localeCompare(label(b)));
 }
@@ -156,6 +165,8 @@ function SortHeading({ name, ascending, descending, initial = descending, sort, 
     </th>
   );
 }
+
+const animate = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function pageNumbers(current, total) {
   const nearby = [1, current - 1, current, current + 1, total];
@@ -268,8 +279,12 @@ function Record({ item, expanded, onToggle, detailId }) {
 }
 
 export default function App() {
-  const [state, setState] = useState({ items: [], status: 'loading', skipped: 0 });
+  const [recent, setRecent] = useState(LOADING);
+  const [all, setAll] = useState(LOADING);
   const [initial] = useState(readIndexState);
+  const [scope, setScope] = useState(initial.scope);
+  // A set is downloaded the first time it is shown, and kept after that.
+  const [wanted, setWanted] = useState(() => ({ recent: initial.scope === 'new', all: initial.scope === 'all' && !initial.backlog }));
   const [filters, setFilters] = useState(initial.filters);
   const effectiveFilters = useMemo(() => ({ ...filters, terms: filters.q.trim().toLowerCase().split(/\s+/).filter(Boolean) }), [filters]);
   const [theme, setTheme] = useState(readTheme);
@@ -277,14 +292,16 @@ export default function App() {
   const [page, setPage] = useState(initial.page);
   const [openRecord, setOpenRecord] = useState(null);
   const [moreFilters, setMoreFilters] = useState(false);
-  const [attempt, setAttempt] = useState(0);
+  const [attempt, setAttempt] = useState({ recent: 0, all: 0 });
   const { brief, retry: retryBrief } = useBrief();
   const { data: alerts, retry: retryAlerts } = useAlerts();
   const [showBacklog, setShowBacklog] = useState(initial.backlog);
   const search = useRef(null);
   const tableTop = useRef(null);
   const controls = useRef(null);
-  const { items, status, skipped } = state;
+  const current = scope === 'new' ? recent : all;
+  const setCurrent = scope === 'new' ? setRecent : setAll;
+  const { items, status, skipped } = current;
   const loading = status === 'loading';
 
   useLayoutEffect(() => {
@@ -300,31 +317,40 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    if (!wanted.recent) return;
     const controller = new AbortController();
-    const started = performance.now();
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let timer;
+    loadItems(SOURCES.recent, controller.signal)
+      .then((result) => { if (!controller.signal.aborted) setRecent({ ...result, status: 'ready', reveal: animate() }); })
+      .catch(() => { if (!controller.signal.aborted) setRecent({ ...LOADING, status: 'error' }); });
+    return () => controller.abort();
+  }, [wanted.recent, attempt.recent]);
 
-    function display(result) {
-      if (!controller.signal.aborted) setState({ ...result, status: 'ready', reveal: !reducedMotion });
+  useEffect(() => {
+    if (!wanted.all) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function load() {
+      // First the small index so the table appears, then the full summaries for search and details.
+      let shown = false;
+      try {
+        const index = await loadItems(SOURCES.index, signal);
+        if (signal.aborted) return;
+        setAll({ ...index, status: 'ready', reveal: animate() });
+        shown = true;
+      } catch {
+        if (signal.aborted) return;
+      }
+      try {
+        const full = await loadItems(SOURCES.full, signal);
+        if (!signal.aborted) setAll({ ...full, status: 'ready', complete: true });
+      } catch {
+        if (signal.aborted) return;
+        setAll((previous) => shown ? { ...previous, fullFailed: true } : { ...LOADING, status: 'error' });
+      }
     }
-
-    loadItems(controller.signal)
-      .then((result) => {
-        if (controller.signal.aborted) return;
-        const remaining = BOOT_DURATION - (performance.now() - started);
-        if (!reducedMotion && remaining > 0) timer = window.setTimeout(() => display(result), remaining);
-        else display(result);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setState({ items: [], status: 'error', skipped: 0 });
-      });
-
-    return () => {
-      controller.abort();
-      window.clearTimeout(timer);
-    };
-  }, [attempt]);
+    load();
+    return () => controller.abort();
+  }, [wanted.all, attempt.all]);
 
   useEffect(() => {
     function focusShortcut(event) {
@@ -341,30 +367,35 @@ export default function App() {
 
   const results = useMemo(() => items.filter((item) => matches(item, effectiveFilters))
     .sort((a, b) => compareRecords(a, b, sort)), [items, effectiveFilters, sort]);
-  const types = useMemo(() => {
-    const totals = counts(items, effectiveFilters, 'type');
-    const choices = [...TYPE_ORDER, ...[...totals.keys()].filter((value) => !TYPE_ORDER.includes(value))];
-    return [['', 'All records', [...totals.values()].reduce((sum, n) => sum + n, 0)],
-      ...choices.map((value) => [value, value === 'News and issues' ? 'News & issues' : value, totals.get(value) ?? 0])];
-  }, [items, effectiveFilters]);
-
   const pages = Math.ceil(results.length / PAGE_SIZE);
   const currentPage = Math.min(page, Math.max(1, pages));
   const start = (currentPage - 1) * PAGE_SIZE;
   const activeFilters = Object.entries(filters).filter(([key, value]) => key !== 'type' && Boolean(value)).length;
+  // Tab numbers: counted from the records when they are here, else known from the build.
+  const types = useMemo(() => {
+    const known = all.status === 'ready' ? counts(all.items, effectiveFilters, 'type') : activeFilters ? null : totals.types;
+    const choices = [...TYPE_ORDER, ...[...(known ?? totals.types).keys()].filter((value) => !TYPE_ORDER.includes(value))];
+    const sum = known && [...known.values()].reduce((total, n) => total + n, 0);
+    return [['', 'All records', sum],
+      ...choices.map((value) => [value, value === 'News and issues' ? 'News & issues' : value, known && (known.get(value) ?? 0)])];
+  }, [all, effectiveFilters, activeFilters]);
+  const newCount = useMemo(() => recent.status === 'ready'
+    ? recent.items.filter((item) => matches(item, effectiveFilters, 'type')).length
+    : activeFilters ? null : totals.recent, [recent, effectiveFilters, activeFilters]);
   const advancedCount = Number(Boolean(filters.risks)) + Number(Boolean(filters.source)) + FLAGS.filter(([key]) => filters[key]).length;
 
   useEffect(() => {
-    if (status !== 'ready') return;
-    if (page !== currentPage) setPage(currentPage);
-    syncIndexState(filters, sort, currentPage, showBacklog);
-  }, [filters, sort, currentPage, page, showBacklog, status]);
+    if (status !== 'ready' && !showBacklog) return;
+    if (status === 'ready' && page !== currentPage) setPage(currentPage);
+    syncIndexState(filters, sort, status === 'ready' ? currentPage : page, showBacklog, scope);
+  }, [filters, sort, currentPage, page, showBacklog, scope, status]);
 
   useEffect(() => {
     const restore = () => {
       const next = readIndexState();
       setFilters(next.filters); setSort(next.sort); setPage(next.page);
-      setShowBacklog(next.backlog); setOpenRecord(null);
+      setShowBacklog(next.backlog); setOpenRecord(null); setScope(next.scope);
+      if (!next.backlog) setWanted((previous) => ({ ...previous, [next.scope === 'new' ? 'recent' : 'all']: true }));
     };
     window.addEventListener('popstate', restore);
     return () => window.removeEventListener('popstate', restore);
@@ -382,6 +413,19 @@ export default function App() {
     setFilters((previous) => ({ ...previous, ...patch }));
     setPage(1);
     setOpenRecord(null);
+  }
+
+  function showScope(next, patch = {}) {
+    setScope(next);
+    setShowBacklog(false);
+    setWanted((previous) => ({ ...previous, [next === 'new' ? 'recent' : 'all']: true }));
+    updateFilters(patch);
+  }
+
+  function retry() {
+    const name = scope === 'new' ? 'recent' : 'all';
+    setCurrent((previous) => previous.status === 'error' ? LOADING : { ...previous, fullFailed: false });
+    setAttempt((previous) => ({ ...previous, [name]: previous[name] + 1 }));
   }
 
   function updateSort(next) {
@@ -431,10 +475,14 @@ export default function App() {
 
         <div className="index-controls" ref={controls}>
         <nav className="type-tabs" aria-label="Record type">
+          <button type="button" aria-pressed={!showBacklog && scope === 'new'} title={`Published in the last ${RECENT_DAYS} days`}
+            onClick={() => showScope('new', { type: '' })}>
+            New{newCount != null && <span className="tab-count">{newCount.toLocaleString('en-US')}</span>}
+          </button>
           {types.map(([value, name, total]) => (
-            <button type="button" key={value} aria-pressed={!showBacklog && filters.type === value}
-              onClick={() => { setShowBacklog(false); updateFilters({ type: value }); }}>
-              {name}{status === 'ready' && <span className="tab-count">{total.toLocaleString('en-US')}</span>}
+            <button type="button" key={value} aria-pressed={!showBacklog && scope === 'all' && filters.type === value}
+              onClick={() => showScope('all', { type: value })}>
+              {name}{total != null && <span className="tab-count">{total.toLocaleString('en-US')}</span>}
             </button>
           ))}
           {alerts?.rulesAvailable || alerts?.aiAvailable ? (
@@ -500,21 +548,27 @@ export default function App() {
         </>}
         </div>
 
-        {!loading && <Alerts data={alerts} onRetry={retryAlerts} />}
-        {!loading && <Brief brief={brief} onRetry={retryBrief} />}
+        <Alerts data={alerts} onRetry={retryAlerts} />
+        <Brief brief={brief} onRetry={retryBrief} />
 
         {showBacklog ? <Backlog data={alerts} /> : (
         <section className="results" aria-labelledby="records-heading">
           <h2 className="sr-only" id="records-heading">Records</h2>
-          {loading && <p className="boot-status" role="status">Loading records</p>}
+          {loading && <p className="boot-status" role="status">{scope === 'all' ? `Loading all ${totals.all.toLocaleString('en-US')} records` : 'Loading records'}</p>}
+          {scope === 'new' && status === 'ready' && activeFilters > 0 && (
+            <p className="warning">Showing the last {RECENT_DAYS} days only. <button type="button" className="quiet-button" onClick={() => showScope('all')}>Search all records</button></p>
+          )}
+          {scope === 'all' && current.fullFailed && (
+            <p className="warning" role="alert">Full summaries couldn’t be loaded, so search covers only their beginning. <button type="button" className="quiet-button" onClick={retry}>Retry</button></p>
+          )}
+          {scope === 'all' && status === 'ready' && !current.complete && !current.fullFailed && filters.q && (
+            <p className="warning" role="status">Still loading full summaries; more matches may appear.</p>
+          )}
           {status === 'error' && (
             <div className="notice" role="alert">
               <h3>Records couldn’t be loaded</h3>
               <p>Try fetching the index again.</p>
-              <button type="button" className="quiet-button" onClick={() => {
-                setState({ items: [], status: 'loading', skipped: 0 });
-                setAttempt((value) => value + 1);
-              }}>Retry</button>
+              <button type="button" className="quiet-button" onClick={retry}>Retry</button>
             </div>
           )}
           {!!skipped && <p className="warning">{skipped} unreadable records were skipped.</p>}
@@ -544,10 +598,10 @@ export default function App() {
                   </tr>
                 </thead>
                 {loading ? <LoadingRows /> : (
-                  <tbody role="rowgroup" className={state.reveal ? 'records-revealing' : undefined}
+                  <tbody role="rowgroup" className={current.reveal ? 'records-revealing' : undefined}
                     onAnimationEnd={(event) => {
                       if (event.target === event.currentTarget && event.animationName === 'records-reveal') {
-                        setState((previous) => ({ ...previous, reveal: false }));
+                        setCurrent((previous) => ({ ...previous, reveal: false }));
                       }
                     }}>
                     {results.slice(start, start + PAGE_SIZE).map((item, index) => (

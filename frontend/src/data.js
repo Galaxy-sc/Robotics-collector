@@ -1,6 +1,12 @@
 // The only file that knows the backend's field names and values.
 // Renamed a field in the backend? Change it in normalize() and nowhere else.
-import dataUrl from '../../data/items.jsonl?url';
+import fullUrl from '../../data/items.jsonl?url';
+import indexUrl from './generated/index.jsonl?url';
+import recentUrl from './generated/recent.jsonl?url';
+import meta from './generated/meta.json';
+
+export const SOURCES = { recent: recentUrl, index: indexUrl, full: fullUrl };
+export const RECENT_DAYS = meta.days;
 
 const TYPES = { cve: 'Vulnerabilities', vuln: 'Vulnerabilities', advisory: 'Vulnerabilities',
   exploit: 'Exploits', paper: 'Research', repo: 'Code', news: 'News and issues' };
@@ -74,8 +80,15 @@ export function normalize(r, i) {
   };
 }
 
-export async function loadItems(signal) {
-  const res = await fetch(dataUrl, { signal });
+// Tab numbers known before any records are downloaded.
+export const totals = { all: meta.total, recent: meta.recent, types: new Map() };
+for (const [type, n] of Object.entries(meta.types)) {
+  const name = TYPES[type] ?? (type || 'Other');
+  totals.types.set(name, (totals.types.get(name) ?? 0) + n);
+}
+
+export async function loadItems(url, signal) {
+  const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const items = [];
   let skipped = 0;
