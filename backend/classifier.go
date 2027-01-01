@@ -17,7 +17,7 @@ var (
 	// where a learned model uses examples and human feedback instead of a word list.
 	physicalRobotRe = regexp.MustCompile(`(?i)\b(` + strings.Join([]string{
 		`ros`, `ros\s?2`, `sros2?`, `dds`, `dds security`, `opendds`, `zenoh`, `cyclonedds`, `fast-?rtps`, `fast-?dds`,
-		`mavlink`, `ardupilot`, `px4`, `moveit2?`, `nav2`, `rclcpp`, `rclpy`, `rosbridge`, `micro-?ros`, `can-fd`,
+		`mavlink`, `ardupilot`, `px4`, `(?-i:MoveIt)2?`, `moveit2`, `nav2`, `rclcpp`, `rclpy`, `rosbridge`, `micro-?ros`, `can-fd`,
 		`gazebo`, `gz-sim`, `openpilot`,
 		`robots?`, `robotics?`, `cobots?`, `humanoids?`, `quadrupeds?`, `exoskeletons?`, `exosuits?`,
 		`amrs?`, `agvs?`, `uavs?`, `ugvs?`, `drones?`, `quadcopters?`, `robotaxis?`,
@@ -42,7 +42,7 @@ var (
 		`inspection robots?`, `security robots?`, `patrol robots?`, `construction robots?`, `demolition robots?`,
 		`underwater robots?`, `marine robots?`, `\brovs?\b`, `\bauvs?\b`, `\busvs?\b`,
 		`swarm robotics`, `robot swarms?`, `legged robots?`, `bipedal`, `soft robots?`, `robot arms?`, `robotic arms?`,
-		`manipulators?`, `end-?effectors?`, `grippers?`, `teach pendants?`,
+		`(?:robotic|arm|dexterous)\s+manipulators?`, `end-?effectors?`, `grippers?`, `teach pendants?`,
 		`mujoco`, `robosuite`, `pymavlink`, `mavsdk`, `roslibpy`, `nvidia isaac`, `qgroundcontrol`, `mission planner`,
 	}, "|") + `)\b`)
 
@@ -80,6 +80,11 @@ var (
 		`replay attacks?`, `message injection`, `sensor injection`, `malicious (?:code|firmware|model|policy)`,
 		`supply[\s-]chain attack`, `model extraction`, `membership inference`, `evasion attack`,
 	}, "|") + `)\b`)
+
+	// Phrases that contain a robotics word but are not about robots: file names,
+	// file-transfer products, registry accounts, UPS modules, plugin names.
+	// They are removed from the domain gate text only.
+	nonRobotPhraseRe = regexp.MustCompile(`(?i)robots?[._\s-]?txt|robot[\s-]accounts?|image manipulators?|99 robots|'usv'|\busv\s+(?:modules?|buffers?|overflow|remote)|operating system \(ros\)|ruggedcom|moveit\s+(?:transfer|sftp|sql)|robot \(controller\)`)
 
 	// Robustness phrasing that is not a security finding ("vulnerable to noise").
 	benignVulnRe = regexp.MustCompile(`(?i)\bvulnerab(?:le|ility|ilities)\s+to\s+(?:noise|occlusions?|distribution shifts?|lighting|falls?|falling|disturbances?|drift)\b`)
@@ -163,7 +168,7 @@ func EvaluateAndEnrich(item *EvidenceItem, trusted bool) bool {
 	isAI := physicalAIRe.MatchString(fullText)
 
 	if item.Source != "seed" && !trusted {
-		if !isAI && !physicalRobotRe.MatchString(fullText) {
+		if !isAI && !physicalRobotRe.MatchString(nonRobotPhraseRe.ReplaceAllString(fullText, " ")) {
 			return false
 		}
 		switch item.ItemType {

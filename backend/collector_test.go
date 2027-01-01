@@ -28,6 +28,9 @@ func TestClassifier(t *testing.T) {
 		{"paper", "Security flaws in surgical robots allow remote manipulation", ""},
 		{"paper", "Exoskeleton firmware backdoor disable joint limits", ""},
 		{"paper", "Underwater ROV MAVLink command injection", ""},
+		{"cve", "CVE-2026-90001", "ROS MoveIt path traversal in robot arm planning"},
+		{"cve", "CVE-2026-90002", "Unmanned surface vehicle (USV) hijacking via spoofed telemetry"},
+		{"cve", "CVE-2026-90003", "Robotic manipulator firmware backdoor"},
 	}
 	for _, c := range keep {
 		it := EvidenceItem{Source: "arxiv", ItemType: c.kind, Title: c.title, Summary: c.summary}
@@ -43,6 +46,17 @@ func TestClassifier(t *testing.T) {
 		"Prompt injection in a chatbot",
 		"Deep learning for medical image diagnosis of tumors",
 		"Drone photography composition tips",
+		"Progress MOVEit Transfer authentication bypass vulnerability",
+		"MOVEit Transfer SQL injection vulnerability",
+		"OpenProject robots.txt vulnerability exposes project identifiers",
+		"BigAnt Server 2.52 - 'USV' Remote Buffer Overflow vulnerability",
+		"BigAnt Server 2.52 USV Buffer Overflow vulnerability",
+		"Eaton Network Shutdown Module requires one USV module vulnerability",
+		"WordPress Plugin Simple Image Manipulator 1.0 - Arbitrary File Download vulnerability",
+		"WordPress 99 Robots WP Background Takeover Advertisements vulnerability",
+		"Scrapy robots.txt sitemap server-side request forgery vulnerability",
+		"RuggedCom Rugged Operating System (ROS) password generator vulnerability",
+		"Harbor registry robot accounts anonymous access vulnerability",
 	}
 	for _, title := range drop {
 		it := EvidenceItem{Source: "arxiv", ItemType: "paper", Title: title}
