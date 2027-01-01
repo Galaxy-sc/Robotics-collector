@@ -27,5 +27,5 @@ jobs:
           git add data/alerts.json data/robot_risks.json
           git diff --cached --quiet && exit 0
           git commit -m "data: security alerts"
-          git pull --rebase
+          git pull --rebase --autostash
           git push

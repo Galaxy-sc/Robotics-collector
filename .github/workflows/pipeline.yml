@@ -65,7 +65,7 @@ jobs:
             exit 0
           fi
           git commit -m "data: collection $(date -u +%F)"
-          git pull --rebase
+          git pull --rebase --autostash
           git push
 
   alerts:

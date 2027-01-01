@@ -97,7 +97,7 @@ jobs:
           [ -f data/robot_guesses.json ] && git add data/robot_guesses.json
           git diff --cached --quiet && exit 0
           git commit -m "data: AI triage $(date -u +%F)"
-          git pull --rebase
+          git pull --rebase --autostash
           git push
       - name: Open an issue for each new alert
         run: |
