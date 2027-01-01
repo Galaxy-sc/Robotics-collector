@@ -169,7 +169,28 @@
   "CVE-2022-28711": "TrueFalse",
   "CVE-2016-0772": "TrueFalse",
   "CVE-2019-13584": "TrueFalse",
-  "2649a377365e4f": "TrueFalse"
+  "2649a377365e4f": "TrueFalse",
+  "GHSA-h47j-m44j-8w7j": "FalseFalse",
+  "CVE-2020-8010": "TrueFalse",
+  "auxiliary/gather/eaton_nsm_creds": "TrueFalse",
+  "16426": "TrueFalse",
+  "CVE-2024-5806": "TrueFalse",
+  "CVE-2015-1000010": "TrueFalse",
+  "CVE-2023-35708": "TrueFalse",
+  "CVE-2026-110697": "TrueFalse",
+  "43947": "TrueFalse",
+  "exploit/multi/http/eaton_nsm_code_exec": "TrueFalse",
+  "10973": "TrueFalse",
+  "auxiliary/scanner/http/robots_txt": "TrueFalse",
+  "CVE-2018-9118": "TrueFalse",
+  "CVE-2023-36934": "TrueFalse",
+  "CVE-2019-16383": "TrueFalse",
+  "37753": "TrueFalse",
+  "CVE-2012-1803": "TrueFalse",
+  "CVE-2009-4660": "TrueFalse",
+  "CVE-2023-34362": "TrueFalse",
+  "CVE-2023-33960": "TrueFalse",
+  "CVE-2026-136152": "TrueFalse"
  },
  "alerts": {},
  "resolved": {
@@ -556,6 +577,30 @@
    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "reviewed": true,
    "review": "The flaw permits remote code execution via a crafted UDP packet."
+  },
+  "CVE-2020-8010": {
+   "id": "CVE-2020-8010",
+   "cve_id": "CVE-2020-8010",
+   "item_type": "exploit",
+   "title": "CA Unified Infrastructure Management Nimsoft 7.80 - Remote Buffer Overflow",
+   "url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/nimsoft/nimcontroller_bof.rb",
+   "published": "2020-02-05",
+   "score": null,
+   "evidence": [
+    "public exploit or PoC linked (unverified)"
+   ],
+   "why": "The module demonstrates that a specially crafted probe can lead to code execution on the robot.",
+   "exploit": "",
+   "impact": "code_execution",
+   "reach": "internet_or_network",
+   "quote": "Once completed, we have bypassed DEP and can get code execution.",
+   "confirmed": [],
+   "condition": "",
+   "versions": [],
+   "possible": [],
+   "exploited": false,
+   "level": "alert",
+   "cvss_vector": ""
   }
  },
  "rejected": {
@@ -690,6 +735,6 @@
    "review": "Not a robot security record."
   }
  },
- "checked": "2026-12-31T18:43+00:00",
+ "checked": "2027-01-01T21:32+00:00",
  "rules": 3
 }
