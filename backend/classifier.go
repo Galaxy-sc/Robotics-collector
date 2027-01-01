@@ -84,7 +84,7 @@ var (
 	// Phrases that contain a robotics word but are not about robots: file names,
 	// file-transfer products, registry accounts, UPS modules, plugin names.
 	// They are removed from the domain gate text only.
-	nonRobotPhraseRe = regexp.MustCompile(`(?i)robots?[._\s-]?txt|robot[\s-]accounts?|image manipulators?|99 robots|'usv'|\busv\s+(?:modules?|buffers?|overflow|remote)|operating system \(ros\)|ruggedcom|moveit\s+(?:transfer|sftp|sql)|robot \(controller\)`)
+	nonRobotPhraseRe = regexp.MustCompile(`(?i)robots?[._\s-]?txt|robot[\s-]accounts?|99 robots|'usv'|\busv\s+(?:modules?|buffers?|overflow)|operating system \(ros\)|robot \(controller\)`)
 
 	// Robustness phrasing that is not a security finding ("vulnerable to noise").
 	benignVulnRe = regexp.MustCompile(`(?i)\bvulnerab(?:le|ility|ilities)\s+to\s+(?:noise|occlusions?|distribution shifts?|lighting|falls?|falling|disturbances?|drift)\b`)

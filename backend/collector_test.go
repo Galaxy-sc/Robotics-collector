@@ -29,7 +29,7 @@ func TestClassifier(t *testing.T) {
 		{"paper", "Exoskeleton firmware backdoor disable joint limits", ""},
 		{"paper", "Underwater ROV MAVLink command injection", ""},
 		{"cve", "CVE-2026-90001", "ROS MoveIt path traversal in robot arm planning"},
-		{"cve", "CVE-2026-90002", "Unmanned surface vehicle (USV) hijacking via spoofed telemetry"},
+		{"cve", "CVE-2026-90002", "Unmanned surface vehicle (USV) remote control hijacking via spoofed telemetry"},
 		{"cve", "CVE-2026-90003", "Robotic manipulator firmware backdoor"},
 	}
 	for _, c := range keep {
