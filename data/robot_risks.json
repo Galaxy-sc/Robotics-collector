@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T21:54+00:00",
+ "checked": "2027-01-01T21:06+00:00",
  "robots": [
   {
    "id": "unitree-g1",
@@ -1162,6 +1162,48 @@
   }
  ],
  "records": {
+  "GHSA-24v6-qp24-mvhc": [
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "mavlink"
+   }
+  ],
+  "GHSA-3rxc-vhrg-qx26": [
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "mavlink"
+   }
+  ],
+  "GHSA-84r6-jgx3-r9qq": [
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "mavlink"
+   }
+  ],
+  "GHSA-h47j-m44j-8w7j": [
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "mavlink"
+   }
+  ],
+  "GHSA-qx74-5wxq-mhvp": [
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "mavlink"
+   }
+  ],
+  "GHSA-vmw6-crvj-qqjr": [
+   {
+    "robot": "mavlink-robots",
+    "match": "named",
+    "why": "mavlink"
+   }
+  ],
   "CVE-2026-151433": [
    {
     "robot": "unitree-g1",
@@ -6654,13 +6696,6 @@
     "robot": "neato-botvac",
     "match": "named",
     "why": "Neato"
-   }
-  ],
-  "541": [
-   {
-    "robot": "mavlink-robots",
-    "match": "named",
-    "why": "MAVLINK"
    }
   ],
   "CVE-2019-13584": [
