@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01T21:35+00:00",
+ "checked": "2027-01-02T11:05+00:00",
  "robots": [
   {
    "id": "unitree-g1",
@@ -3996,6 +3996,20 @@
     "why": "ROS 2 / Fast DDS"
    }
   ],
+  "CVE-2021-44320": [
+   {
+    "robot": "parrot-anafi",
+    "match": "named",
+    "why": "Parrot AR.Drone"
+   }
+  ],
+  "CVE-2021-44319": [
+   {
+    "robot": "parrot-anafi",
+    "match": "named",
+    "why": "Parrot AR.Drone"
+   }
+  ],
   "CVE-2026-86096": [
    {
     "robot": "px4-drones",
@@ -4018,20 +4032,6 @@
     "robot": "mavlink-robots",
     "match": "uses",
     "why": "PX4"
-   }
-  ],
-  "CVE-2021-44320": [
-   {
-    "robot": "parrot-anafi",
-    "match": "named",
-    "why": "Parrot AR.Drone"
-   }
-  ],
-  "CVE-2021-44319": [
-   {
-    "robot": "parrot-anafi",
-    "match": "named",
-    "why": "Parrot AR.Drone"
    }
   ],
   "CVE-2026-84698": [

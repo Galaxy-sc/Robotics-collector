@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01T21:03+00:00",
+ "checked": "2027-01-02T11:01+00:00",
  "errors": [],
  "products": {
   "ROS 2 / Fast DDS": "Robots running ROS 2 with Fast DDS middleware",
@@ -2829,52 +2829,6 @@
    "backlog": true
   },
   {
-   "evidence": [],
-   "id": "CVE-2026-86096",
-   "title": "PX4 Autopilot through 1.17.0 contains a use-after-free vulnerability in TemperatureCalibration::start() due to a race condition between task spawning and object deletion. Attackers can trigger the cal",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86096",
-   "published": "2026-09-04",
-   "vector": "CVSS:4.0/AV:A/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-   "score": 6.0,
-   "severity": "medium",
-   "exploited": false,
-   "versions": [],
-   "products": [
-    "PX4"
-   ],
-   "confirmed": [],
-   "condition": "",
-   "exploit": "",
-   "possible": [],
-   "level": "info",
-   "escalated": "",
-   "banner": false,
-   "backlog": false
-  },
-  {
-   "evidence": [],
-   "id": "CVE-2026-86097",
-   "title": "PX4 Autopilot through 1.17.0 contains a null pointer dereference vulnerability in param_set_default_file() and param_set_backup_file() functions that allows attackers to crash the autopilot process. A",
-   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86097",
-   "published": "2026-09-04",
-   "vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-   "score": 7.1,
-   "severity": "high",
-   "exploited": false,
-   "versions": [],
-   "products": [
-    "PX4"
-   ],
-   "confirmed": [],
-   "condition": "",
-   "exploit": "",
-   "possible": [],
-   "level": "info",
-   "escalated": "",
-   "banner": false,
-   "backlog": false
-  },
-  {
    "id": "CVE-2021-44320",
    "title": "Parrot AR.Drone version 1 and 2 does not employ a suitable mechanism to prevent denial-of-service (DoS) attacks",
    "url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2021-34875",
@@ -2910,6 +2864,52 @@
    "versions": [],
    "products": [
     "Other robotics"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "CVE-2026-86096",
+   "title": "PX4 Autopilot through 1.17.0 contains a use-after-free vulnerability in TemperatureCalibration::start() due to a race condition between task",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86096",
+   "published": "2026-09-04",
+   "vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+   "score": 5.9,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "PX4"
+   ],
+   "confirmed": [],
+   "condition": "",
+   "exploit": "",
+   "possible": [],
+   "level": "info",
+   "escalated": "",
+   "banner": false,
+   "backlog": false
+  },
+  {
+   "id": "CVE-2026-86097",
+   "title": "PX4 Autopilot through 1.17.0 contains a null pointer dereference vulnerability in param_set_default_file() and param_set_backup_file() funct",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86097",
+   "published": "2026-09-04",
+   "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+   "score": 6.5,
+   "severity": "",
+   "exploited": false,
+   "evidence": [],
+   "versions": [],
+   "products": [
+    "PX4"
    ],
    "confirmed": [],
    "condition": "",
