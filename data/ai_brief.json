@@ -1,29 +1,8 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "model": "gpt-oss:20b",
   "alert": false,
-  "items": [
-    {
-      "id": "ghsa:GHSA-3rxc-vhrg-qx26",
-      "title": "mavlink/MAVSDK: MAVSDK component metadata download on Windows writes or deletes files outside its temporary folder when a vehicle supplies a file name with backslashes",
-      "url": "https://github.com/mavlink/MAVSDK/security/advisories/GHSA-3rxc-vhrg-qx26",
-      "item_type": "vuln",
-      "published": "2026-12-30",
-      "evidence_score": 59,
-      "known_exploited": false,
-      "line": "MAVSDK can write or delete files outside its temporary folder on Windows when a vehicle supplies a file name with backslashes, allowing the vehicle to overwrite or delete arbitrary files in the user’s home directory."
-    },
-    {
-      "id": "nvd:CVE-2026-163769",
-      "title": "CVE-2026-163769: Scrapy before 2.20.0 contains a server-side request forgery vulnerability that allows attackers controlling a crawled website to trigger non",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163769",
-      "item_type": "cve",
-      "published": "2027-01-01",
-      "evidence_score": 46,
-      "known_exploited": false,
-      "line": "Scrapy \u003c2.20.0 can allow a malicious site to trigger non‑HTTP requests via SitemapSpider._parse_sitemap() and LinkExtractor, enabling attackers to read local files, leak FTP credentials, or send AWS‑signed requests to at…"
-    }
-  ],
+  "items": [],
   "history": {
     "gh-repo:2649a377365e4f": "2026-12-28",
     "ghsa:GHSA-3rxc-vhrg-qx26": "2027-01-01",
